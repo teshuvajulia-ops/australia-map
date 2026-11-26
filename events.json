@@ -1488,5 +1488,429 @@
   "lng": 151.0043,
   "whatsapp": "",
   "free": true
+ },
+ {
+  "id": "e66",
+  "city": "melbourne",
+  "title": "River Studios Artisan Christmas Market",
+  "title_en": "River Studios Artisan Christmas Market",
+  "date": "2026-11-28",
+  "time": "10:00–15:30",
+  "endDate": "",
+  "cats": [
+   "markets"
+  ],
+  "address": "River Studios (1st floor), 41/59 Sims St, West Melbourne VIC 3003",
+  "desc": "שוק חג מולד של אומנים, שבת 28.11, 10:00–15:30. כניסה חופשית, בלי הרשמה.",
+  "desc_en": "Artisan Christmas market, Sat 28 Nov, 10am-3:30pm. Free entry, no booking.",
+  "url": "https://whatson.melbourne.vic.gov.au/things-to-do/river-studios-artisan-christmas-market",
+  "emoji": "🎄",
+  "lat": -37.8068,
+  "lng": 144.9428,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e67",
+  "city": "melbourne",
+  "title": "German Christmas Market (Deutsche Schule)",
+  "title_en": "German Christmas Market (Deutsche Schule)",
+  "date": "2026-11-27",
+  "time": "17:00–21:00",
+  "endDate": "",
+  "cats": [
+   "markets",
+   "food"
+  ],
+  "address": "Deutsche Schule Melbourne, Fitzroy North VIC (enter via Holden or Dean St)",
+  "desc": "שוק חג מולד גרמני, שישי 27.11, 17:00–21:00. כניסה $3 למבוגרים, חינם מתחת לגיל 16.",
+  "desc_en": "German Christmas market, Fri 27 Nov, 5pm-9pm. $3 adults, free under 16.",
+  "url": "https://sitchu.com.au/?p=167955",
+  "emoji": "🥨",
+  "lat": -37.7845,
+  "lng": 144.9855,
+  "whatsapp": ""
+ },
+ {
+  "id": "e68",
+  "city": "melbourne",
+  "title": "The Big Design Market",
+  "title_en": "The Big Design Market",
+  "date": "2026-12-04",
+  "time": "",
+  "endDate": "2026-12-06",
+  "cats": [
+   "markets",
+   "culture"
+  ],
+  "address": "Royal Exhibition Building, 9 Nicholson St, Carlton VIC 3053",
+  "desc": "שוק עיצוב ויצירה, 4-6.12: ו' 11:00–19:00, ש' 10:00–18:00, א' 10:00–17:00. כניסה $8, חינם לילדים.",
+  "desc_en": "Design and maker market, 4-6 Dec: Fri 11am-7pm, Sat 10am-6pm, Sun 10am-5pm. $8 entry, kids free.",
+  "url": "https://thebigdesignmarket.com",
+  "emoji": "🛍️",
+  "lat": -37.8047,
+  "lng": 144.9717,
+  "whatsapp": "",
+  "dates": [
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06"
+  ]
+ },
+ {
+  "id": "e69",
+  "city": "melbourne",
+  "title": "Good Food & Wine Show – Christmas Edition",
+  "title_en": "Good Food & Wine Show – Christmas Edition",
+  "date": "2026-12-04",
+  "time": "",
+  "endDate": "2026-12-06",
+  "cats": [
+   "food",
+   "markets"
+  ],
+  "address": "Melbourne Convention and Exhibition Centre, 1 Convention Centre Pl, South Wharf VIC 3006",
+  "desc": "תערוכת אוכל ויין, 4-6.12: ו' 16:00–21:00, ש'-א' 10:00–17:00. כרטיסים מ-$34.95.",
+  "desc_en": "Food and wine show, 4-6 Dec: Fri 4-9pm, Sat-Sun 10am-5pm. Tickets from $34.95.",
+  "url": "https://goodfoodshow.com.au",
+  "emoji": "🍷",
+  "lat": -37.8253,
+  "lng": 144.9547,
+  "whatsapp": "",
+  "dates": [
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06"
+  ]
+ },
+ {
+  "id": "e70",
+  "city": "melbourne",
+  "title": "Gasworks Night Market: Xmas in the Glade",
+  "title_en": "Gasworks Night Market: Xmas in the Glade",
+  "date": "2026-12-05",
+  "time": "17:00–21:00",
+  "endDate": "",
+  "cats": [
+   "markets",
+   "parties"
+  ],
+  "address": "Gasworks Arts Park, Albert Park VIC",
+  "desc": "שוק לילה בגנים, שבת 5.12, 17:00–21:00. חינם.",
+  "desc_en": "Night market in the park, Sat 5 Dec, 5pm-9pm. Free.",
+  "url": "https://sitchu.com.au/?p=167955",
+  "emoji": "🌙",
+  "lat": -37.8403,
+  "lng": 144.957,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e71",
+  "city": "melbourne",
+  "title": "The Grand Pinoy Christmas Fiesta",
+  "title_en": "The Grand Pinoy Christmas Fiesta",
+  "date": "2026-12-05",
+  "time": "09:00–16:00",
+  "endDate": "2026-12-06",
+  "cats": [
+   "community",
+   "food",
+   "markets"
+  ],
+  "address": "Queen Victoria Market, Queen St, Melbourne VIC 3000",
+  "desc": "חגיגת חג מולד פיליפינית, 5-6.12, 9:00–16:00. חינם, בלי הרשמה.",
+  "desc_en": "Filipino Christmas fiesta, 5-6 Dec, 9am-4pm. Free, no booking.",
+  "url": "https://qvm.com.au/whats-on/the-grand-pinoy-christmas-fiesta-himig-ng-pasko/",
+  "emoji": "🎉",
+  "lat": -37.8076,
+  "lng": 144.9568,
+  "whatsapp": "",
+  "dates": [
+   "2026-12-05",
+   "2026-12-06"
+  ],
+  "free": true
+ },
+ {
+  "id": "e72",
+  "city": "melbourne",
+  "title": "Lygon Street Christmas Market",
+  "title_en": "Lygon Street Christmas Market",
+  "date": "2026-12-06",
+  "time": "10:00–15:00",
+  "endDate": "",
+  "cats": [
+   "markets",
+   "food"
+  ],
+  "address": "Piazza Italia, Lygon St, Carlton VIC 3053",
+  "desc": "שוק חג מולד ברחוב ליגון, ראשון 6.12, 10:00–15:00. חינם.",
+  "desc_en": "Lygon Street Christmas market, Sun 6 Dec, 10am-3pm. Free.",
+  "url": "https://sitchu.com.au/?p=167955",
+  "emoji": "🍝",
+  "lat": -37.802,
+  "lng": 144.9667,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e73",
+  "city": "melbourne",
+  "title": "Como House Christmas Makers Market",
+  "title_en": "Como House Christmas Makers Market",
+  "date": "2026-12-06",
+  "time": "10:00–15:00",
+  "endDate": "",
+  "cats": [
+   "markets"
+  ],
+  "address": "Como House, South Yarra VIC",
+  "desc": "שוק יוצרים בבית קומו, ראשון 6.12, 10:00–15:00. תרומה סמלית (מטבע).",
+  "desc_en": "Makers market at Como House, Sun 6 Dec, 10am-3pm. Gold-coin donation.",
+  "url": "https://sitchu.com.au/?p=167955",
+  "emoji": "🏡",
+  "lat": -37.836,
+  "lng": 144.9937,
+  "whatsapp": ""
+ },
+ {
+  "id": "e74",
+  "city": "melbourne",
+  "title": "Collins Square Christmas Festive Markets",
+  "title_en": "Collins Square Christmas Festive Markets",
+  "date": "2026-12-09",
+  "time": "10:00–14:00",
+  "endDate": "2026-12-10",
+  "cats": [
+   "markets",
+   "food"
+  ],
+  "address": "Main Retail Plaza, Collins Square, 727 Collins St, Docklands VIC 3008",
+  "desc": "שוק חג מולד בדוקלנדס, 9-10.12, 10:00–14:00. חינם.",
+  "desc_en": "Christmas markets in Docklands, 9-10 Dec, 10am-2pm. Free.",
+  "url": "https://www.collinssquare.com.au/christmas-2026/festive-markets/",
+  "emoji": "🎄",
+  "lat": -37.821,
+  "lng": 144.9535,
+  "whatsapp": "",
+  "dates": [
+   "2026-12-09",
+   "2026-12-10"
+  ],
+  "free": true
+ },
+ {
+  "id": "e75",
+  "city": "melbourne",
+  "title": "Northcote Christmas Night Market",
+  "title_en": "Northcote Christmas Night Market",
+  "date": "2026-12-10",
+  "time": "17:30–21:30",
+  "endDate": "2026-12-17",
+  "cats": [
+   "markets",
+   "music"
+  ],
+  "address": "Northcote Town Hall Arts Centre, 189 High St, Northcote VIC 3070",
+  "desc": "שוק לילה בנורת'קוט, 10.12 ו-17.12, 17:30–21:30, עם הופעות. חינם.",
+  "desc_en": "Night market in Northcote, 10 and 17 Dec, 5:30pm-9:30pm, with live performances. Free.",
+  "url": "https://sitchu.com.au/?p=167955",
+  "emoji": "🎶",
+  "lat": -37.7704,
+  "lng": 144.9999,
+  "whatsapp": "",
+  "dates": [
+   "2026-12-10",
+   "2026-12-17"
+  ],
+  "free": true
+ },
+ {
+  "id": "e76",
+  "city": "melbourne",
+  "title": "Marrakech Magic Market",
+  "title_en": "Marrakech Magic Market",
+  "date": "2026-12-12",
+  "time": "17:00–22:00",
+  "endDate": "",
+  "cats": [
+   "markets",
+   "culture"
+  ],
+  "address": "Morocco Global, 8 Dorcas St, Southbank VIC 3006",
+  "desc": "שוק מרוקאי, שבת 12.12, 17:00–22:00. חינם, בלי הרשמה.",
+  "desc_en": "Moroccan market, Sat 12 Dec, 5pm-10pm. Free, no booking.",
+  "url": "https://whatson.melbourne.vic.gov.au/things-to-do/marrakech-magic-market",
+  "emoji": "🪔",
+  "lat": -37.8305,
+  "lng": 144.9703,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e77",
+  "city": "melbourne",
+  "title": "Koorie Krismas",
+  "title_en": "Koorie Krismas",
+  "date": "2026-12-12",
+  "time": "10:00–15:00",
+  "endDate": "",
+  "cats": [
+   "community",
+   "culture",
+   "family"
+  ],
+  "address": "Federation Square, Melbourne VIC 3000",
+  "desc": "חגיגת חג מולד של קהילת הקורי בפד סקוור, שבת 12.12, 10:00–15:00. חינם.",
+  "desc_en": "Koorie community Christmas celebration at Fed Square, Sat 12 Dec, 10am-3pm. Free.",
+  "url": "https://sitchu.com.au/?p=167955",
+  "emoji": "🎄",
+  "lat": -37.818,
+  "lng": 144.9691,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e78",
+  "city": "melbourne",
+  "title": "Cruden Farm Christmas Market",
+  "title_en": "Cruden Farm Christmas Market",
+  "date": "2026-12-13",
+  "time": "10:00–16:00",
+  "endDate": "",
+  "cats": [
+   "markets",
+   "outdoors"
+  ],
+  "address": "Cruden Farm, Langwarrin VIC (enter via McClelland Drive)",
+  "desc": "שוק חג מולד בחווה, ראשון 13.12, 10:00–16:00. כניסה $10, חינם מתחת לגיל 16.",
+  "desc_en": "Christmas market at the farm, Sun 13 Dec, 10am-4pm. $10 adults, free under 16.",
+  "url": "https://sitchu.com.au/?p=167955",
+  "emoji": "🌿",
+  "lat": -38.156,
+  "lng": 145.1763,
+  "whatsapp": ""
+ },
+ {
+  "id": "e79",
+  "city": "sydney",
+  "title": "On The Steps – Sydney Opera House",
+  "title_en": "On The Steps – Sydney Opera House",
+  "date": "2026-11-28",
+  "time": "",
+  "endDate": "2026-12-12",
+  "cats": [
+   "music"
+  ],
+  "address": "Sydney Opera House Forecourt, Bennelong Point, Sydney NSW 2000",
+  "desc": "12 לילות הופעות על מדרגות האופרה, 28.11–12.12 (Australian Crawl, James Blake, DMA'S, Wolf Alice ועוד). כרטיסים באתר, חלק אזלו.",
+  "desc_en": "12 nights of live music on the Opera House steps, 28 Nov-12 Dec (Australian Crawl, James Blake, DMA'S, Wolf Alice and more). Tickets on the website, some shows sold out.",
+  "url": "https://www.sydneyoperahouse.com/on-the-steps",
+  "emoji": "🎤",
+  "lat": -33.8568,
+  "lng": 151.2153,
+  "whatsapp": "",
+  "dates": [
+   "2026-11-28",
+   "2026-11-29",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-12"
+  ]
+ },
+ {
+  "id": "e80",
+  "city": "sydney",
+  "title": "Art After Hours – Art Gallery of NSW",
+  "title_en": "Art After Hours – Art Gallery of NSW",
+  "date": "2026-11-26",
+  "time": "until 22:00",
+  "endDate": "",
+  "cats": [
+   "culture",
+   "parties"
+  ],
+  "address": "Art Gallery of NSW, Art Gallery Rd, The Domain, Sydney NSW 2000",
+  "desc": "ערב אמנות פתוח עד 22:00 בכל יום רביעי. פרטים ומחיר באתר.",
+  "desc_en": "Late-night art every Wednesday, open until 10pm. Details and prices on the website.",
+  "url": "https://www.artgallery.nsw.gov.au/whats-on/art-after-hours/",
+  "emoji": "🎨",
+  "lat": -33.8688,
+  "lng": 151.2174,
+  "whatsapp": "",
+  "repeat": "weekly",
+  "weekday": 3
+ },
+ {
+  "id": "e81",
+  "city": "sydney",
+  "title": "BODY WORLDS: Anatomy of Happiness",
+  "title_en": "BODY WORLDS: Anatomy of Happiness",
+  "date": "2026-11-16",
+  "time": "10:00–18:00",
+  "endDate": "2027-04-04",
+  "cats": [
+   "culture"
+  ],
+  "address": "155 George St, The Rocks NSW 2000",
+  "desc": "תערוכת Body Worlds בראוקס, עד 4.4.2027, 10:00–18:00. כרטיסים מ-$37.",
+  "desc_en": "Body Worlds exhibition in The Rocks, until 4 Apr 2027, 10am-6pm. Tickets from $37.",
+  "url": "https://feverup.com/m/700839",
+  "emoji": "🫀",
+  "lat": -33.859,
+  "lng": 151.2085,
+  "whatsapp": ""
+ },
+ {
+  "id": "e82",
+  "city": "sydney",
+  "title": "J. Cole – The Fall-Off Tour",
+  "title_en": "J. Cole – The Fall-Off Tour",
+  "date": "2026-12-01",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "music"
+  ],
+  "address": "Qudos Bank Arena, Sydney Olympic Park NSW",
+  "desc": "קונצרט J. Cole בסידני, 1.12. כרטיסים דרך המארגנים, שעה ומחיר לא פורסמו כאן.",
+  "desc_en": "J. Cole live in Sydney, 1 Dec. Tickets via the organiser; time and price not listed here.",
+  "url": "https://secretsydney.com/j-cole-australia-tour-2026/",
+  "emoji": "🎤",
+  "lat": -33.8472,
+  "lng": 151.0689,
+  "whatsapp": ""
+ },
+ {
+  "id": "e83",
+  "city": "sydney",
+  "title": "Carols in the Domain",
+  "title_en": "Carols in the Domain",
+  "date": "2026-12-19",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "music",
+   "family"
+  ],
+  "address": "The Domain, Sydney NSW 2000",
+  "desc": "קונצרט חג המולד המסורתי בדומיין, 19.12. שעה ומחיר לא פורסמו כאן, בדקו באתר הרשמי.",
+  "desc_en": "Traditional Christmas carols concert in the Domain, 19 Dec. Time and price not listed here, check the official site.",
+  "url": "https://secretsydney.com/things-to-do-sydney-december/",
+  "emoji": "🎄",
+  "lat": -33.8685,
+  "lng": 151.2144,
+  "whatsapp": ""
  }
 ]
