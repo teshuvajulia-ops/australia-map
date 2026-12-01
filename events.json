@@ -1912,5 +1912,671 @@
   "lat": -33.8685,
   "lng": 151.2144,
   "whatsapp": ""
+ },
+ {
+  "id": "e84",
+  "city": "melbourne",
+  "title": "Crown Christmas River Show",
+  "title_en": "Crown Christmas River Show",
+  "date": "2026-12-04",
+  "time": "",
+  "endDate": "2026-12-25",
+  "cats": [
+   "family",
+   "culture"
+  ],
+  "address": "Yarra Promenade, outside Crown, Southbank VIC 3006",
+  "desc": "4-25.12. מופע חג המולד על הנהר: מזרקות, לייזרים והקרנות עם פס קול חגיגי. פרטים באתר.",
+  "desc_en": "4-25 Dec. Christmas show on the Yarra: fountains, lasers and projections with a festive soundtrack. Details on the site.",
+  "url": "https://whatson.melbourne.vic.gov.au/things-to-do/crown-christmas-river-show",
+  "emoji": "🎆",
+  "lat": -37.8226,
+  "lng": 144.9585,
+  "whatsapp": ""
+ },
+ {
+  "id": "e85",
+  "city": "melbourne",
+  "title": "Christmas Carnival (Birrarung)",
+  "title_en": "Christmas Carnival (Birrarung)",
+  "date": "2026-12-11",
+  "time": "",
+  "endDate": "2026-12-24",
+  "cats": [
+   "family"
+  ],
+  "address": "Birrarung Marr, Melbourne VIC 3000",
+  "desc": "11-24.12. קרנבל חג המולד על גדת הנהר, עם מתקנים כולל Sky Flyer XXL.",
+  "desc_en": "11-24 Dec. Christmas carnival on the banks of the Birrarung with rides including the Sky Flyer XXL.",
+  "url": "https://whatson.melbourne.vic.gov.au/things-to-do/christmas-carnival",
+  "emoji": "🎡",
+  "lat": -37.819,
+  "lng": 144.9727,
+  "whatsapp": ""
+ },
+ {
+  "id": "e86",
+  "city": "melbourne",
+  "title": "Moonlight Cinema (season opens)",
+  "title_en": "Moonlight Cinema (season opens)",
+  "date": "2026-12-02",
+  "time": "",
+  "endDate": "2027-04-11",
+  "cats": [
+   "culture",
+   "outdoors"
+  ],
+  "address": "Central Lawn, Royal Botanic Gardens, Birdwood Ave, Melbourne VIC 3004",
+  "desc": "הקולנוע תחת כיפת הכוכבים חוזר ב-2.12 ופועל עד 11.4. כרטיסים באתר.",
+  "desc_en": "Outdoor cinema under the stars opens 2 Dec and runs to 11 Apr 2027. Tickets on the website.",
+  "url": "https://www.melbourning.com.au/2026/10/29/moonlight-cinema-returns-to-melbourne-with-the-hunger-games-and-summer-movie-favourites/",
+  "emoji": "🎬",
+  "lat": -37.8305,
+  "lng": 144.9795,
+  "whatsapp": ""
+ },
+ {
+  "id": "e87",
+  "city": "melbourne",
+  "title": "Santa Mail pop-up",
+  "title_en": "Santa Mail pop-up",
+  "date": "2026-12-09",
+  "time": "",
+  "endDate": "2026-12-10",
+  "dates": [
+   "2026-12-09",
+   "2026-12-10"
+  ],
+  "cats": [
+   "family"
+  ],
+  "address": "Southern Cross Lane, Melbourne VIC 3000",
+  "desc": "9-10.12. פופ-אפ חינם במרכז העיר: כותבים מכתב לסנטה ושולחים אותו לקוטב הצפוני.",
+  "desc_en": "9-10 Dec. Free pop-up in the CBD: write a Christmas wish and send it to the North Pole.",
+  "url": "https://www.melbourning.com.au/2026/11/26/theres-a-santa-mail-pop-up-coming-to-the-melbourne-cbd-this-december/",
+  "emoji": "💌",
+  "lat": -37.8185,
+  "lng": 144.9525,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e88",
+  "city": "melbourne",
+  "title": "Carols by the Lake (Coburg)",
+  "title_en": "Carols by the Lake (Coburg)",
+  "date": "2026-12-05",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "music",
+   "community"
+  ],
+  "address": "Coburg Lake Reserve, Coburg VIC 3058",
+  "desc": "שירי חג המולד ליד האגם בקוברג, שבת 5.12. שעה ומחיר בקישור.",
+  "desc_en": "Christmas carols by the lake in Coburg, Sat 5 Dec. Time and price on the event page.",
+  "url": "https://www.facebook.com/events/1493549895996649/",
+  "emoji": "🎄",
+  "lat": -37.7305,
+  "lng": 144.9525,
+  "whatsapp": ""
+ },
+ {
+  "id": "e89",
+  "city": "melbourne",
+  "title": "Carols in Queens Park (Moonee Ponds)",
+  "title_en": "Carols in Queens Park (Moonee Ponds)",
+  "date": "2026-12-05",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "music",
+   "family"
+  ],
+  "address": "Queens Park, Moonee Ponds VIC 3039",
+  "desc": "שבת 5.12. שירי חג המולד עם שווקים, משאיות אוכל וצילום עם סנטה.",
+  "desc_en": "Sat 5 Dec. Carols with markets, food trucks and a Santa photo.",
+  "url": "https://mvcc.vic.gov.au/play/arts-and-culture/festivals-and-events/carols-in-queens-park/",
+  "emoji": "🎤",
+  "lat": -37.7586,
+  "lng": 144.9167,
+  "whatsapp": ""
+ },
+ {
+  "id": "e90",
+  "city": "melbourne",
+  "title": "Vida Melbourne Latin Festival",
+  "title_en": "Vida Melbourne Latin Festival",
+  "date": "2026-12-05",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "music",
+   "community",
+   "food"
+  ],
+  "address": "Yarraville Gardens, Yarraville VIC 3013",
+  "desc": "שבת 5.12. פסטיבל לטיני בגני יראוויל.",
+  "desc_en": "Sat 5 Dec. Latin festival at Yarraville Gardens.",
+  "url": "https://www.melbournelatinsummerfestival.com/",
+  "emoji": "💃",
+  "lat": -37.8164,
+  "lng": 144.8888,
+  "whatsapp": ""
+ },
+ {
+  "id": "e91",
+  "city": "melbourne",
+  "title": "District Docklands Christmas Market",
+  "title_en": "District Docklands Christmas Market",
+  "date": "2026-12-06",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets"
+  ],
+  "address": "The District Docklands, Docklands VIC 3008",
+  "desc": "שוק חג המולד בדוקלנדס, יום ראשון 6.12.",
+  "desc_en": "Christmas market at The District Docklands, Sun 6 Dec.",
+  "url": "https://marketsandstallholders.com/events/district-docklands-christmas-market/",
+  "emoji": "🛍️",
+  "lat": -37.8165,
+  "lng": 144.9453,
+  "whatsapp": ""
+ },
+ {
+  "id": "e92",
+  "city": "melbourne",
+  "title": "Yarra Carols in the Park (Curtain Square)",
+  "title_en": "Yarra Carols in the Park (Curtain Square)",
+  "date": "2026-12-10",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "music",
+   "community"
+  ],
+  "address": "Curtain Square, Carlton North VIC 3054",
+  "desc": "חמישי 10.12. שירי חג המולד בפארק של עיריית יארה.",
+  "desc_en": "Thu 10 Dec. Carols in the park run by Yarra City Council.",
+  "url": "https://www.yarracity.vic.gov.au/things-to-do/arts/events/carols-park",
+  "emoji": "🎄",
+  "lat": -37.8008,
+  "lng": 144.9669,
+  "whatsapp": ""
+ },
+ {
+  "id": "e93",
+  "city": "melbourne",
+  "title": "Summer Solstice Herbalism Market",
+  "title_en": "Summer Solstice Herbalism Market",
+  "date": "2026-12-12",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets",
+   "community"
+  ],
+  "address": "Abbotsford Convent, 1 St Heliers St, Abbotsford VIC 3067",
+  "desc": "שבת 12.12. שוק צמחי מרפא ויצירה במנזר אבוטספורד.",
+  "desc_en": "Sat 12 Dec. Herbalism market at Abbotsford Convent.",
+  "url": "https://www.facebook.com/events/s/summer-solstice-herbalism-mark/1685961125995437/",
+  "emoji": "🌿",
+  "lat": -37.8029,
+  "lng": 144.9992,
+  "whatsapp": ""
+ },
+ {
+  "id": "e94",
+  "city": "melbourne",
+  "title": "BIG Boho Christmas Market",
+  "title_en": "BIG Boho Christmas Market",
+  "date": "2026-12-13",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets"
+  ],
+  "address": "The Atrium, Federation Square, Melbourne VIC 3000",
+  "desc": "יום ראשון 13.12. שוק חג המולד בסגנון בוהו באטריום של Fed Square.",
+  "desc_en": "Sun 13 Dec. Boho-style Christmas market in the Fed Square Atrium.",
+  "url": "https://www.boholuxemarket.com/",
+  "emoji": "🎁",
+  "lat": -37.818,
+  "lng": 144.9691,
+  "whatsapp": ""
+ },
+ {
+  "id": "e95",
+  "city": "melbourne",
+  "title": "NGV Triennial (opens)",
+  "title_en": "NGV Triennial (opens)",
+  "date": "2026-12-13",
+  "time": "",
+  "endDate": "2027-04-11",
+  "cats": [
+   "culture"
+  ],
+  "address": "NGV International, 180 St Kilda Rd, Melbourne VIC 3004",
+  "desc": "נפתח ב-13.12 ונמשך עד 11.4. יותר מ-80 פרויקטים של אמנות ועיצוב עכשווי. פרטי כניסה באתר.",
+  "desc_en": "Opens 13 Dec, runs to 11 Apr 2027. 80+ contemporary art and design projects. Entry details on the website.",
+  "url": "https://www.ngv.vic.gov.au/triennial-2026/home/",
+  "emoji": "🖼️",
+  "lat": -37.8226,
+  "lng": 144.9689,
+  "whatsapp": ""
+ },
+ {
+  "id": "e96",
+  "city": "melbourne",
+  "title": "Coburg Night Market",
+  "title_en": "Coburg Night Market",
+  "date": "2026-12-17",
+  "time": "",
+  "endDate": "2026-12-19",
+  "dates": [
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19"
+  ],
+  "cats": [
+   "markets",
+   "food"
+  ],
+  "address": "Coburg VIC 3058",
+  "desc": "17-19.12. שלושה ערבים של שוק לילה בקוברג. מיקום מדויק ושעות בקישור.",
+  "desc_en": "17-19 Dec. Three nights of night market in Coburg. Exact location and hours on the event page.",
+  "url": "https://www.facebook.com/events/973817305748011",
+  "emoji": "🌙",
+  "lat": -37.743,
+  "lng": 144.964,
+  "whatsapp": ""
+ },
+ {
+  "id": "e97",
+  "city": "melbourne",
+  "title": "Whitehorse Carols (Nunawading)",
+  "title_en": "Whitehorse Carols (Nunawading)",
+  "date": "2026-12-19",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "music",
+   "family"
+  ],
+  "address": "Nunawading VIC 3131",
+  "desc": "שבת 19.12. שירי חג המולד חינם עם Casey Donovan, Kings of Christmas, Rob Mills ו-Bobby Fox.",
+  "desc_en": "Sat 19 Dec. Free carols with Casey Donovan, Kings of Christmas, Rob Mills and Bobby Fox.",
+  "url": "https://www.creativewhitehorse.vic.gov.au/carols",
+  "emoji": "🎶",
+  "lat": -37.8198,
+  "lng": 145.1747,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e98",
+  "city": "melbourne",
+  "title": "Koorie Art Show (opens)",
+  "title_en": "Koorie Art Show (opens)",
+  "date": "2026-12-05",
+  "time": "",
+  "endDate": "2027-07-11",
+  "cats": [
+   "culture"
+  ],
+  "address": "Federation Square, Melbourne VIC 3000",
+  "desc": "נפתח ב-5.12 בפד סקוור. יותר מ-130 יצירות של אמנים ממקורות הילידים של ויקטוריה.",
+  "desc_en": "Opens 5 Dec at Fed Square. 130+ works by Victorian First Peoples artists.",
+  "url": "https://www.melbourning.com.au/2026/11/17/koorie-art-show-returns-to-fed-square-with-more-than-130-works-by-victorian-first-peoples-artists/",
+  "emoji": "🎨",
+  "lat": -37.818,
+  "lng": 144.9691,
+  "whatsapp": ""
+ },
+ {
+  "id": "e99",
+  "city": "sydney",
+  "title": "Green Square Market After Dark",
+  "title_en": "Green Square Market After Dark",
+  "date": "2026-12-03",
+  "time": "17:00–21:00",
+  "endDate": "",
+  "cats": [
+   "markets",
+   "food"
+  ],
+  "address": "Green Square Plaza, Zetland NSW 2017",
+  "desc": "חמישי 3.12, 17:00–21:00. שוק ערב. כניסה חופשית.",
+  "desc_en": "Thu 3 Dec, 5pm-9pm. Evening market. Free entry.",
+  "url": "https://fashionjournal.com.au/life/things-to-do-sydney/",
+  "emoji": "🌙",
+  "lat": -33.9066,
+  "lng": 151.207,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e100",
+  "city": "sydney",
+  "title": "Royal Randwick Christmas Market",
+  "title_en": "Royal Randwick Christmas Market",
+  "date": "2026-12-04",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets"
+  ],
+  "address": "Royal Randwick Racecourse, Alison Rd, Randwick NSW 2031",
+  "desc": "שישי 4.12. שוק חג המולד בהיפודרום רנדוויק. כניסה חופשית.",
+  "desc_en": "Fri 4 Dec. Christmas market at Royal Randwick. Free entry.",
+  "url": "https://foodfestivals.com.au/events/royal-randwick-christmas-market-2026",
+  "emoji": "🎄",
+  "lat": -33.906,
+  "lng": 151.2275,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e101",
+  "city": "sydney",
+  "title": "Chinatown Night Market",
+  "title_en": "Chinatown Night Market",
+  "date": "2026-12-04",
+  "time": "17:00–22:00",
+  "endDate": "2026-12-18",
+  "dates": [
+   "2026-12-04",
+   "2026-12-11",
+   "2026-12-18"
+  ],
+  "cats": [
+   "markets",
+   "food"
+  ],
+  "address": "Dixon St, Haymarket NSW 2000",
+  "desc": "כל יום שישי, 17:00–22:00. שוק אוכל ברחוב דיקסון. משלמים על מה שאוכלים.",
+  "desc_en": "Every Friday, 5pm-10pm. Street food on Dixon Street. Pay as you go.",
+  "url": "https://fashionjournal.com.au/life/things-to-do-sydney/",
+  "emoji": "🥟",
+  "lat": -33.8786,
+  "lng": 151.2035,
+  "whatsapp": ""
+ },
+ {
+  "id": "e102",
+  "city": "sydney",
+  "title": "Potts Point Christmas Fair",
+  "title_en": "Potts Point Christmas Fair",
+  "date": "2026-12-05",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets",
+   "community"
+  ],
+  "address": "Macleay St & Darlinghurst Rd, Potts Point NSW 2011",
+  "desc": "שבת 5.12. יריד חג המולד ברחוב מקליי. כניסה חופשית.",
+  "desc_en": "Sat 5 Dec. Christmas fair on Macleay Street. Free entry.",
+  "url": "https://foodfestivals.com.au/events/potts-point-christmas-fair-2026",
+  "emoji": "🎅",
+  "lat": -33.8745,
+  "lng": 151.225,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e103",
+  "city": "sydney",
+  "title": "Sydney Street Fair (Marrickville)",
+  "title_en": "Sydney Street Fair (Marrickville)",
+  "date": "2026-12-05",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets",
+   "community"
+  ],
+  "address": "Sydney St, Marrickville NSW 2204",
+  "desc": "שבת 5.12. יריד רחוב של יוצרים במריקוויל.",
+  "desc_en": "Sat 5 Dec. Makers' street fair in Marrickville.",
+  "url": "https://www.instagram.com/marrickville.makers/",
+  "emoji": "🛍️",
+  "lat": -33.9115,
+  "lng": 151.156,
+  "whatsapp": ""
+ },
+ {
+  "id": "e104",
+  "city": "sydney",
+  "title": "Coal Loader Artisans Christmas Market",
+  "title_en": "Coal Loader Artisans Christmas Market",
+  "date": "2026-12-06",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets"
+  ],
+  "address": "The Coal Loader, 2 Balls Head Dr, Waverton NSW 2060",
+  "desc": "יום ראשון 6.12. שוק חג המולד של בעלי מלאכה בקואל לואדר.",
+  "desc_en": "Sun 6 Dec. Artisans' Christmas market at The Coal Loader.",
+  "url": "https://www.instagram.com/north.sydney/p/DgVzO_TDXlA/?img_index=1",
+  "emoji": "🎁",
+  "lat": -33.848,
+  "lng": 151.1965,
+  "whatsapp": ""
+ },
+ {
+  "id": "e105",
+  "city": "sydney",
+  "title": "Jolly Christmas Nights (Circular Quay)",
+  "title_en": "Jolly Christmas Nights (Circular Quay)",
+  "date": "2026-12-10",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets",
+   "food"
+  ],
+  "address": "Circular Quay & The Rocks, Sydney NSW 2000",
+  "desc": "חמישי 10.12. שוק חג המולד בלילה בצירקולר קיי. כניסה חופשית.",
+  "desc_en": "Thu 10 Dec. Christmas night market at Circular Quay. Free entry.",
+  "url": "https://foodfestivals.com.au/events/jolly-market-christmas-nights-2026",
+  "emoji": "🎄",
+  "lat": -33.861,
+  "lng": 151.2105,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e106",
+  "city": "sydney",
+  "title": "Mosman Christmas Night Market",
+  "title_en": "Mosman Christmas Night Market",
+  "date": "2026-12-10",
+  "time": "16:30–21:00",
+  "endDate": "",
+  "cats": [
+   "markets",
+   "community"
+  ],
+  "address": "Mosman Square & Village Green, Mosman NSW 2088",
+  "desc": "חמישי 10.12, 16:30–21:00. שוק חג המולד בלילה במוסמן.",
+  "desc_en": "Thu 10 Dec, 4:30pm-9pm. Christmas night market in Mosman.",
+  "url": "https://foodfestivals.com.au/events/mosman-christmas-night-market",
+  "emoji": "🌙",
+  "lat": -33.8265,
+  "lng": 151.244,
+  "whatsapp": ""
+ },
+ {
+  "id": "e107",
+  "city": "sydney",
+  "title": "French Christmas Market (Lycée Condorcet)",
+  "title_en": "French Christmas Market (Lycée Condorcet)",
+  "date": "2026-12-12",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets",
+   "community",
+   "food"
+  ],
+  "address": "Lycée Condorcet de Sydney, Maroubra NSW 2035",
+  "desc": "שבת 12.12. שוק חג המולד צרפתי בבית הספר Lycée Condorcet במרובדה. כניסה חופשית.",
+  "desc_en": "Sat 12 Dec. French Christmas market at Lycée Condorcet in Maroubra. Free entry.",
+  "url": "https://www.condorcet.com.au/french-christmas-market-by-lcs-2026/",
+  "emoji": "🥐",
+  "lat": -33.9455,
+  "lng": 151.239,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e108",
+  "city": "sydney",
+  "title": "Ryde Wharf Christmas Market",
+  "title_en": "Ryde Wharf Christmas Market",
+  "date": "2026-12-13",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets"
+  ],
+  "address": "Anderson Park, Meadowbank NSW 2114",
+  "desc": "יום ראשון 13.12. שוק חג המולד ליד המזח של ריד. כניסה חופשית.",
+  "desc_en": "Sun 13 Dec. Christmas market by Ryde Wharf. Free entry.",
+  "url": "https://foodfestivals.com.au/events/ryde-wharf-christmas-market-2026",
+  "emoji": "🎄",
+  "lat": -33.8148,
+  "lng": 151.0903,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e109",
+  "city": "sydney",
+  "title": "Christmas Twilight Markets (Bondi Junction)",
+  "title_en": "Christmas Twilight Markets (Bondi Junction)",
+  "date": "2026-12-17",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets"
+  ],
+  "address": "Oxford St Mall (Newland St end), Bondi Junction NSW 2022",
+  "desc": "חמישי 17.12. שוק חג המולד בשקיעה במדרחוב אוקספורד, בונדי ג'נקשן.",
+  "desc_en": "Thu 17 Dec. Twilight Christmas market on the Oxford Street Mall, Bondi Junction.",
+  "url": "https://foodfestivals.com.au/events/junction-markets-christmas-twilight-2026",
+  "emoji": "🌆",
+  "lat": -33.8913,
+  "lng": 151.2494,
+  "whatsapp": ""
+ },
+ {
+  "id": "e110",
+  "city": "sydney",
+  "title": "Parramatta Square Christmas Markets",
+  "title_en": "Parramatta Square Christmas Markets",
+  "date": "2026-12-17",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets",
+   "community"
+  ],
+  "address": "Parramatta Square, Parramatta NSW 2150",
+  "desc": "חמישי 17.12. שוק חג המולד בפארמטה סקוור. כניסה חופשית.",
+  "desc_en": "Thu 17 Dec. Christmas markets at Parramatta Square. Free entry.",
+  "url": "https://foodfestivals.com.au/events/parramatta-christmas-markets",
+  "emoji": "🎄",
+  "lat": -33.815,
+  "lng": 151.0035,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e111",
+  "city": "sydney",
+  "title": "EQ Christmas Market",
+  "title_en": "EQ Christmas Market",
+  "date": "2026-12-19",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets"
+  ],
+  "address": "The Market Canopy, Entertainment Quarter, Moore Park NSW 2021",
+  "desc": "שבת 19.12. שוק חג המולד ב-EQ. כניסה חופשית.",
+  "desc_en": "Sat 19 Dec. Christmas market at EQ. Free entry.",
+  "url": "https://foodfestivals.com.au/events/eq-christmas-market-2026",
+  "emoji": "🎁",
+  "lat": -33.893,
+  "lng": 151.2225,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e112",
+  "city": "sydney",
+  "title": "Paddington Christmas Market",
+  "title_en": "Paddington Christmas Market",
+  "date": "2026-12-19",
+  "time": "",
+  "endDate": "",
+  "cats": [
+   "markets"
+  ],
+  "address": "Paddington Markets, 395 Oxford St, Paddington NSW 2021",
+  "desc": "שבת 19.12. שוק חג המולד בפדינגטון.",
+  "desc_en": "Sat 19 Dec. Christmas market in Paddington.",
+  "url": "https://www.paddingtonmarkets.com.au/",
+  "emoji": "🎅",
+  "lat": -33.8845,
+  "lng": 151.2275,
+  "whatsapp": ""
+ },
+ {
+  "id": "e113",
+  "city": "sydney",
+  "title": "Club Riviera at Barangaroo (ST-GERMAIN)",
+  "title_en": "Club Riviera at Barangaroo (ST-GERMAIN)",
+  "date": "2026-11-20",
+  "time": "",
+  "endDate": "2026-12-19",
+  "cats": [
+   "food",
+   "community"
+  ],
+  "address": "Streets of Barangaroo, Sydney NSW 2000",
+  "desc": "עד 19.12. כניסה חופשית. בידור חי בחמישי-שישי (12:00–14:00 ו-16:30–18:30) ובשבת 14:00–17:00. קוקטייל Hugo Spritz ב-$16 במקומות משתתפים.",
+  "desc_en": "Until 19 Dec. Free entry. Live entertainment Thu/Fri 12-2pm and 4:30-6:30pm, Sat 2-5pm. Hugo Spritz $16 at participating venues.",
+  "url": "https://fashionjournal.com.au/life/things-to-do-sydney/",
+  "emoji": "🍹",
+  "lat": -33.861,
+  "lng": 151.2015,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e114",
+  "city": "sydney",
+  "title": "Takashi Murakami at the Art Gallery of NSW (opens)",
+  "title_en": "Takashi Murakami at the Art Gallery of NSW (opens)",
+  "date": "2026-12-05",
+  "time": "",
+  "endDate": "2027-07-18",
+  "cats": [
+   "culture"
+  ],
+  "address": "Art Gallery of NSW, Art Gallery Rd, The Domain, Sydney NSW 2000",
+  "desc": "נפתח ב-5.12. כרטיסים מ-$45 בימות השבוע, נוער $15, עד גיל 12 חינם.",
+  "desc_en": "Opens 5 Dec. Adults from $45 on weekdays, youth $15, under 12s free.",
+  "url": "https://www.artgallery.nsw.gov.au/whats-on/exhibitions/takashi-murakami/",
+  "emoji": "🎨",
+  "lat": -33.8688,
+  "lng": 151.2174,
+  "whatsapp": "",
+  "free": false
  }
 ]
