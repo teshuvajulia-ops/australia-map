@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>City Guides | CITYSIDE</title>
+<meta name="description" content="Guides for newcomers in Melbourne and Sydney: what's on this week, run clubs, language exchanges, neighbourhoods and Christmas events.">
+<link rel="canonical" href="https://cityside.app/guides/">
+<link rel="icon" href="/icon-192.png">
+<meta property="og:title" content="City Guides | CITYSIDE">
+<meta property="og:description" content="What's on this week, run clubs, language exchanges and neighbourhood guides for Melbourne and Sydney.">
+<meta property="og:url" content="https://cityside.app/guides/">
+<meta property="og:image" content="https://cityside.app/logo-cityside.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and welcoming for newcomers
+   IDEA a city pocket guide: the skyline strip on a transit card, two cities side by side
+   PICTURE wide illustrated skyline, Melbourne left (tram, towers), Sydney right (bridge, sails); the chosen city lights up
+   COLOUR white ground, ink, coral lead #e8492b, tram green support #0d7a50, sky blue fields
+   TYPE Archivo 800 display + Atkinson Hyperlegible text (built for legibility)
+   LAYOUT title over full-width skyline band, sticky filter bar, card grid 3/2/1 cols; reader opens as a full article sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#17181a,#f2f1ee);--soft:light-dark(#555a60,#b8bcc2);--line:light-dark(#e3e3df,#2c2e33);--card:light-dark(#ffffff,#1a1c20);--coral:light-dark(#d63f20,#ff7a5c);--coralbg:light-dark(#ffe9e3,#3a1f19);--green:light-dark(#0d7a50,#4fd19a);--greenbg:light-dark(#dff3ea,#14302a);--blue:light-dark(#1d5fa8,#7db4f5);--bluebg:light-dark(#e2eefb,#172840);--gold:light-dark(#8a5a00,#f0c04a);--goldbg:light-dark(#fff1cf,#3a2f14);--sky:light-dark(#cfe6fb,#1b2a3d);--sky2:light-dark(#fbe3d6,#2a1d24);--far:light-dark(#9fc3e6,#2b3c55);--near:light-dark(#2b3e57,#0b0f15);--water:light-dark(#5d9bd6,#1c3550);--fs:17px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:var(--fs)/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:20}
+.skip:focus{left:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{padding-block:28px 18px}
+.brand{display:flex;align-items:center;gap:10px;font:800 18px/1 Archivo,sans-serif;color:var(--ink);text-decoration:none}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--coral);display:grid;place-items:center;color:#fff;font-style:normal}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top a.map{font-weight:700;color:var(--ink);text-decoration:none;border:2px solid var(--ink);padding:8px 16px;border-radius:999px;white-space:nowrap}
+.top a.map:hover{background:var(--ink);color:var(--bg)}
+h1{font:800 clamp(34px,5.4vw,56px)/1.04 Archivo,sans-serif;letter-spacing:-.02em;margin:26px 0 10px;max-width:16ch}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:58ch;margin:0}
+.fig{position:relative;height:clamp(170px,24vw,280px);margin-top:22px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tags{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:space-between;pointer-events:none}
+.tags span{font:700 14px/1 Archivo,sans-serif;background:var(--bg);color:var(--ink);padding:7px 12px;border-radius:999px;transition:opacity .3s}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:12px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.controls{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,260px);gap:12px 18px;align-items:center}
+.seg{display:flex;background:var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button,.chips button{font:700 15px/1 "Atkinson Hyperlegible",sans-serif;border:0;cursor:pointer;color:var(--ink);background:transparent;padding:10px 14px;border-radius:999px;min-height:40px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 2px rgb(0 0 0/.15)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:2px solid var(--line);flex:none}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{position:relative}
+.search input{width:100%;font:16px "Atkinson Hyperlegible",sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.search input:focus{border-color:var(--ink);outline:none}
+main{padding-block:26px 56px}
+.count{color:var(--soft);margin:0 0 16px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;padding:0;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--ink)}
+.card .head{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.k-week .head{background:var(--coralbg);color:var(--coral)}
+.k-guide .head{background:var(--greenbg);color:var(--green)}
+.k-hood .head{background:var(--bluebg);color:var(--blue)}
+.k-season .head{background:var(--goldbg);color:var(--gold)}
+.card .city{background:var(--card);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font:800 21px/1.18 Archivo,sans-serif;letter-spacing:-.01em;margin:0}
+.card p{margin:0;color:var(--soft);font-size:16px}
+.card .read{margin-top:auto;padding-top:8px;font-size:14px;color:var(--soft)}
+.card .read b{color:var(--ink)}
+.empty{padding:40px;border:2px dashed var(--line);border-radius:16px;text-align:center;color:var(--soft)}
+.empty button{margin-top:12px;font:700 15px "Atkinson Hyperlegible",sans-serif;border:2px solid var(--ink);background:none;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--soft);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.4)}
+.rtop{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px;z-index:2}
+.rtop .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:760px}
+.back{font:700 16px "Atkinson Hyperlegible",sans-serif;background:none;border:0;color:var(--ink);cursor:pointer;padding:10px 4px;min-height:44px}
+.size{display:flex;gap:4px;align-items:center}
+.size span{font-size:14px;color:var(--soft);margin-right:4px}
+.size button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-family:Archivo,sans-serif;font-weight:700}
+.size button[aria-pressed=true]{border-color:var(--ink)}
+article{max-width:760px;margin:0 auto;padding-block:24px 64px}
+article .kick{display:inline-block;font-weight:700;font-size:15px;padding:6px 12px;border-radius:999px}
+article h1{font-size:clamp(30px,4.6vw,44px);max-width:20ch;margin:14px 0 10px}
+article .dek{font-size:1.12em;color:var(--soft);margin:0 0 6px}
+article .upd{font-size:14px;color:var(--soft);margin:0 0 24px}
+article h3{font:800 1.3em/1.2 Archivo,sans-serif;margin:34px 0 8px;letter-spacing:-.01em}
+article p,article li{max-width:66ch}
+article ul{padding-left:1.2em}
+article li{margin-bottom:6px}
+.item{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--card)}
+.item h4{font:800 1.1em/1.25 Archivo,sans-serif;margin:0 0 6px}
+.item p{margin:0 0 10px}
+.item dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0;font-size:.94em}
+.item dt{font-weight:700}
+.item dd{margin:0}
+.free{display:inline-block;background:var(--greenbg);color:var(--green);font-weight:700;font-size:13px;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.paid{background:var(--goldbg);color:var(--gold)}
+.note{background:var(--bluebg);border-radius:12px;padding:14px 16px;margin:24px 0}
+.cta{margin-top:34px;padding:22px;border-radius:16px;background:var(--coral);color:#fff}
+.cta h3{margin:0 0 6px;color:#fff}
+.cta p{margin:0 0 14px}
+.cta a{display:inline-block;background:#fff;color:#17181a;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:auto minmax(0,1fr)}.search{grid-column:1/-1}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.controls{grid-template-columns:minmax(0,1fr)}.seg{justify-self:start}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.size span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#list">Skip to guides</a>
+<header class="pad">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://cityside.app/"><i>C</i>Cityside</a>
+      <a class="map" href="https://cityside.app/">Open the map</a>
+    </div>
+    <h1>Your guide to Melbourne and Sydney</h1>
+    <p class="lede">Free things to do, run clubs, language exchanges and neighbourhood guides, written for people who just arrived and want to meet others.</p>
+  </div>
+</header>
+<div class="pad"><div class="wrap fig" id="fig" aria-hidden="true"><svg id="sky"></svg><div class="tags"><span id="tMel">Melbourne</span><span id="tSyd">Sydney</span></div></div></div>
+
+<div class="bar pad" role="search">
+  <div class="wrap controls">
+    <div class="seg" id="cities" aria-label="Choose city">
+      <button data-c="all" aria-pressed="true">Both</button>
+      <button data-c="mel" aria-pressed="false">Melbourne</button>
+      <button data-c="syd" aria-pressed="false">Sydney</button>
+    </div>
+    <div class="chips" id="cats" aria-label="Choose type">
+      <button data-k="all" aria-pressed="true">All</button>
+      <button data-k="week" aria-pressed="false">This week</button>
+      <button data-k="guide" aria-pressed="false">Guides</button>
+      <button data-k="hood" aria-pressed="false">Neighbourhoods</button>
+      <button data-k="season" aria-pressed="false">Seasonal</button>
+    </div>
+    <div class="search"><label for="q" class="sr">Search guides</label><input id="q" type="search" placeholder="Search: running, markets, Bondi…" autocomplete="off"></div>
+  </div>
+</div>
+
+<main class="pad" id="list" tabindex="-1">
+  <div class="wrap">
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<footer class="pad"><div class="wrap"><span>Cityside: events, run clubs and communities for newcomers in Melbourne and Sydney.</span><a href="https://cityside.app/">cityside.app</a></div></footer>
+
+<dialog id="reader" aria-labelledby="aTitle">
+  <div class="rtop pad"><div class="wrap">
+    <button class="back" id="close">← All guides</button>
+    <div class="size" role="group" aria-label="Text size"><span>Text size</span><button data-s="17" aria-pressed="true" style="font-size:14px">A</button><button data-s="19" aria-pressed="false" style="font-size:17px">A</button><button data-s="22" aria-pressed="false" style="font-size:20px">A</button></div>
+  </div></div>
+  <article class="pad" id="art"></article>
+</dialog>
+
+<script>
+{
+const KIND={week:'This week',guide:'Guide',hood:'Neighbourhood',season:'Seasonal'};
+const CITY={mel:'Melbourne',syd:'Sydney',both:'Both cities'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const it=(name,txt,rows,free)=>`<div class="item"><h4>${name}${free===true?'<span class="free">Free</span>':free?`<span class="free paid">${free}</span>`:''}</h4><p>${txt}</p><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
+const CHECKED='Facts checked 1 December 2026';
+const A=[
+{id:'sydney-language-exchange',city:'syd',k:'guide',min:3,upd:CHECKED,title:'Where to find a language exchange in Sydney',dek:'Practise English (or any language) and make friends from around the world over a drink.',body:`
+<p>Language exchanges are one of the easiest ways to meet people in a new city. Everyone is there to talk, so you never have to break the ice yourself.</p>
+${it('Tuesday Language Exchange, Sydney CBD','A regular mingle night run by the Sydney Language Exchange group on Meetup, with discounted house beer and wine (about $6).',[['When','Tuesdays, 6pm'],['Where','The Shark Hotel, 127 Liverpool St, upstairs near the main bar'],['Cost','No entry fee listed. Registration on Meetup is required, and you need to bring physical photo ID.']])}
+${it('Lidcombe Language Exchange','The same group’s monthly session in the west, a good option if you live out that way.',[['When','First Friday of each month, 6:30pm'],['Where','Royal Oak Hotel, 46 Railway St, Lidcombe'],['Cost','Not stated, check Meetup']])}
+<div class="note"><b>Tip:</b> RSVP on Meetup before you go. Hosts plan tables around numbers, and venues can change. Find the group by searching for Sydney Language Exchange on Meetup.</div>`},
+{id:'meeting-people-melbourne',city:'mel',k:'guide',min:4,upd:CHECKED,title:'Your first month in Melbourne: how to meet people',dek:'A simple weekly rhythm for making real friends after you land, using free and cheap things.',body:`
+<p>Moving to a new city can feel lonely, even a friendly one. The trick is repetition: go to the same few things every week and faces turn into friends.</p>
+<h3>A sample week</h3>
+${it('Tuesday evening: Gunn Runners','A social run from the pub to Albert Park Lake. Meet at 6pm for a 6:30pm start. First run is free, then about $5 (schedule from Time Out Melbourne, so confirm with the club).',[['Where','Limerick Arms Hotel, South Melbourne'],['Cost','First run free, then about $5']],'First run free')}
+${it('Wednesday morning, every second week: Ate Miles','A relaxed run that ends with a coffee.',[['When','Fortnightly Wednesdays, 7am (confirm with the club)'],['Where','MAAP LAB, Collingwood'],['Cost','Free, coffee provided']],true)}
+${it('Saturday morning: Run the Tan','A free group run on the Tan track around the Royal Botanic Gardens, starting Saturday 5 December and then every Saturday until 31 July. No booking.',[['When','Saturdays, 8am to 10am'],['Where','Pillars of Wisdom, Tan Track']],true)}
+${it('Saturday morning: parkrun','A free 5km run or walk in about 40 parks. Register once online and get your barcode.',[['When','Saturdays, 8am'],['Where','Find your nearest at parkrun.com.au']],true)}
+<h3>Habits that help</h3>
+<ul><li>Pick two regular things and go three weeks in a row before judging them.</li><li>Arrive early. Small groups are easier to join than big circles.</li><li>Swap Instagram or WhatsApp before you leave, then suggest one specific plan.</li><li>Join the Cityside WhatsApp group and reply when someone asks who is going.</li><li>For night markets, carols and other one-off events, open the Cityside map.</li></ul>`},
+{id:'st-kilda',city:'mel',k:'hood',min:3,upd:CHECKED,title:'St Kilda: a newcomer’s guide',dek:'Beach, cake shops and sunsets by the bay. Melbourne’s seaside suburb is a favourite first home for new arrivals.',body:`
+<p>St Kilda is where Melbourne goes to the beach. It is lively, a little scruffy, very international and full of backpackers and young professionals, which makes it easy to meet people.</p>
+<h3>The vibe</h3><p>Palm trees, a long foreshore, cafés that open early and bars that stay busy. Summer evenings on the beach are the main event.</p>
+<h3>Don't miss</h3>
+<ul><li><b>Acland Street</b> for its old-school cake shop windows.</li><li><b>Luna Park</b>, the historic seaside amusement park with the giant smiling face.</li><li><b>Little penguins</b> at the St Kilda breakwater around dusk. Watch quietly from a distance and never use flash.</li><li><b>The Esplanade Market</b> on Sundays for local makers.</li></ul>
+<h3>Getting around</h3><p>Trams run between St Kilda and the city, and the beach path is flat and good for walking or cycling.</p>
+<h3>Meeting people here</h3><p>Look for a morning beach run, sunset volleyball or a social swim. The Cityside map lists beach volleyball at Republica on St Kilda Beach.</p>`},
+{id:'fitzroy',city:'mel',k:'hood',min:3,upd:CHECKED,title:'Fitzroy: a newcomer’s guide',dek:'Vintage shops, live music and street art. Melbourne’s creative heart, just north of the city.',body:`
+<p>Fitzroy is one of Melbourne's original creative neighbourhoods: terrace houses, laneway murals, independent bookshops and some of the city's best live music pubs.</p>
+<h3>Don't miss</h3>
+<ul><li><b>Brunswick Street and Gertrude Street</b> for cafés, vintage shops and small galleries.</li><li><b>Smith Street</b> on the Collingwood side for food and bars.</li><li><b>Rose Street Artists' Market</b> on weekends for local makers.</li><li><b>Street art</b> in the side lanes, best seen on foot.</li></ul>
+<h3>Getting around</h3><p>It is a short tram ride or an easy walk from the CBD.</p>
+<div class="note"><b>Good to know:</b> Fitzroy Gardens are not in Fitzroy. They are in East Melbourne, next to the city.</div>
+<h3>Meeting people here</h3><p>Gig nights, life drawing and craft workshops are everywhere, and the inner north has several social run clubs.</p>`},
+{id:'bondi',city:'syd',k:'hood',min:3,upd:CHECKED,title:'Bondi: a newcomer’s guide',dek:'Australia’s most famous beach, a world-class coastal walk and a huge newcomer community.',body:`
+<p>Bondi is busy, beautiful and full of people who just moved to Sydney. Expect surfers at sunrise, cafés packed by nine and a strong fitness culture.</p>
+<h3>Don't miss</h3>
+<ul><li><b>Bondi to Coogee coastal walk</b>, about 6km of cliffs, beaches and ocean pools.</li><li><b>Bondi Icebergs</b>, the ocean pool at the south end of the beach.</li><li><b>Bondi Pavilion</b> for community events and exhibitions.</li></ul>
+<h3>Getting around</h3><p>Take the train to Bondi Junction, then a short bus to the beach. Buses also run to Bondi from the city.</p>
+<h3>Safety tip</h3><p>Always swim between the red and yellow flags. Bondi has strong rips, even on calm-looking days.</p>
+<h3>Meeting people here</h3><p>Morning run clubs, beach volleyball and social swims are easy ways in. The Cityside map lists Bondi Beach Run Club and The Sydney Run Club.</p>`},
+{id:'newtown',city:'syd',k:'hood',min:3,upd:CHECKED,title:'Newtown: a newcomer’s guide',dek:'Sydney’s inner-west village of street art, cheap eats, bookshops and live music.',body:`
+<p>Newtown is relaxed, creative and welcoming. It is one of the best places in Sydney to eat well without spending much, and there is something on most nights.</p>
+<h3>Don't miss</h3>
+<ul><li><b>King Street</b>, a long strip of Thai, Vietnamese, Ethiopian and more.</li><li><b>Enmore Road</b> and the Enmore Theatre for gigs and comedy.</li><li><b>Street art</b> on the side streets and laneway walls.</li><li><b>Camperdown Memorial Rest Park</b> for picnics on summer evenings.</li></ul>
+<h3>Getting around</h3><p>Newtown station is a few minutes from Central by train, and buses run along King Street.</p>
+<h3>Meeting people here</h3><p>Trivia nights, open mics and gigs make it easy to become a regular.</p>`},
+{id:'new-years-eve',city:'both',k:'season',min:3,upd:CHECKED,title:'New Year’s Eve in Melbourne and Sydney',dek:'Where to watch the fireworks for free, and how to plan the night.',body:`
+<h3>Sydney (2026)</h3>
+<p>Many of the 49 harbour vantage points are free and first come, first served. City of Sydney free sites include Observatory Hill Park, Pirrama Park, Giba Park and Embarkation Park, and some vantage points need a ticket. The earliest fireworks are the 9pm Calling Country display, then Sydney Harbour Lights at 9:15pm, and the midnight fireworks close the night.</p>
+<ul><li>Most free sites are alcohol-free.</li><li>No pets (except assistance animals), glass or large bags, and security bag checks apply.</li><li>Most sites do not allow re-entry once you leave, so plan to stay until after midnight.</li></ul>
+<h3>Melbourne</h3>
+<p>The City of Melbourne runs free celebration zones with family fireworks at 9:30pm and a midnight show. Last year's zones were Kings Domain, Flagstaff Gardens, Treasury Gardens and Docklands, plus free viewing spots such as St Kilda Foreshore, Birrarung Marr and Fed Square. This year's list had not been confirmed when we checked, so look at the City of Melbourne NYE page before you go.</p>
+<h3>Plan it with people</h3>
+<ul><li>Pick a spot early and arrive with a group. Post in the Cityside WhatsApp group to find people going.</li><li>Bring water, sunscreen, snacks and a charged phone.</li><li>Expect long queues for public transport after midnight.</li></ul>
+<div class="note"><b>Tip:</b> Rules and sites can change. Check the official City of Sydney and City of Melbourne pages in the week before.</div>`}
+];
+
+/* ---- live articles, built from events.json ---- */
+const TZ='Australia/Melbourne';
+const todayS=()=>new Date().toLocaleDateString('en-CA',{timeZone:TZ});
+const addD=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const fmt=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+const DOW=['Sundays','Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays'];
+const cityKey=e=>e.city==='melbourne'?'mel':'syd';
+const dayOf=(e,from,to)=>{
+  if(e.repeat==='weekly')return null;
+  if(e.dates&&e.dates.length){const d=e.dates.filter(x=>x>=from&&x<=to).sort()[0];return d||null}
+  const a=e.date,b=e.endDate||e.date;if(!a||a>to||b<from)return null;return a<from?from:a;
+};
+const endOf=e=>e.endDate||e.date;
+const card=(e,when)=>`<div class="item"><h4>${esc(e.title_en||e.title)}${e.free===true?'<span class="free">Free</span>':''}</h4><p>${esc(e.desc_en||'')}</p><dl><dt>When</dt><dd>${esc(when)}</dd><dt>Where</dt><dd>${esc(e.address)}</dd><dt>Details</dt><dd><a href="/e/${esc(e.id)}/">Event page</a></dd></dl></div>`;
+function whenText(e,day){
+  let w=fmt(day);if(e.time)w+=', '+e.time;
+  const end=endOf(e);
+  if(e.dates&&e.dates.length>1){const rest=e.dates.filter(x=>x>=day).slice(0,4).map(fmt);w=rest.join(', ')+(e.time?', '+e.time:'')}
+  else if(end&&end>day)w+=' (until '+fmt(end)+')';
+  return w;
+}
+function weekArticle(ev,c,today){
+  const to=addD(today,6),name=CITY[c];
+  const list=ev.filter(e=>cityKey(e)===c&&!(e.cats||[]).includes('running'));
+  const soon=[],ongoing=[];
+  list.forEach(e=>{
+    const a=e.date,b=endOf(e);if(!a||e.repeat==='weekly')return;
+    const long=(new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5>14;
+    if(long){if(a<=to&&b>=today)ongoing.push(e);return}
+    const d=dayOf(e,today,to);if(d)soon.push([d,e]);
+  });
+  soon.sort((x,y)=>x[0]<y[0]?-1:x[0]>y[0]?1:0);
+  ongoing.sort((x,y)=>endOf(x)<endOf(y)?-1:1);
+  const body=`<p>Events in ${name} from ${fmt(today)} to ${fmt(to)}, taken from the same list as the Cityside map. Check each event page for hours and booking details before you go.</p>`+
+    (soon.length?`<h3>Coming up</h3>`+soon.slice(0,12).map(([d,e])=>card(e,whenText(e,d))).join(''):`<p>Nothing new is listed for these days yet. Open the map for run clubs and weekly events.</p>`)+
+    (ongoing.length?`<h3>On all week</h3>`+ongoing.slice(0,5).map(e=>card(e,'Until '+fmt(endOf(e)))).join(''):'')+
+    `<div class="note"><b>Tip:</b> Run clubs and other weekly meetups are on the map too.</div>`;
+  return{id:'this-week-'+(c==='mel'?'melbourne':'sydney'),city:c,k:'week',min:3,upd:'Showing '+fmt(today)+' to '+fmt(to),title:'Things to do in '+name+' this week',dek:'What is on in the next seven days, updated whenever we refresh the map.',body};
+}
+function runArticle(ev,c,today){
+  const name=CITY[c];
+  const clubs=ev.filter(e=>cityKey(e)===c&&e.repeat==='weekly'&&(e.cats||[]).includes('running'));
+  const extra=c==='mel'?
+    it('Run the Tan Run Club','A free group run on the Tan track around the Royal Botanic Gardens. Starts Saturday 5 December and runs every Saturday until 31 July. No booking needed.',[['When','Saturdays, 8am to 10am'],['Where','Pillars of Wisdom, Tan Track']],true)+
+    it('Ate Miles RC','A fortnightly run that ends with a coffee (schedule from Time Out Melbourne, so confirm with the club).',[['When','Fortnightly Wednesdays, 7am'],['Where','MAAP LAB, Collingwood'],['Cost','Free, coffee provided']],true):'';
+  const rows=clubs.map(e=>card(e,(DOW[e.weekday]||'Weekly')+(e.time?', '+e.time:''))).join('');
+  const body=`<p>Run clubs are one of the fastest ways to meet people in ${name}. You turn up, run at a chatting pace and stay for coffee or a drink. Nobody minds if you are slow.</p>
+  <h3>Start here</h3>
+  ${it('parkrun','A free, timed 5km run or walk every Saturday morning in parks around '+name+'. Register once online to get your barcode.',[['When','Saturdays, 8am (times can vary by park)'],['Where','Find your nearest at parkrun.com.au']],true)}${extra}
+  <h3>More clubs on the Cityside map</h3>${rows}
+  <h3>Before your first run</h3><ul><li>Follow the club on Instagram. Last-minute changes are posted there.</li><li>Arrive 10 minutes early and tell the host it is your first time.</li><li>Stay for the coffee afterwards. That is where friendships start.</li></ul>
+  <div class="note"><b>Tip:</b> Schedules are taken from public listings and can change, so check with the club before you go.</div>`;
+  return{id:'run-clubs-'+(c==='mel'?'melbourne':'sydney'),city:c,k:'guide',min:4,upd:CHECKED,title:'Free run clubs in '+name+' for beginners',dek:c==='mel'?'Running is one of Melbourne’s biggest social scenes. These clubs welcome first-timers.':'From sunrise beach runs to harbour-side jogs, here is where newcomers can lace up and meet people.',body};
+}
+function xmasArticle(ev,today){
+  const re=/christmas|carols|krismas|santa|night market/i;
+  const far='2099-12-31';
+  const mk=c=>ev.filter(e=>cityKey(e)===c&&re.test(e.title_en||e.title)&&endOf(e)>=today).map(e=>[dayOf(e,today,far)||today,e]).sort((x,y)=>x[0]<y[0]?-1:1).slice(0,12);
+  const sec=c=>{const l=mk(c);return `<h3>${CITY[c]}</h3>`+(l.length?l.map(([d,e])=>card(e,whenText(e,d))).join(''):'<p>Nothing listed right now. Check the map.</p>')};
+  return{id:'christmas-markets',city:'both',k:'season',min:4,upd:'Showing events from '+fmt(today),title:'Christmas markets, carols and night markets',dek:'The festive events in both cities that are still coming up, straight from the Cityside map.',body:`<p>Markets, carols and festive nights in Melbourne and Sydney, soonest first. Hours, prices and booking rules are on each event page.</p>`+sec('mel')+sec('syd')};
+}
+
+const S={c:'all',k:'all',q:''};
+const grid=document.getElementById('grid'),count=document.getElementById('count');
+function render(){
+  const q=S.q.trim().toLowerCase();
+  const list=A.filter(a=>(S.c==='all'||a.city===S.c||a.city==='both')&&(S.k==='all'||a.k===S.k)&&(!q||(a.title+' '+a.dek+' '+a.body).toLowerCase().includes(q)));
+  count.textContent=list.length+(list.length===1?' guide':' guides');
+  grid.innerHTML=list.length?list.map(a=>`<button class="card k-${a.k}" data-id="${a.id}"><div class="head"><span>${KIND[a.k]}</span><span class="city">${CITY[a.city]}</span></div><div class="body"><h2>${a.title}</h2><p>${a.dek}</p><span class="read"><b>${a.min} min read</b></span></div></button>`).join(''):`<div class="empty">No guides match that yet.<br><button id="reset">Show all guides</button></div>`;
+  const r=document.getElementById('reset');if(r)r.onclick=()=>{S.c='all';S.k='all';S.q='';document.getElementById('q').value='';sync();};
+}
+function sync(){
+  document.querySelectorAll('#cities button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.c));
+  document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.k));
+  render();draw();
+}
+document.getElementById('cities').onclick=e=>{const b=e.target.closest('button');if(b){S.c=b.dataset.c;sync();}};
+document.getElementById('cats').onclick=e=>{const b=e.target.closest('button');if(b){S.k=b.dataset.k;sync();}};
+document.getElementById('q').oninput=e=>{S.q=e.target.value;render();};
+
+const dlg=document.getElementById('reader'),art=document.getElementById('art');
+let lastCard=null;
+function openArt(id){
+  const a=A.find(x=>x.id===id);if(!a)return;
+  art.innerHTML=`<span class="kick k-${a.k}" style="background:var(--${{week:'coralbg',guide:'greenbg',hood:'bluebg',season:'goldbg'}[a.k]});color:var(--${{week:'coral',guide:'green',hood:'blue',season:'gold'}[a.k]})">${KIND[a.k]} · ${CITY[a.city]}</span><h1 id="aTitle">${a.title}</h1><p class="dek">${a.dek}</p><p class="upd">${a.upd}, ${a.min} min read</p>${a.body}<div class="cta"><h3>Find people to go with</h3><p>See more events, run clubs and communities on the Cityside map.</p><a href="https://cityside.app/">Open cityside.app</a></div>`;
+  if(!dlg.open){try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+  dlg.scrollTop=0;document.getElementById('close').focus();
+  if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);
+}
+function closeArt(){if(dlg.open)dlg.close();history.replaceState(null,'',location.pathname+location.search);if(lastCard)lastCard.focus();}
+grid.onclick=e=>{const c=e.target.closest('.card');if(c){lastCard=c;openArt(c.dataset.id);}};
+document.getElementById('close').onclick=closeArt;
+dlg.addEventListener('cancel',e=>{e.preventDefault();closeArt();});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);h?openArt(h):dlg.open&&dlg.close();});
+
+function setSize(s){document.documentElement.style.setProperty('--fs',s+'px');document.querySelectorAll('.size button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==s));try{localStorage.setItem('cs-fs',s)}catch(e){}}
+document.querySelector('.size').onclick=e=>{const b=e.target.closest('button');if(b)setSize(b.dataset.s);};
+try{const s=localStorage.getItem('cs-fs');if(s)setSize(s)}catch(e){}
+
+const sky=document.getElementById('sky'),fig=document.getElementById('fig');
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
+  const g=H*.86,mid=W/2,om=S.c==='syd'?.25:1,os=S.c==='mel'?.25:1;
+  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  let mel='',syd='';
+  for(let x=-10;x<mid-20;){const w=18+rnd()*34,h=H*(.18+rnd()*.32);mel+=`<rect x="${x}" y="${g-h}" width="${w}" height="${h}" fill="var(--far)"/>`;x+=w+2;}
+  [[.08,.42,34],[.2,.58,30],[.31,.5,40],[.4,.72,26]].forEach(([p,h,w],i)=>{const x=mid*p*2.1;mel+=`<rect x="${x}" y="${g-H*h}" width="${w}" height="${H*h}" fill="var(--near)"/>${i===3?`<rect x="${x}" y="${g-H*h}" width="${w}" height="${H*.06}" fill="var(--gold)"/>`:''}<rect x="${x+w*.62}" y="${g-H*h}" width="${w*.38}" height="${H*h}" fill="#000" opacity=".18"/>`;});
+  const tx=mid*.5,tw=Math.min(150,mid*.42);
+  mel+=`<line x1="0" x2="${mid}" y1="${g-H*.2}" y2="${g-H*.2}" stroke="var(--near)" stroke-width="1.5"/><line x1="${tx+tw*.5}" x2="${tx+tw*.45}" y1="${g-H*.2}" y2="${g-H*.15}" stroke="var(--near)" stroke-width="2"/><rect x="${tx}" y="${g-H*.15}" width="${tw}" height="${H*.13}" rx="8" fill="var(--green)"/><rect x="${tx}" y="${g-H*.065}" width="${tw}" height="${H*.025}" fill="#f2c200"/>`;
+  for(let i=0;i<4;i++)mel+=`<rect x="${tx+8+i*(tw-16)/4}" y="${g-H*.13}" width="${(tw-16)/4-6}" height="${H*.045}" rx="3" fill="var(--sky)"/>`;
+  mel+=`<rect x="0" y="${g}" width="${mid}" height="${H-g}" fill="var(--near)"/>`;
+  for(let x=mid+10;x<W;){const w=16+rnd()*30,h=H*(.14+rnd()*.26);syd+=`<rect x="${x}" y="${g-h-H*.02}" width="${w}" height="${h}" fill="var(--far)"/>`;x+=w+3;}
+  const bx=mid+(W-mid)*.12,bw=(W-mid)*.56,by=g-H*.16,top=g-H*.62;
+  syd+=`<path d="M${bx} ${by} Q${bx+bw/2} ${top-H*.2} ${bx+bw} ${by}" fill="none" stroke="var(--near)" stroke-width="${Math.max(6,H*.035)}"/><path d="M${bx+bw*.1} ${by} Q${bx+bw/2} ${top} ${bx+bw*.9} ${by}" fill="none" stroke="var(--near)" stroke-width="3"/>`;
+  for(let i=1;i<10;i++){const t=i/10,x=bx+bw*t,y=by-(by-(top-H*.1))*4*t*(1-t)*.9;syd+=`<line x1="${x}" x2="${x}" y1="${y}" y2="${by}" stroke="var(--near)" stroke-width="1.5"/>`;}
+  syd+=`<rect x="${bx-14}" y="${by-H*.12}" width="18" height="${H*.12+4}" fill="var(--near)"/><rect x="${bx+bw-4}" y="${by-H*.12}" width="18" height="${H*.12+4}" fill="var(--near)"/><rect x="${bx-20}" y="${by}" width="${bw+40}" height="6" fill="var(--near)"/>`;
+  const ox=mid+(W-mid)*.74,ow=(W-mid)*.22,ob=g-2;
+  syd+=`<rect x="${ox-4}" y="${ob-H*.04}" width="${ow+14}" height="${H*.04}" fill="var(--near)"/>`;
+  [[0,.3,.9],[.22,.42,1],[.46,.34,.92],[.66,.24,.85]].forEach(([p,h,o])=>{const x=ox+ow*p,w=ow*.42;syd+=`<path d="M${x} ${ob-H*.04} Q${x+w*.2} ${ob-H*.04-H*h} ${x+w} ${ob-H*.04-H*h*.95} Q${x+w*.65} ${ob-H*.06} ${x+w*.8} ${ob-H*.04} Z" fill="#fbfbf8" opacity="${o}" stroke="var(--near)" stroke-width="1"/>`;});
+  syd+=`<rect x="${mid}" y="${g}" width="${W-mid}" height="${H-g}" fill="var(--water)"/>`;
+  for(let i=0;i<6;i++){const x=mid+rnd()*(W-mid-40);syd+=`<rect x="${x}" y="${g+4+rnd()*(H-g-10)}" width="${20+rnd()*30}" height="2" rx="1" fill="#fff" opacity=".5"/>`;}
+  sky.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  sky.innerHTML=`<defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky)"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs><g style="transition:opacity .4s" opacity="${om}"><rect width="${mid}" height="${H}" fill="url(#gm)"/><circle cx="${mid*.82}" cy="${H*.24}" r="${H*.1}" fill="var(--coral)" opacity=".85"/>${mel}</g><g style="transition:opacity .4s" opacity="${os}"><rect x="${mid}" width="${W-mid}" height="${H}" fill="url(#gs)"/>${syd}</g><line x1="${mid}" x2="${mid}" y1="0" y2="${H}" stroke="var(--bg)" stroke-width="4"/>`;
+  document.getElementById('tMel').style.opacity=om;document.getElementById('tSyd').style.opacity=os;
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+sync();
+const h0=location.hash.slice(1);if(h0&&A.some(a=>a.id===h0))openArt(h0);
+
+fetch('/events.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(ev=>{
+  const today=todayS();
+  [weekArticle(ev,'mel',today),weekArticle(ev,'syd',today),runArticle(ev,'mel',today),runArticle(ev,'syd',today),xmasArticle(ev,today)].forEach(a=>A.push(a));
+  render();
+  const h=location.hash.slice(1);if(h&&!dlg.open&&A.some(a=>a.id===h))openArt(h);
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>

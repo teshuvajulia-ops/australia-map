@@ -121,6 +121,7 @@ for slug, name in CITY.items():
     os.makedirs(slug, exist_ok=True)
     open(slug + '/index.html', 'w', encoding='utf-8').write(out)
     urls.insert(1, page)
+urls.insert(1, SITE + '/guides/')
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join('<url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, today) for u in urls) + '</urlset>\n')
 open('robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)

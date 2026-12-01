@@ -1761,7 +1761,7 @@ function renderPanel(){
     var mine = tips.filter(function(x){ return x.city===city || x.city==='all' || !x.city; });
     if(mine.length) h += '<h3 class="psec">'+esc(t().goodToKnow)+'</h3><div class="bubfield small">'+mine.map(function(x,i){ return bubbleHtml(x,i+3,'tip',pop); }).join('')+'</div>';
   }
-  p.innerHTML = h + nlHtml() + submitHtml() + '<p class="seolinks"><a href="/melbourne/">Events in Melbourne</a> \u00b7 <a href="/sydney/">Events in Sydney</a></p><p class="ver">\u00a9 CITYSIDE 2026 \u00b7 <a href="/terms.html">Terms</a> \u00b7 version 65</p></div>';
+  p.innerHTML = h + nlHtml() + submitHtml() + '<p class="seolinks"><a href="/melbourne/">Events in Melbourne</a> \u00b7 <a href="/sydney/">Events in Sydney</a> \u00b7 <a href="/guides/">City guides</a></p><p class="ver">\u00a9 CITYSIDE 2026 \u00b7 <a href="/terms.html">Terms</a> \u00b7 version 65</p></div>';
   if(v==='services') svInit();
 }
 function gcard(em,title,sub,url,i,subIsHtml,eid){
