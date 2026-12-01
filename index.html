@@ -316,6 +316,7 @@ details.tip p{margin:0;padding:0 16px 14px;line-height:1.6}
 .tsrc{display:inline-block;margin:0 16px 14px;color:var(--accent);font-weight:700;text-decoration:none}
 .desknav{display:flex;gap:6px;position:relative;z-index:3}
 .desknav button{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.55);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem}
+.desknav a.deskguides{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.55);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem;text-decoration:none}
 .desknav button[aria-pressed="true"]{background:#fff;color:var(--accent);box-shadow:0 4px 12px rgba(221,95,75,.22)}
 .desknav button[data-view="groups"][aria-pressed="true"]{color:var(--wa)}
 .tabbar button[data-view="groups"][aria-pressed="true"]{color:var(--wa)}
@@ -342,6 +343,7 @@ details.tip p{margin:0;padding:0 16px 14px;line-height:1.6}
 .nlbar span{flex:none}
 .nlbar span.t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nlbar:active{transform:scale(.98)}
+a.nlbar{text-decoration:none;box-sizing:border-box;margin-top:6px}
 .wcard .nlcard{margin:0;padding:0;border:0;background:none;text-align:start}
 .wcard .nlcard p{margin:0 0 12px}
 .wcard .nlimg{display:block;width:100%;height:auto;max-height:34vh;object-fit:cover;border-radius:18px;margin:0 0 16px}
@@ -735,7 +737,7 @@ html[dir="rtl"] .wipe .wcity span{letter-spacing:.05em;margin-inline-end:0;font-
     <span class="brandtext"><img class="wordimg" src="logo-cityside.png" alt="CITYSIDE" width="900" height="171"><small id="sub"></small></span><span class="of" aria-hidden="true">of</span>
   </a>
   <button type="button" class="installbtn" id="installBtn" hidden></button>
-  <nav class="desknav" id="deskNav" aria-label="Sections"><button type="button" data-view="map" aria-pressed="true"></button><button type="button" data-view="calendar" aria-pressed="false"></button><button type="button" data-view="groups" aria-pressed="false"></button><button type="button" data-view="tips" aria-pressed="false"></button><button type="button" data-view="services" aria-pressed="false"></button><a class="deskcta" id="deskCta" href="#" target="_blank" rel="noopener noreferrer" data-t="submit" data-e="site" hidden></a></nav>
+  <nav class="desknav" id="deskNav" aria-label="Sections"><button type="button" data-view="map" aria-pressed="true"></button><button type="button" data-view="calendar" aria-pressed="false"></button><button type="button" data-view="groups" aria-pressed="false"></button><button type="button" data-view="tips" aria-pressed="false"></button><button type="button" data-view="services" aria-pressed="false"></button><a class="deskguides" href="/guides/">Guides</a><a class="deskcta" id="deskCta" href="#" target="_blank" rel="noopener noreferrer" data-t="submit" data-e="site" hidden></a></nav>
   <div class="controls">
     <div class="toggle" role="group" aria-label="City" id="cityToggle">
       <button type="button" data-city="melbourne" aria-pressed="true"></button>
@@ -762,6 +764,7 @@ html[dir="rtl"] .wipe .wcity span{letter-spacing:.05em;margin-inline-end:0;font-
     <div class="asidehead"><div id="cityname"></div><span id="count"></span><div class="clock" id="clock" aria-live="off"></div>
       <a class="citygroup" id="cityGroup" href="#" target="_blank" rel="noopener noreferrer" hidden></a></div>
     <button type="button" class="nlbar" id="nlBar"></button>
+    <a class="nlbar" id="guidesBar" href="/guides/"><span>📖</span><span class="t">City guides: this week, run clubs, neighbourhoods</span><span>→</span></a>
     <div class="vibes" id="vibes" role="group"></div>
     <ul id="list"></ul>
     <a class="submitcta" id="submitAside" href="#" target="_blank" rel="noopener noreferrer" data-t="submit" data-e="site" hidden></a>
