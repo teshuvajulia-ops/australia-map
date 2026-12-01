@@ -2458,7 +2458,7 @@ function buildLanding(){
   var box=document.getElementById('landBtns'), wrap=document.getElementById('landGroups'); if(!box||!wrap) return;
   var out='';
   [['melbourne','Melbourne'],['sydney','Sydney']].forEach(function(c){
-    var u=cityGroups&&cityGroups[c[0]]; if(typeof u==='string'&&/^https:\/\/chat\.whatsapp\.com\//.test(u)) out+='<a href="'+u+'" target="_blank" rel="noopener noreferrer" data-c="'+c[0]+'">\uD83D\uDCAC '+c[1]+'</a>';
+    var u=cityGroups&&cityGroups[c[0]]; if(typeof u==='string'&&/^https:\/\/chat\.whatsapp\.com\//.test(u)) out+='<a href="'+u+'" target="_blank" rel="noopener noreferrer" data-c="'+c[0]+'">'+c[1]+' group</a>';
   });
   box.innerHTML=out; wrap.hidden=!out;
   [].forEach.call(box.querySelectorAll('a'),function(a){ a.addEventListener('click',function(){ landTrack('landing-wa-'+a.dataset.c); }); });
