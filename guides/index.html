@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, warm and welcoming for newcomers
    IDEA a city pocket guide: the skyline strip on a transit card, two cities side by side
@@ -22,10 +22,9 @@
    COLOUR white ground, ink, coral lead #e8492b, tram green support #0d7a50, sky blue fields
    TYPE Archivo 800 display + Atkinson Hyperlegible text (built for legibility)
    LAYOUT title over full-width skyline band, sticky filter bar, card grid 3/2/1 cols; reader opens as a full article sheet */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#17181a,#f2f1ee);--soft:light-dark(#555a60,#b8bcc2);--line:light-dark(#e3e3df,#2c2e33);--card:light-dark(#ffffff,#1a1c20);--coral:light-dark(#d63f20,#ff7a5c);--coralbg:light-dark(#ffe9e3,#3a1f19);--green:light-dark(#0d7a50,#4fd19a);--greenbg:light-dark(#dff3ea,#14302a);--blue:light-dark(#1d5fa8,#7db4f5);--bluebg:light-dark(#e2eefb,#172840);--gold:light-dark(#8a5a00,#f0c04a);--goldbg:light-dark(#fff1cf,#3a2f14);--sky:light-dark(#cfe6fb,#1b2a3d);--sky2:light-dark(#fbe3d6,#2a1d24);--far:light-dark(#9fc3e6,#2b3c55);--near:light-dark(#2b3e57,#0b0f15);--water:light-dark(#5d9bd6,#1c3550);--fs:17px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff7f3;--ink:#3a2229;--soft:#7a5d62;--line:#f6ddd4;--card:#ffffff;--coral:#dd5f4b;--coralbg:#ffe1d6;--green:#0f7a42;--greenbg:#e3f4ea;--blue:#2a6296;--bluebg:#e8f0f8;--gold:#8a5a00;--goldbg:#fff1cf;--peach:#ffb59e;--peachpale:#fff0ea;--fs:17px}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:var(--fs)/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;margin:0;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:var(--fs)/1.6 Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:0;overflow-x:clip}
 a{color:var(--blue);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:20}
@@ -33,36 +32,34 @@ a{color:var(--blue);text-underline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-header{padding-block:28px 18px}
-.brand{display:flex;align-items:center;gap:10px;font:800 18px/1 Archivo,sans-serif;color:var(--ink);text-decoration:none}
-.brand i{width:28px;height:28px;border-radius:8px;background:var(--coral);display:grid;place-items:center;color:#fff;font-style:normal}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.top a.map{font-weight:700;color:var(--ink);text-decoration:none;border:2px solid var(--ink);padding:8px 16px;border-radius:999px;white-space:nowrap}
-.top a.map:hover{background:var(--ink);color:var(--bg)}
-h1{font:800 clamp(34px,5.4vw,56px)/1.04 Archivo,sans-serif;letter-spacing:-.02em;margin:26px 0 10px;max-width:16ch}
-.lede{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:58ch;margin:0}
-.fig{position:relative;height:clamp(170px,24vw,280px);margin-top:22px;overflow:hidden}
-.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tags{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:space-between;pointer-events:none}
-.tags span{font:700 14px/1 Archivo,sans-serif;background:var(--bg);color:var(--ink);padding:7px 12px;border-radius:999px;transition:opacity .3s}
+header{position:relative;isolation:isolate;overflow:hidden;min-height:132px;background:#e9b9a6 url(/img/hero-sea.webp) center 40%/cover;padding-block:16px 18px;display:flex;align-items:flex-end}
+header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(88,26,20,.45),rgba(88,26,20,.05) 85%)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:100%}
+.brand{display:block;line-height:0}
+.brand img{height:34px;width:auto;display:block}
+.top a.map{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;background:rgba(255,255,255,.82);border:1px solid #fff;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.top a.map:hover{background:#fff;color:var(--coral)}
+.intro{padding-block:26px 18px}
+h1{font:700 clamp(26px,3.6vw,36px)/1.2 'Playfair Display',Georgia,serif;margin:0 0 8px;color:var(--ink);max-width:28ch;text-wrap:balance}
+.lede{font-size:clamp(16px,1.4vw,18px);color:var(--soft);max-width:60ch;margin:0}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:12px}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
 .controls{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,260px);gap:12px 18px;align-items:center}
-.seg{display:flex;background:var(--line);border-radius:999px;padding:4px;gap:2px}
-.seg button,.chips button{font:700 15px/1 "Atkinson Hyperlegible",sans-serif;border:0;cursor:pointer;color:var(--ink);background:transparent;padding:10px 14px;border-radius:999px;min-height:40px;white-space:nowrap}
-.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 2px rgb(0 0 0/.15)}
+.seg{display:flex;background:var(--peachpale);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg button,.chips button{font:700 15px/1 Heebo,sans-serif;border:0;cursor:pointer;color:var(--ink);background:transparent;padding:10px 14px;border-radius:999px;min-height:40px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:var(--coral);box-shadow:0 1px 4px rgba(221,95,75,.22)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips button{border:2px solid var(--line);flex:none}
-.chips button:hover{border-color:var(--ink)}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button{border:1px solid var(--line);background:#fff;flex:none}
+.chips button:hover{border-color:var(--peach);background:var(--peachpale)}
+.chips button[aria-pressed=true]{background:var(--coral);color:#fff;border-color:var(--coral)}
 .search{position:relative}
-.search input{width:100%;font:16px "Atkinson Hyperlegible",sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
-.search input:focus{border-color:var(--ink);outline:none}
+.search input{width:100%;font:16px Heebo,sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.search input:focus{border-color:var(--coral);outline:none}
 main{padding-block:26px 56px}
 .count{color:var(--soft);margin:0 0 16px;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;padding:0;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-2px);border-color:var(--ink)}
+.card:hover{transform:translateY(-2px);border-color:var(--peach);box-shadow:0 8px 20px rgba(221,95,75,.12)}
 .card .head{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:15px}
 .k-week .head{background:var(--coralbg);color:var(--coral)}
 .k-guide .head{background:var(--greenbg);color:var(--green)}
@@ -70,34 +67,34 @@ main{padding-block:26px 56px}
 .k-season .head{background:var(--goldbg);color:var(--gold)}
 .card .city{background:var(--card);color:var(--ink);padding:4px 10px;border-radius:999px;font-size:13px;white-space:nowrap}
 .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h2{font:800 21px/1.18 Archivo,sans-serif;letter-spacing:-.01em;margin:0}
+.card h2{font:700 20px/1.25 'Playfair Display',Georgia,serif;letter-spacing:-.01em;margin:0}
 .card p{margin:0;color:var(--soft);font-size:16px}
 .card .read{margin-top:auto;padding-top:8px;font-size:14px;color:var(--soft)}
 .card .read b{color:var(--ink)}
 .empty{padding:40px;border:2px dashed var(--line);border-radius:16px;text-align:center;color:var(--soft)}
-.empty button{margin-top:12px;font:700 15px "Atkinson Hyperlegible",sans-serif;border:2px solid var(--ink);background:none;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer}
+.empty button{margin-top:12px;font:700 15px Heebo,sans-serif;border:2px solid var(--ink);background:none;color:var(--ink);padding:10px 16px;border-radius:999px;cursor:pointer}
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--soft);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 dialog{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(0 0 0/.4)}
 .rtop{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px;z-index:2}
 .rtop .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:760px}
-.back{font:700 16px "Atkinson Hyperlegible",sans-serif;background:none;border:0;color:var(--ink);cursor:pointer;padding:10px 4px;min-height:44px}
+.back{font:700 16px Heebo,sans-serif;background:none;border:0;color:var(--ink);cursor:pointer;padding:10px 4px;min-height:44px}
 .size{display:flex;gap:4px;align-items:center}
 .size span{font-size:14px;color:var(--soft);margin-right:4px}
-.size button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-family:Archivo,sans-serif;font-weight:700}
+.size button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-family:'Playfair Display',Georgia,serif;font-weight:700}
 .size button[aria-pressed=true]{border-color:var(--ink)}
 article{max-width:760px;margin:0 auto;padding-block:24px 64px}
 article .kick{display:inline-block;font-weight:700;font-size:15px;padding:6px 12px;border-radius:999px}
 article h1{font-size:clamp(30px,4.6vw,44px);max-width:20ch;margin:14px 0 10px}
 article .dek{font-size:1.12em;color:var(--soft);margin:0 0 6px}
 article .upd{font-size:14px;color:var(--soft);margin:0 0 24px}
-article h3{font:800 1.3em/1.2 Archivo,sans-serif;margin:34px 0 8px;letter-spacing:-.01em}
+article h3{font:700 1.3em/1.25 'Playfair Display',Georgia,serif;margin:34px 0 8px;letter-spacing:-.01em}
 article p,article li{max-width:66ch}
 article ul{padding-left:1.2em}
 article li{margin-bottom:6px}
 .item{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--card)}
-.item h4{font:800 1.1em/1.25 Archivo,sans-serif;margin:0 0 6px}
+.item h4{font:700 1.1em/1.3 'Playfair Display',Georgia,serif;margin:0 0 6px}
 .item p{margin:0 0 10px}
 .item dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0;font-size:.94em}
 .item dt{font-weight:700}
@@ -105,10 +102,10 @@ article li{margin-bottom:6px}
 .free{display:inline-block;background:var(--greenbg);color:var(--green);font-weight:700;font-size:13px;padding:2px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
 .paid{background:var(--goldbg);color:var(--gold)}
 .note{background:var(--bluebg);border-radius:12px;padding:14px 16px;margin:24px 0}
-.cta{margin-top:34px;padding:22px;border-radius:16px;background:var(--coral);color:#fff}
-.cta h3{margin:0 0 6px;color:#fff}
+.cta{margin-top:34px;padding:22px;border-radius:16px;background:var(--peachpale);border:1px solid var(--peach);color:var(--ink)}
+.cta h3{margin:0 0 6px;color:var(--ink)}
 .cta p{margin:0 0 14px}
-.cta a{display:inline-block;background:#fff;color:#17181a;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none}
+.cta a{display:inline-block;background:var(--coral);color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:auto minmax(0,1fr)}.search{grid-column:1/-1}}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.controls{grid-template-columns:minmax(0,1fr)}.seg{justify-self:start}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.size span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -118,16 +115,15 @@ article li{margin-bottom:6px}
 
 <a class="skip" href="#list">Skip to guides</a>
 <header class="pad">
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="https://cityside.app/"><i>C</i>Cityside</a>
-      <a class="map" href="https://cityside.app/">Open the map</a>
-    </div>
-    <h1>Your guide to Melbourne and Sydney</h1>
-    <p class="lede">Free things to do, run clubs, language exchanges and neighbourhood guides, written for people who just arrived and want to meet others.</p>
+  <div class="wrap top">
+    <a class="brand" href="/" aria-label="CITYSIDE home"><img src="/img/logo-cream.png" alt="CITYSIDE" width="180" height="34"></a>
+    <a class="map" href="/">← Back to the map</a>
   </div>
 </header>
-<div class="pad"><div class="wrap fig" id="fig" aria-hidden="true"><svg id="sky"></svg><div class="tags"><span id="tMel">Melbourne</span><span id="tSyd">Sydney</span></div></div></div>
+<section class="intro pad"><div class="wrap">
+  <h1>City guides for Melbourne and Sydney</h1>
+  <p class="lede">What's on this week, run clubs, language exchanges and neighbourhood tips, for people who just arrived and want to meet others.</p>
+</div></section>
 
 <div class="bar pad" role="search">
   <div class="wrap controls">
@@ -298,7 +294,7 @@ function render(){
 function sync(){
   document.querySelectorAll('#cities button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===S.c));
   document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.k));
-  render();draw();
+  render();
 }
 document.getElementById('cities').onclick=e=>{const b=e.target.closest('button');if(b){S.c=b.dataset.c;sync();}};
 document.getElementById('cats').onclick=e=>{const b=e.target.closest('button');if(b){S.k=b.dataset.k;sync();}};
@@ -323,33 +319,7 @@ function setSize(s){document.documentElement.style.setProperty('--fs',s+'px');do
 document.querySelector('.size').onclick=e=>{const b=e.target.closest('button');if(b)setSize(b.dataset.s);};
 try{const s=localStorage.getItem('cs-fs');if(s)setSize(s)}catch(e){}
 
-const sky=document.getElementById('sky'),fig=document.getElementById('fig');
-function draw(){
-  const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;
-  const g=H*.86,mid=W/2,om=S.c==='syd'?.25:1,os=S.c==='mel'?.25:1;
-  let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
-  let mel='',syd='';
-  for(let x=-10;x<mid-20;){const w=18+rnd()*34,h=H*(.18+rnd()*.32);mel+=`<rect x="${x}" y="${g-h}" width="${w}" height="${h}" fill="var(--far)"/>`;x+=w+2;}
-  [[.08,.42,34],[.2,.58,30],[.31,.5,40],[.4,.72,26]].forEach(([p,h,w],i)=>{const x=mid*p*2.1;mel+=`<rect x="${x}" y="${g-H*h}" width="${w}" height="${H*h}" fill="var(--near)"/>${i===3?`<rect x="${x}" y="${g-H*h}" width="${w}" height="${H*.06}" fill="var(--gold)"/>`:''}<rect x="${x+w*.62}" y="${g-H*h}" width="${w*.38}" height="${H*h}" fill="#000" opacity=".18"/>`;});
-  const tx=mid*.5,tw=Math.min(150,mid*.42);
-  mel+=`<line x1="0" x2="${mid}" y1="${g-H*.2}" y2="${g-H*.2}" stroke="var(--near)" stroke-width="1.5"/><line x1="${tx+tw*.5}" x2="${tx+tw*.45}" y1="${g-H*.2}" y2="${g-H*.15}" stroke="var(--near)" stroke-width="2"/><rect x="${tx}" y="${g-H*.15}" width="${tw}" height="${H*.13}" rx="8" fill="var(--green)"/><rect x="${tx}" y="${g-H*.065}" width="${tw}" height="${H*.025}" fill="#f2c200"/>`;
-  for(let i=0;i<4;i++)mel+=`<rect x="${tx+8+i*(tw-16)/4}" y="${g-H*.13}" width="${(tw-16)/4-6}" height="${H*.045}" rx="3" fill="var(--sky)"/>`;
-  mel+=`<rect x="0" y="${g}" width="${mid}" height="${H-g}" fill="var(--near)"/>`;
-  for(let x=mid+10;x<W;){const w=16+rnd()*30,h=H*(.14+rnd()*.26);syd+=`<rect x="${x}" y="${g-h-H*.02}" width="${w}" height="${h}" fill="var(--far)"/>`;x+=w+3;}
-  const bx=mid+(W-mid)*.12,bw=(W-mid)*.56,by=g-H*.16,top=g-H*.62;
-  syd+=`<path d="M${bx} ${by} Q${bx+bw/2} ${top-H*.2} ${bx+bw} ${by}" fill="none" stroke="var(--near)" stroke-width="${Math.max(6,H*.035)}"/><path d="M${bx+bw*.1} ${by} Q${bx+bw/2} ${top} ${bx+bw*.9} ${by}" fill="none" stroke="var(--near)" stroke-width="3"/>`;
-  for(let i=1;i<10;i++){const t=i/10,x=bx+bw*t,y=by-(by-(top-H*.1))*4*t*(1-t)*.9;syd+=`<line x1="${x}" x2="${x}" y1="${y}" y2="${by}" stroke="var(--near)" stroke-width="1.5"/>`;}
-  syd+=`<rect x="${bx-14}" y="${by-H*.12}" width="18" height="${H*.12+4}" fill="var(--near)"/><rect x="${bx+bw-4}" y="${by-H*.12}" width="18" height="${H*.12+4}" fill="var(--near)"/><rect x="${bx-20}" y="${by}" width="${bw+40}" height="6" fill="var(--near)"/>`;
-  const ox=mid+(W-mid)*.74,ow=(W-mid)*.22,ob=g-2;
-  syd+=`<rect x="${ox-4}" y="${ob-H*.04}" width="${ow+14}" height="${H*.04}" fill="var(--near)"/>`;
-  [[0,.3,.9],[.22,.42,1],[.46,.34,.92],[.66,.24,.85]].forEach(([p,h,o])=>{const x=ox+ow*p,w=ow*.42;syd+=`<path d="M${x} ${ob-H*.04} Q${x+w*.2} ${ob-H*.04-H*h} ${x+w} ${ob-H*.04-H*h*.95} Q${x+w*.65} ${ob-H*.06} ${x+w*.8} ${ob-H*.04} Z" fill="#fbfbf8" opacity="${o}" stroke="var(--near)" stroke-width="1"/>`;});
-  syd+=`<rect x="${mid}" y="${g}" width="${W-mid}" height="${H-g}" fill="var(--water)"/>`;
-  for(let i=0;i<6;i++){const x=mid+rnd()*(W-mid-40);syd+=`<rect x="${x}" y="${g+4+rnd()*(H-g-10)}" width="${20+rnd()*30}" height="2" rx="1" fill="#fff" opacity=".5"/>`;}
-  sky.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  sky.innerHTML=`<defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky)"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs><g style="transition:opacity .4s" opacity="${om}"><rect width="${mid}" height="${H}" fill="url(#gm)"/><circle cx="${mid*.82}" cy="${H*.24}" r="${H*.1}" fill="var(--coral)" opacity=".85"/>${mel}</g><g style="transition:opacity .4s" opacity="${os}"><rect x="${mid}" width="${W-mid}" height="${H}" fill="url(#gs)"/>${syd}</g><line x1="${mid}" x2="${mid}" y1="0" y2="${H}" stroke="var(--bg)" stroke-width="4"/>`;
-  document.getElementById('tMel').style.opacity=om;document.getElementById('tSyd').style.opacity=os;
-}
-const ro=new ResizeObserver(draw);ro.observe(fig);
+
 sync();
 const h0=location.hash.slice(1);if(h0&&A.some(a=>a.id===h0))openArt(h0);
 
