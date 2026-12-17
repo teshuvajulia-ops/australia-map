@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CITYSIDE · Events & run clubs in Melbourne, Sydney and 50 cities</title>
-<meta name="description" content="Don't miss the city. Don't miss the people. Events, run clubs and communities in Melbourne, Sydney and 50 of the world's most visited cities, on one map.">
+<title>CITYSIDE · Events, run clubs & communities in 50 cities worldwide</title>
+<meta name="description" content="Don't miss the city. Don't miss the people. Pick your city from 50 of the world's most visited places and see what's on: events, free things to do, run clubs and communities, on one map.">
 <link rel="canonical" href="https://cityside.app/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="CITYSIDE">
-<meta property="og:title" content="CITYSIDE · Events & run clubs in Melbourne and Sydney">
+<meta property="og:title" content="CITYSIDE · Events & communities in 50 cities worldwide">
 <meta property="og:description" content="Don't miss the city. Don't miss the people. Events, run clubs and communities on one map.">
 <meta property="og:url" content="https://cityside.app/"><meta property="og:image" content="https://cityside.app/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -69,9 +69,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px 16
 .toggle button[aria-pressed="true"]{background:#fff;color:var(--accent);text-shadow:none}
 .morecity{border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.55);color:var(--ink,#C23416);font-weight:800;border-radius:999px;padding:8px 14px;box-shadow:0 6px 18px rgba(221,95,75,.16);cursor:pointer;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .morecity .mt{margin-inline-start:.4em}
-.morecity.on{background:var(--accent,#dd5f4b);color:#fff;border-color:var(--accent,#dd5f4b)}
+.morecity.on{background:#fff;color:var(--ink,#C23416)}
 .toggle:not(:has(button[aria-pressed="true"]))::before{opacity:0}
-@media(max-width:480px){.morecity{padding:8px 10px;font-size:.78rem;max-width:104px}.morecity .mt{display:none}.morecity{text-overflow:clip;max-width:none;padding:8px 9px}}
+#cityToggle{display:none !important}
+.morecity{font-size:1rem;padding:9px 16px;background:#fff;color:var(--ink,#C23416)}
+.morecity i{font-style:normal;margin-inline-start:.45em;font-size:.8em}
+@media(max-width:480px){.morecity{padding:8px 12px;font-size:.9rem;max-width:150px}}
 #cityPick{position:fixed;inset:0;z-index:100000;background:rgba(40,16,10,.55);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 #cityPick[hidden]{display:none}
 #cityPick .cpbox{background:#FDF3E1;color:#3a1d18;width:min(520px,100%);max-height:86vh;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
@@ -375,6 +378,10 @@ a.nlbar{text-decoration:none;box-sizing:border-box;margin-top:6px}
 .landlead{margin:0 auto 24px;max-width:42ch;font-size:1.05rem;line-height:1.5;color:rgba(255,255,255,.95);text-shadow:0 1px 8px rgba(0,0,0,.4)}
 .landgroups{background:rgba(255,255,255,.94);color:var(--ink);border-radius:20px;padding:16px;margin:0 0 16px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 .landlabel{font-weight:800;margin:0 0 10px}
+.landcities{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 16px}
+.landcities button{font:inherit;font-weight:700;font-size:.95rem;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:9px 14px;cursor:pointer}
+.landcities button:hover{background:rgba(255,255,255,.32)}
+.landcities button.all{background:#fff;color:var(--accent);border-color:#fff}
 .landbtns{display:grid;gap:10px;grid-template-columns:1fr 1fr}
 .landbtns a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 12px;border-radius:14px;background:var(--wa);color:#fff;font-weight:800;text-decoration:none;font-size:1rem}
 .landbtns a:hover{filter:brightness(1.08)}
@@ -778,15 +785,16 @@ html[dir="rtl"] .wipe .wcity span{letter-spacing:.05em;margin-inline-end:0;font-
   <div class="landbg" aria-hidden="true"></div>
   <div class="landbox">
     <img class="landlogo" src="img/logo-cream.png" alt="CITYSIDE" width="220" height="42">
-    <h1 id="landTitle">Find your people in Melbourne &amp; Sydney</h1>
-    <p class="landlead">Events, run clubs and a friendly WhatsApp group in each city. Free, and updated every week.</p>
+    <h1 id="landTitle">Pick your city. See what's on.</h1>
+    <p class="landlead">Events, free things to do, run clubs and communities in 50 of the world's most visited cities. Choose where you are or where you're headed.</p>
+    <div class="landcities" id="landCityGrid"></div>
     <div class="landgroups" id="landGroups" hidden>
-      <div class="landlabel">Join the WhatsApp group</div>
+      <div class="landlabel">City WhatsApp groups</div>
       <div class="landbtns" id="landBtns"></div>
       <p class="landnote">Free to join. Be kind, no spam. Leave any time.</p>
     </div>
     <button type="button" class="landgo" id="landGo">Open the map →</button>
-    <div class="landlinks"><button type="button" id="landCities">🌍 <span></span></button><a href="/guides/">City guides</a><button type="button" id="landSvc">Services</button></div>
+    <div class="landlinks"><a href="/guides/">City guides</a><button type="button" id="landSvc">Services</button></div>
   </div>
 </div>
 <header data-city="melbourne">
@@ -952,7 +960,7 @@ var I18N = {
     clear:'Clear filters',
     when:{all:'Upcoming', soon:'Next 2h', tonight:'Tonight', today:'Today', tomorrow:'Tomorrow', weekend:'This weekend'},
     cats:{running:'Run clubs',surf:'Surfing',volleyball:'Volleyball',music:'Music',food:'Food & drink',markets:'Markets',parties:'Parties',culture:'Arts & culture',family:'Family',outdoors:'Outdoors',sports:'Sports & fitness',community:'Communities'},
-    details:'Details', fFree:'Free', fNewbie:'Newcomer-friendly', sayHi:'Say hi in the group', hiCopied:'Message copied. Paste it in the group \uD83D\uDC4B', hiMsg:function(ti,c){return 'Hi! I\u2019m new in '+c+' \uD83D\uDC4B Is anyone going to \u201c'+ti+'\u201d?';}, walk:function(m){return '\uD83D\uDEB6 '+m+' min walk';}, picksTitle:'New in town? Easy ways to meet people', picksLead:'Beginner-friendly and social events coming up this week.', fPrice:'Price', fLevel:'Level', fBring:'Bring', addCal:'Add to calendar', noDate:'No date set yet', evPage:'Event page', comeWithMe:'Come with me!', directions:'Google Maps', waze:'Waze', share:'Share on WhatsApp', wa:'Join the group on WhatsApp', groupTag:'Group', hasGroup:'Has a group', cityGroup:function(c){return 'CITYSIDE community · '+c;}, groupLead:'Meet people going to the same events', every:function(d){return 'Every '+d;}, and:' & ', by:'by', promoFeatured:'★ Featured', promoSponsored:'Sponsored', submit:'Organising something? List your event on CITYSIDE', listShort:'+ List your event', welcomeTitle:'Don\'t miss the city.\nDon\'t miss the people.', welcomeText:'Events, run clubs and communities in Melbourne and Sydney. Pick a city, find something on, and join the group to meet people going.', explore:'Explore events',
+    details:'Details', fFree:'Free', fNewbie:'Newcomer-friendly', sayHi:'Say hi in the group', hiCopied:'Message copied. Paste it in the group \uD83D\uDC4B', hiMsg:function(ti,c){return 'Hi! I\u2019m new in '+c+' \uD83D\uDC4B Is anyone going to \u201c'+ti+'\u201d?';}, walk:function(m){return '\uD83D\uDEB6 '+m+' min walk';}, picksTitle:'New in town? Easy ways to meet people', picksLead:'Beginner-friendly and social events coming up this week.', fPrice:'Price', fLevel:'Level', fBring:'Bring', addCal:'Add to calendar', noDate:'No date set yet', evPage:'Event page', comeWithMe:'Come with me!', directions:'Google Maps', waze:'Waze', share:'Share on WhatsApp', wa:'Join the group on WhatsApp', groupTag:'Group', hasGroup:'Has a group', cityGroup:function(c){return 'CITYSIDE community · '+c;}, groupLead:'Meet people going to the same events', every:function(d){return 'Every '+d;}, and:' & ', by:'by', promoFeatured:'★ Featured', promoSponsored:'Sponsored', submit:'Organising something? List your event on CITYSIDE', listShort:'+ List your event', welcomeTitle:'Don\'t miss the city.\nDon\'t miss the people.', welcomeText:'Events, run clubs and communities in 50 of the world\u2019s most visited cities. Pick a city, find something on, and join the group to meet people going.', explore:'Explore events',
     install:'Download as app', installTitle:'Install CITYSIDE', installIos:'Tap the Share button in Safari, then choose “Add to Home Screen”.', installOther:'Open the browser menu and choose “Install app” or “Add to Home screen”.', close:'Close', shareHead:'Found on',
     tabMap:'Map', tabList:'List', tabCal:'Calendar', tabGroups:'Groups', tabTips:'Ask', askTitle:'What\u2019s on your mind?', askLead:'Tap the bubble that sounds like you.', popped:function(a,b){return a+' of '+b+' bubbles popped';}, goodToKnow:'Good to know', tryThis:'Try this', calTitle:function(c){return 'Calendar \u00b7 '+c;}, calLead:'Tap a day to see what is on.', calNone:'Nothing listed for this day yet.', calToday:'Today', calEvents:function(n){return n===1?'1 event':n+' events';}, todayBar:function(d,n){return n? d+' \u00b7 '+(n===1?'1 event today':n+' events today') : d+' \u00b7 nothing today \u203A';}, todayQ:"Don't miss the city \u2013 Don't miss the people", calPrev:'Previous month', calNext:'Next month', calGo:'Details', evMap:'Show on map', evClose:'Close',
     groupsTitle:function(c){return 'WhatsApp groups · '+c;}, tipsTitle:function(c){return 'Tips · '+c;}, groupsLead:'Join a group, meet people going to the same events and arrive with friends.', gwhatTitle:'What are these groups?', gwhat:[['\uD83D\uDC4B','Find people to go with','No one to go with? Say hi, find someone heading to the same event.'],['\uD83D\uDCE3','Hear about events first','Organisers and locals share what is on this week.'],['\uD83D\uDCAC','Ask the locals','Tips, recommendations and plans, in a friendly chat.']], gwhatRules:'Free to join. Be kind, no spam. Leave any time.', tipsLead:'Good to know before you go.', mainGroup:'City group', moreGroups:'More groups', eventGroups:'Event groups', noGroups:'Groups are on their way. Check back soon.', noTips:'No tips yet.', joinShort:'Join', sourceLink:'Source', tipCats:{emergency:'Emergency',safety:'Safety',transport:'Getting around',money:'Money',nature:'Sun & beach',practical:'Practical',food:'Food',culture:'Local culture',other:'Other'},
@@ -970,7 +978,7 @@ var I18N = {
     clear:'נקה סינון',
     when:{all:'הכל', soon:'בשעתיים הקרובות', tonight:'הערב', today:'היום', tomorrow:'מחר', weekend:'סוף השבוע'},
     cats:CAT_HE,
-    details:'לפרטים', fFree:'חינם', fNewbie:'מתאים לחדשים', sayHi:'להגיד שלום בקבוצה', hiCopied:'ההודעה הועתקה. הדביקו אותה בקבוצה \uD83D\uDC4B', hiMsg:function(ti,c){return 'היי! אני חדש/ה ב'+c+' \uD83D\uDC4B מישהו מגיע ל\u201c'+ti+'\u201d?';}, walk:function(m){return '\uD83D\uDEB6 '+m+' דק\u2019 הליכה';}, picksTitle:'חדשים בעיר? דרכים קלות להכיר אנשים', picksLead:'אירועים חברתיים ומתאימים למתחילים בשבוע הקרוב.', fPrice:'מחיר', fLevel:'רמה', fBring:'להביא', addCal:'הוספה ליומן', noDate:'עדיין אין תאריך', evPage:'דף האירוע', comeWithMe:'בואו איתי!', directions:'ניווט ב-Google Maps', waze:'ניווט ב-Waze', share:'שיתוף ב-WhatsApp', wa:'הצטרפות לקבוצה ב-WhatsApp', groupTag:'קבוצה', hasGroup:'יש קבוצה', cityGroup:function(c){return 'קהילת CITYSIDE ב'+c;}, groupLead:'להכיר אנשים שמגיעים לאותם אירועים', every:function(d){return 'כל '+d;}, and:' ו', by:'מאת', promoFeatured:'★ מומלץ', promoSponsored:'ממומן', submit:'מארגנים אירוע? פרסמו אותו ב-CITYSIDE', listShort:'+ פרסום אירוע', welcomeTitle:'אל תפספסו את העיר.\nאל תפספסו את האנשים.', welcomeText:'אירועים, קבוצות ריצה וקהילות במלבורן ובסידני. בוחרים עיר, מוצאים מה קורה, ומצטרפים לקבוצה כדי להכיר אנשים שמגיעים.', explore:'לגלות אירועים',
+    details:'לפרטים', fFree:'חינם', fNewbie:'מתאים לחדשים', sayHi:'להגיד שלום בקבוצה', hiCopied:'ההודעה הועתקה. הדביקו אותה בקבוצה \uD83D\uDC4B', hiMsg:function(ti,c){return 'היי! אני חדש/ה ב'+c+' \uD83D\uDC4B מישהו מגיע ל\u201c'+ti+'\u201d?';}, walk:function(m){return '\uD83D\uDEB6 '+m+' דק\u2019 הליכה';}, picksTitle:'חדשים בעיר? דרכים קלות להכיר אנשים', picksLead:'אירועים חברתיים ומתאימים למתחילים בשבוע הקרוב.', fPrice:'מחיר', fLevel:'רמה', fBring:'להביא', addCal:'הוספה ליומן', noDate:'עדיין אין תאריך', evPage:'דף האירוע', comeWithMe:'בואו איתי!', directions:'ניווט ב-Google Maps', waze:'ניווט ב-Waze', share:'שיתוף ב-WhatsApp', wa:'הצטרפות לקבוצה ב-WhatsApp', groupTag:'קבוצה', hasGroup:'יש קבוצה', cityGroup:function(c){return 'קהילת CITYSIDE ב'+c;}, groupLead:'להכיר אנשים שמגיעים לאותם אירועים', every:function(d){return 'כל '+d;}, and:' ו', by:'מאת', promoFeatured:'★ מומלץ', promoSponsored:'ממומן', submit:'מארגנים אירוע? פרסמו אותו ב-CITYSIDE', listShort:'+ פרסום אירוע', welcomeTitle:'אל תפספסו את העיר.\nאל תפספסו את האנשים.', welcomeText:'אירועים, קבוצות ריצה וקהילות ב-50 הערים המתויירות בעולם. בוחרים עיר, מוצאים מה קורה, ומצטרפים לקבוצה כדי להכיר אנשים שמגיעים.', explore:'לגלות אירועים',
     install:'הורדה כאפליקציה', installTitle:'התקנת CITYSIDE', installIos:'ב-Safari לוחצים על כפתור השיתוף ואז על “הוספה למסך הבית”.', installOther:'בתפריט הדפדפן בוחרים “התקנת אפליקציה” או “הוספה למסך הבית”.', close:'סגירה', shareHead:'מצאתי באתר',
     tabMap:'מפה', tabList:'רשימה', tabCal:'לוח', tabGroups:'קבוצות', tabTips:'שאלות', askTitle:'מה עובר עליך?', askLead:'לחצו על הבועה שנשמעת כמוכם.', popped:function(a,b){return 'נפתחו '+a+' מתוך '+b+' בועות';}, goodToKnow:'טוב לדעת', tryThis:'נסו את זה', calTitle:function(c){return 'לוח אירועים \u00b7 '+c;}, calLead:'לוחצים על יום כדי לראות מה קורה.', calNone:'עוד לא פורסמו אירועים ליום הזה.', calToday:'היום', calEvents:function(n){return n===1?'אירוע אחד':n+' אירועים';}, todayBar:function(d,n){return n? d+' \u00b7 '+(n===1?'אירוע אחד היום':n+' אירועים היום') : d+' \u00b7 אין אירועים היום \u203A';}, todayQ:'אל תפספסו את העיר \u2013 אל תפספסו את האנשים', calPrev:'חודש קודם', calNext:'חודש הבא', calGo:'פרטים', evMap:'הצגה במפה', evClose:'סגירה',
     groupsTitle:function(c){return 'קבוצות WhatsApp · '+c;}, tipsTitle:function(c){return 'טיפים · '+c;}, groupsLead:'מצטרפים לקבוצה, מכירים אנשים שמגיעים לאותם אירועים ומגיעים עם חברים.', gwhatTitle:'מה זה הקבוצות האלה?', gwhat:[['\uD83D\uDC4B','למצוא עם מי לצאת','אין עם מי ללכת? אומרים שלום ומוצאים מישהו שמגיע לאותו אירוע.'],['\uD83D\uDCE3','לשמוע על אירועים ראשונים','מארגנים ותושבים משתפים מה קורה השבוע.'],['\uD83D\uDCAC','לשאול את המקומיים','טיפים, המלצות ותוכניות, בצ׳אט ידידותי.']], gwhatRules:'ההצטרפות חינם. מתנהגים יפה, בלי ספאם. אפשר לעזוב בכל רגע.', tipsLead:'טוב לדעת לפני שיוצאים.', mainGroup:'קבוצת העיר', moreGroups:'עוד קבוצות', eventGroups:'קבוצות אירועים', noGroups:'קבוצות בדרך. חזרו לבדוק בקרוב.', noTips:'עדיין אין טיפים.', joinShort:'הצטרפות', sourceLink:'מקור', tipCats:{emergency:'חירום',safety:'בטיחות',transport:'תחבורה',money:'כסף',nature:'שמש וחוף',practical:'מעשי',food:'אוכל',culture:'תרבות מקומית',other:'אחר'},
@@ -1003,7 +1011,7 @@ I18N.zh = Object.assign({}, I18N.en, {dir:'ltr', locale:'zh-CN',
   every:function(d){return '每'+d;}, and:' 和 ', by:'主办：', promoFeatured:'★ 精选', promoSponsored:'赞助',
   submit:'有活动要发布？在 CITYSIDE 上刊登', listShort:'+ 发布活动',
   welcomeTitle:'别错过这座城市。\n别错过这里的人。',
-  welcomeText:'墨尔本和悉尼的活动、跑步俱乐部和社群。选择城市，找到想参加的活动，加入群组认识同行的人。', explore:'浏览活动',
+  welcomeText:'全球50个热门城市的活动、跑步俱乐部和社群。选择城市，找到想参加的活动，加入群组认识同行的人。', explore:'浏览活动',
   install:'下载为应用', installTitle:'安装 CITYSIDE', installIos:'在 Safari 中点击分享按钮，然后选择“添加到主屏幕”。', installOther:'打开浏览器菜单，选择“安装应用”或“添加到主屏幕”。', close:'关闭', shareHead:'来自',
   tabMap:'地图', tabList:'列表', tabCal:'日历', tabGroups:'群组', tabTips:'问答',
   askTitle:'你在想什么？', askLead:'点一点最像你的气泡。', popped:function(a,b){return '已戳破 '+a+'/'+b+' 个气泡';}, goodToKnow:'小贴士', tryThis:'试试这个',
@@ -1043,7 +1051,7 @@ I18N.es = Object.assign({}, I18N.en, {dir:'ltr', locale:'es-ES',
   every:function(d){return 'Cada '+d;}, and:' y ', by:'por', promoFeatured:'★ Destacado', promoSponsored:'Patrocinado',
   submit:'¿Organizas algo? Publica tu evento en CITYSIDE', listShort:'+ Publica tu evento',
   welcomeTitle:'No te pierdas la ciudad.\nNo te pierdas a la gente.',
-  welcomeText:'Eventos, clubes de running y comunidades en Melbourne y Sídney. Elige una ciudad, encuentra un plan y únete al grupo para conocer a quien va.', explore:'Explorar eventos',
+  welcomeText:'Eventos, clubes de running y comunidades en 50 de las ciudades m\u00e1s visitadas del mundo. Elige una ciudad, encuentra un plan y únete al grupo para conocer a quien va.', explore:'Explorar eventos',
   install:'Descargar como app', installTitle:'Instalar CITYSIDE', installIos:'En Safari, toca el botón Compartir y elige “Añadir a pantalla de inicio”.', installOther:'Abre el menú del navegador y elige “Instalar app” o “Añadir a pantalla de inicio”.', close:'Cerrar', shareHead:'Encontrado en',
   tabMap:'Mapa', tabList:'Lista', tabCal:'Calendario', tabGroups:'Grupos', tabTips:'Preguntas',
   askTitle:'¿Qué tienes en mente?', askLead:'Toca la burbuja que más te represente.', popped:function(a,b){return a+' de '+b+' burbujas reventadas';}, goodToKnow:'Bueno saber', tryThis:'Prueba esto',
@@ -1083,7 +1091,7 @@ I18N.de = Object.assign({}, I18N.en, {dir:'ltr', locale:'de-DE',
   every:function(d){return 'Jeden '+d;}, and:' & ', by:'von', promoFeatured:'★ Empfohlen', promoSponsored:'Gesponsert',
   submit:'Du organisierst etwas? Trag dein Event bei CITYSIDE ein', listShort:'+ Event eintragen',
   welcomeTitle:'Verpass nicht die Stadt.\nVerpass nicht die Leute.',
-  welcomeText:'Events, Laufclubs und Communitys in Melbourne und Sydney. Wähle eine Stadt, finde etwas Passendes und tritt der Gruppe bei, um Leute kennenzulernen.', explore:'Events entdecken',
+  welcomeText:'Events, Laufclubs und Communitys in 50 der meistbesuchten St\u00e4dte der Welt. Wähle eine Stadt, finde etwas Passendes und tritt der Gruppe bei, um Leute kennenzulernen.', explore:'Events entdecken',
   install:'Als App herunterladen', installTitle:'CITYSIDE installieren', installIos:'Tippe in Safari auf Teilen und wähle „Zum Home-Bildschirm“.', installOther:'Öffne das Browsermenü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.', close:'Schließen', shareHead:'Gefunden auf',
   tabMap:'Karte', tabList:'Liste', tabCal:'Kalender', tabGroups:'Gruppen', tabTips:'Fragen',
   askTitle:'Was beschäftigt dich?', askLead:'Tippe auf die Blase, die zu dir passt.', popped:function(a,b){return a+' von '+b+' Blasen geplatzt';}, goodToKnow:'Gut zu wissen', tryThis:'Probier das',
@@ -1123,7 +1131,7 @@ I18N.vi = Object.assign({}, I18N.en, {dir:'ltr', locale:'vi-VN',
   every:function(d){return 'Mỗi '+d;}, and:' & ', by:'bởi', promoFeatured:'★ Nổi bật', promoSponsored:'Được tài trợ',
   submit:'Bạn tổ chức sự kiện? Đăng trên CITYSIDE', listShort:'+ Đăng sự kiện',
   welcomeTitle:'Đừng bỏ lỡ thành phố.\nĐừng bỏ lỡ con người.',
-  welcomeText:'Sự kiện, câu lạc bộ chạy bộ và cộng đồng ở Melbourne và Sydney. Chọn thành phố, tìm hoạt động và tham gia nhóm để gặp những người cùng đi.', explore:'Khám phá sự kiện',
+  welcomeText:'Sự kiện, câu lạc bộ chạy bộ và cộng đồng ở 50 thành phố được ghé thăm nhiều nhất thế giới. Chọn thành phố, tìm hoạt động và tham gia nhóm để gặp những người cùng đi.', explore:'Khám phá sự kiện',
   install:'Tải về dưới dạng ứng dụng', installTitle:'Cài đặt CITYSIDE', installIos:'Trong Safari, nhấn nút Chia sẻ rồi chọn “Thêm vào Màn hình chính”.', installOther:'Mở menu trình duyệt và chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.', close:'Đóng', shareHead:'Tìm thấy trên',
   tabMap:'Bản đồ', tabList:'Danh sách', tabCal:'Lịch', tabGroups:'Nhóm', tabTips:'Hỏi đáp',
   askTitle:'Bạn đang nghĩ gì?', askLead:'Chạm vào bong bóng giống bạn nhất.', popped:function(a,b){return 'Đã vỡ '+a+'/'+b+' bong bóng';}, goodToKnow:'Nên biết', tryThis:'Hãy thử',
@@ -1163,7 +1171,7 @@ I18N.ar = Object.assign({}, I18N.en, {dir:'rtl', locale:'ar',
   every:function(d){return 'كل '+d;}, and:' و ', by:'بواسطة', promoFeatured:'★ مميّز', promoSponsored:'برعاية',
   submit:'تنظّم شيئاً؟ أضف فعاليتك إلى CITYSIDE', listShort:'+ أضف فعاليتك',
   welcomeTitle:'لا تفوّت المدينة.\nلا تفوّت الناس.',
-  welcomeText:'فعاليات ونوادي جري ومجتمعات في ملبورن وسيدني. اختر مدينة، واعثر على ما يناسبك، وانضم إلى المجموعة لتتعرف على الحاضرين.', explore:'استكشف الفعاليات',
+  welcomeText:'فعاليات ونوادي جري ومجتمعات في 50 من أكثر مدن العالم زيارة. اختر مدينة، واعثر على ما يناسبك، وانضم إلى المجموعة لتتعرف على الحاضرين.', explore:'استكشف الفعاليات',
   install:'تنزيل كتطبيق', installTitle:'تثبيت CITYSIDE', installIos:'في Safari اضغط على زر المشاركة ثم اختر «إضافة إلى الشاشة الرئيسية».', installOther:'افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».', close:'إغلاق', shareHead:'وُجد على',
   tabMap:'الخريطة', tabList:'القائمة', tabCal:'التقويم', tabGroups:'المجموعات', tabTips:'أسئلة',
   askTitle:'بماذا تفكر؟', askLead:'اضغط على الفقاعة التي تشبهك.', popped:function(a,b){return 'تم فرقعة '+a+' من '+b+' فقاعات';}, goodToKnow:'جيد أن تعرف', tryThis:'جرّب هذا',
@@ -1203,7 +1211,7 @@ I18N.hi = Object.assign({}, I18N.en, {dir:'ltr', locale:'hi-IN',
   every:function(d){return 'हर '+d;}, and:' और ', by:'आयोजक', promoFeatured:'★ फ़ीचर्ड', promoSponsored:'प्रायोजित',
   submit:'कुछ आयोजित कर रहे हैं? अपना इवेंट CITYSIDE पर जोड़ें', listShort:'+ अपना इवेंट जोड़ें',
   welcomeTitle:'शहर को मत चूको।\nलोगों को मत चूको।',
-  welcomeText:'मेलबर्न और सिडनी में इवेंट, रन क्लब और कम्युनिटी। शहर चुनें, कुछ मज़ेदार खोजें और ग्रुप से जुड़कर साथ जाने वालों से मिलें।', explore:'इवेंट देखें',
+  welcomeText:'दुनिया के 50 सबसे ज़्यादा घूमे जाने वाले शहरों में इवेंट, रन क्लब और कम्युनिटी। शहर चुनें, कुछ मज़ेदार खोजें और ग्रुप से जुड़कर साथ जाने वालों से मिलें।', explore:'इवेंट देखें',
   install:'ऐप के रूप में डाउनलोड करें', installTitle:'CITYSIDE इंस्टॉल करें', installIos:'Safari में शेयर बटन दबाएँ और “होम स्क्रीन में जोड़ें” चुनें।', installOther:'ब्राउज़र मेनू खोलें और “ऐप इंस्टॉल करें” या “होम स्क्रीन में जोड़ें” चुनें।', close:'बंद करें', shareHead:'यहाँ मिला',
   tabMap:'नक्शा', tabList:'सूची', tabCal:'कैलेंडर', tabGroups:'ग्रुप', tabTips:'सवाल',
   askTitle:'आप क्या सोच रहे हैं?', askLead:'जो बबल आप जैसा लगे उस पर टैप करें।', popped:function(a,b){return b+' में से '+a+' बबल फूटे';}, goodToKnow:'जानने लायक', tryThis:'यह आज़माएँ',
@@ -1224,6 +1232,9 @@ var QUICK = ['🎭','🎵','🍷','🍴','☕','🎨','🎪','🎉','⚽','🏖�
 
 var admin = location.hash === '#admin';
 var events = [], city = 'melbourne', dirty = false, editingId = null;
+/* Start in the city the visitor last chose, else guess from their time zone */
+(function(){ try{ var sv = lsGet('city'); if(sv && CITIES[sv]){ city = sv; return; }
+  var tz = Intl.DateTimeFormat().resolvedOptions().timeZone; var m = CITYDATA.filter(function(c){ return c[7]===tz; })[0]; if(m) city = m[0]; }catch(e){} })();
 var markers = {};
 var lang = 'en';
 var filters = {when:'all', cats:{}, group:false, near:false};
@@ -1747,7 +1758,7 @@ document.addEventListener('click',function(ev){
 
 
 var NLT = {
- en:['Get the week in your inbox','What’s on in Melbourne and Sydney, and how to meet people there. Weekly, free.','Your email','Subscribe','I agree to receive the weekly CITYSIDE email. Unsubscribe anytime.','Thanks! Check your inbox to confirm 💌'],
+ en:['Get the week in your inbox','What’s on in your city, and how to meet people there. Weekly, free.','Your email','Subscribe','I agree to receive the weekly CITYSIDE email. Unsubscribe anytime.','Thanks! Check your inbox to confirm 💌'],
  he:['השבוע במייל יידרש לתיבה','מה קורה במלבורן ובסידני, ואיך מכירים אנשים. שבועי, חינם.','האימייל שלך','הרשמה','אני מסכימ/ה לקבל את המייל השבועי של CITYSIDE. אפשר להירשם בכל עת.','תודה! בדקו את המייל כדי לאשר 💌'],
  zh:['每周活动直达邮箱','墨尔本和悉尼有什么活动，以及如何认识新朋友。每周一封，免费。','你的邮箱','订阅','我同意接收 CITYSIDE 每周邮件，可随时退订。','谢谢！请查收邮件完成确认 💌'],
  es:['La semana en tu bandeja de entrada','Qué hacer en Melbourne y Sydney y cómo conocer gente. Semanal y gratis.','Tu correo','Suscribirme','Acepto recibir el correo semanal de CITYSIDE. Puedes darte de baja cuando quieras.','¡Gracias! Revisa tu correo para confirmar 💌'],
@@ -1827,7 +1838,7 @@ function renderPanel(){
     var mine = tips.filter(function(x){ return x.city===city || x.city==='all' || !x.city; });
     if(mine.length) h += '<h3 class="psec">'+esc(t().goodToKnow)+'</h3><div class="bubfield small">'+mine.map(function(x,i){ return bubbleHtml(x,i+3,'tip',pop); }).join('')+'</div>';
   }
-  p.innerHTML = h + nlHtml() + submitHtml() + '<p class="seolinks"><a href="/melbourne/">Events in Melbourne</a> \u00b7 <a href="/sydney/">Events in Sydney</a> \u00b7 <a href="/london/">London</a> \u00b7 <a href="/paris/">Paris</a> \u00b7 <a href="/tokyo/">Tokyo</a> \u00b7 <a href="/new-york/">New York</a> \u00b7 <a href="/guides/">City guides</a></p><p class="ver">\u00a9 CITYSIDE 2026 \u00b7 <a href="/terms.html">Terms</a> \u00b7 version 68</p></div>';
+  p.innerHTML = h + nlHtml() + submitHtml() + '<p class="seolinks"><a href="/melbourne/">Events in Melbourne</a> \u00b7 <a href="/sydney/">Events in Sydney</a> \u00b7 <a href="/london/">London</a> \u00b7 <a href="/paris/">Paris</a> \u00b7 <a href="/tokyo/">Tokyo</a> \u00b7 <a href="/new-york/">New York</a> \u00b7 <a href="/guides/">City guides</a></p><p class="ver">\u00a9 CITYSIDE 2026 \u00b7 <a href="/terms.html">Terms</a> \u00b7 version 69</p></div>';
   if(v==='services') svInit();
 }
 function gcard(em,title,sub,url,i,subIsHtml,eid){
@@ -2186,7 +2197,7 @@ $('#map').appendChild(wipeEl);
 var swapTimer = null; try{ new Image().src='img/curtain.webp'; new Image().src='img/logo-cream.png'; }catch(e){}
 function setCity(c){
   var changed = (c!==city);
-  city = c;
+  city = c; lsSet('city', c);
   document.querySelectorAll('#cityToggle button[data-city]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.city===c ? 'true':'false'); });
   document.querySelector('header').setAttribute('data-city', c);
   updateMore();
@@ -2203,10 +2214,10 @@ document.querySelectorAll('#cityToggle button[data-city]').forEach(function(b){
 });
 function updateMore(){
   var b = document.getElementById('moreCity'); if(!b) return;
-  var away = !HOME[city], i = CITYINFO[city];
-  b.innerHTML = away ? esc(i?i.flag:'')+'<span class="mt">'+esc(cityName(city))+'</span>' : '\uD83C\uDF0D<span class="mt">'+esc(moreLbl())+'</span>';
-  b.setAttribute('aria-label', away ? cityName(city) : moreLbl());
-  b.classList.toggle('on', away);
+  var i = CITYINFO[city] || {flag:'\uD83C\uDF0D'};
+  b.innerHTML = esc(i.flag)+'<span class="mt">'+esc(cityName(city))+'</span><i>\u25BE</i>';
+  b.setAttribute('aria-label', moreLbl()+': '+cityName(city));
+  b.classList.add('on');
 }
 var cityPick = null;
 function closeCityPick(){ if(cityPick){ cityPick.hidden = true; document.removeEventListener('keydown', cpKey); var m=document.getElementById('moreCity'); if(m) m.focus(); } }
@@ -2214,8 +2225,9 @@ function cpKey(e){ if(e.key==='Escape') closeCityPick(); }
 function fillCityPick(q){
   var ul = cityPick.querySelector('ul'); q = (q||'').trim().toLowerCase();
   var rows = CITYDATA.filter(function(c){ return !q || (c[1]+' '+c[2]+' '+c[3]).toLowerCase().indexOf(q)>-1; })
-    .sort(function(a,b){ var A=HOME[a[0]]?0:1, B=HOME[b[0]]?0:1; return A-B || a[1].localeCompare(b[1]); });
+    ;
   var withEv = {}; events.forEach(function(e){ withEv[e.city] = (withEv[e.city]||0)+1; });
+  rows.sort(function(a,b){ var A=withEv[a[0]]?0:1, B=withEv[b[0]]?0:1; return A-B || a[1].localeCompare(b[1]); });
   ul.innerHTML = rows.map(function(c){
     var n = withEv[c[0]]||0;
     return '<li><button type="button" data-k="'+c[0]+'"'+(c[0]===city?' aria-current="true"':'')+'><span>'+c[4]+'</span><span>'+esc(lang==='he'?c[2]:c[1])+'<small>'+esc(c[3])+(n?' \u00b7 '+n:'')+'</small></span></button></li>';
@@ -2528,7 +2540,16 @@ function landKey(e){
   else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
 }
 function landTrack(name){ try{ track(name); }catch(x){} }
+function buildLandCities(){
+  var g=document.getElementById('landCityGrid'); if(!g) return;
+  var top=['melbourne','sydney','london','paris','new-york','tokyo','bangkok','dubai','singapore','barcelona','rome','tel-aviv'];
+  g.innerHTML = top.map(function(k){ var i=CITYINFO[k]; return '<button type="button" data-k="'+k+'">'+i.flag+' '+esc(cityName(k))+'</button>'; }).join('') + '<button type="button" class="all" data-all="1">\uD83C\uDF0D '+esc(moreLbl())+' (50)</button>';
+  g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.all){ landTrack('landing-all-cities'); closeLanding(); openCityPick(); return; }
+    landTrack('landing-city-'+b.dataset.k); closeLanding(); setCity(b.dataset.k); });
+}
 function buildLanding(){
+  buildLandCities();
   var box=document.getElementById('landBtns'), wrap=document.getElementById('landGroups'); if(!box||!wrap) return;
   var out='';
   [['melbourne','Melbourne'],['sydney','Sydney']].forEach(function(c){
@@ -2543,8 +2564,6 @@ function buildLanding(){
   if(q.get('e')||q.get('services')){ l.hidden=true; return; }
   document.addEventListener('keydown',landKey);
   document.getElementById('landGo').addEventListener('click',function(){ landTrack('landing-open-map'); closeLanding(); });
-  (function(){ var lc=document.getElementById('landCities'); if(!lc) return; lc.querySelector('span').textContent = moreLbl();
-    lc.addEventListener('click',function(){ landTrack('landing-more-cities'); closeLanding(); openCityPick(); }); })();
   document.getElementById('landSvc').addEventListener('click',function(){ landTrack('landing-services'); closeLanding(true); });
   l.setAttribute('tabindex','-1'); l.style.outline='none'; l.focus();
 })();
