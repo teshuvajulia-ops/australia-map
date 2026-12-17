@@ -2578,5 +2578,514 @@
   "lng": 151.2174,
   "whatsapp": "",
   "free": false
+ },
+ {
+  "id": "e115",
+  "city": "london",
+  "title": "Hyde Park Winter Wonderland",
+  "title_en": "Hyde Park Winter Wonderland",
+  "date": "2026-11-19",
+  "cats": [
+   "markets",
+   "family"
+  ],
+  "address": "Hyde Park, London W2 2UH",
+  "desc": "פארק שעשועים, החלקה על קרח ושוק חג בהייד פארק. צריך כרטיס כניסה מתוזמן, מתקנים בתשלום. סגור ביום חג המולד.",
+  "desc_en": "Fairground rides, ice rink and Christmas market in Hyde Park. Timed entry ticket needed, rides cost extra. Closed on Christmas Day.",
+  "url": "https://www.thingstodoinlondon.com/christmas/things-to-do/",
+  "emoji": "🎡",
+  "lat": 51.5045,
+  "lng": -0.162,
+  "whatsapp": "",
+  "endDate": "2027-01-03"
+ },
+ {
+  "id": "e116",
+  "city": "london",
+  "title": "Christmas at Kew",
+  "title_en": "Christmas at Kew",
+  "date": "2026-11-13",
+  "cats": [
+   "culture",
+   "family"
+  ],
+  "address": "Kew Gardens, Richmond TW9 3AE",
+  "desc": "שביל אורות חג בגני קיו.",
+  "desc_en": "Festive light trail at Kew Gardens.",
+  "url": "https://www.attractiontickets.com/au/latest-news/london/our-guide-christmas-london",
+  "emoji": "✨",
+  "lat": 51.4787,
+  "lng": -0.2956,
+  "whatsapp": "",
+  "endDate": "2027-01-03"
+ },
+ {
+  "id": "e117",
+  "city": "london",
+  "title": "Skate at Somerset House",
+  "title_en": "Skate at Somerset House",
+  "date": "2026-11-11",
+  "cats": [
+   "family",
+   "outdoors"
+  ],
+  "address": "Somerset House, Strand, London WC2R 1LA",
+  "desc": "החלקה על קרח בחצר של סומרסט האוס.",
+  "desc_en": "Ice skating in the courtyard of Somerset House.",
+  "url": "https://www.attractiontickets.com/au/latest-news/london/our-guide-christmas-london",
+  "emoji": "⛸️",
+  "lat": 51.511,
+  "lng": -0.1172,
+  "whatsapp": "",
+  "endDate": "2027-01-10"
+ },
+ {
+  "id": "e118",
+  "city": "london",
+  "title": "London New Year's Eve Fireworks",
+  "title_en": "London New Year's Eve Fireworks",
+  "date": "2026-12-31",
+  "cats": [
+   "parties",
+   "culture"
+  ],
+  "address": "River Thames, South Bank, London SE1",
+  "desc": "זיקוקי השנה החדשה של ראש העיר ליד הלונדון איי. בכרטיסים בלבד, ואזלו מהר בשנים קודמות.",
+  "desc_en": "The Mayor's New Year's Eve fireworks by the London Eye. Ticketed, and tickets sell out quickly.",
+  "url": "https://www.london.gov.uk/events/london-new-years-eve-2026",
+  "emoji": "🎆",
+  "lat": 51.5033,
+  "lng": -0.1195,
+  "whatsapp": "",
+  "endDate": "2027-01-01",
+  "time": "20:00–00:30",
+  "free": false
+ },
+ {
+  "id": "e119",
+  "city": "paris",
+  "title": "Champs-Élysées Christmas Market",
+  "title_en": "Champs-Élysées Christmas Market",
+  "date": "2026-11-22",
+  "cats": [
+   "markets"
+  ],
+  "address": "Jardins des Champs-Élysées, 75008 Paris",
+  "desc": "שוק חג בשדרות הצ'אמפ אליזה, חוזר אחרי כעשור. שני-חמישי 10:00–22:00, שישי-ראשון 10:00–23:00. סגור ב-31 בדצמבר.",
+  "desc_en": "The Christmas market returns to the Champs-Élysées after about ten years. Mon–Thu 10am–10pm, Fri–Sun 10am–11pm. Closed 31 Dec.",
+  "url": "https://www.offi.fr/a-travers-paris/marches-de-noel.html",
+  "emoji": "🎄",
+  "lat": 48.866,
+  "lng": 2.314,
+  "whatsapp": "",
+  "endDate": "2027-01-04"
+ },
+ {
+  "id": "e120",
+  "city": "paris",
+  "title": "Tuileries Christmas Market",
+  "title_en": "Tuileries Christmas Market",
+  "date": "2026-11-14",
+  "cats": [
+   "markets",
+   "family"
+  ],
+  "address": "Jardin des Tuileries, 75001 Paris",
+  "desc": "שוק חג בסגנון יריד בגן הטווילרי. כל יום 11:00–23:30.",
+  "desc_en": "Fairground-style Christmas market in the Tuileries Garden. Daily 11am–11:30pm.",
+  "url": "https://www.lebonbon.fr/paris/les-tops-spots/vin-chaud-chalets-illuminations-plus-beaux-marches-noel-a-ne-pas-rater-cette-annee-a-paris/",
+  "emoji": "🎠",
+  "lat": 48.8635,
+  "lng": 2.3275,
+  "whatsapp": "",
+  "endDate": "2027-01-03",
+  "time": "11:00–23:30"
+ },
+ {
+  "id": "e121",
+  "city": "paris",
+  "title": "La Défense Christmas Market",
+  "title_en": "La Défense Christmas Market",
+  "date": "2026-11-12",
+  "cats": [
+   "markets"
+  ],
+  "address": "Parvis de La Défense, 92800 Puteaux",
+  "desc": "שוק החג הגדול של לה דפנס, כולל החלקה על קרח.",
+  "desc_en": "Paris's biggest Christmas village at La Défense, with an ice rink.",
+  "url": "https://www.jds.fr/paris/manifestations-et-animations/noel/marche-de-noel-paris-259874_A",
+  "emoji": "🎅",
+  "lat": 48.892,
+  "lng": 2.238,
+  "whatsapp": "",
+  "endDate": "2026-12-31"
+ },
+ {
+  "id": "e122",
+  "city": "paris",
+  "title": "Notre-Dame Christmas Market",
+  "title_en": "Notre-Dame Christmas Market",
+  "date": "2026-11-26",
+  "cats": [
+   "markets"
+  ],
+  "address": "Square René Viviani, Quai de Montebello, 75005 Paris",
+  "desc": "שוק חג ליד נוטרדאם, כולל מוצרי אזור.",
+  "desc_en": "Christmas market by Notre-Dame with regional products.",
+  "url": "https://www.jds.fr/paris/manifestations-et-animations/noel/marche-de-noel-paris-259874_A",
+  "emoji": "🎁",
+  "lat": 48.8525,
+  "lng": 2.3465,
+  "whatsapp": "",
+  "endDate": "2026-12-27"
+ },
+ {
+  "id": "e123",
+  "city": "paris",
+  "title": "New Year's Eve on the Champs-Élysées",
+  "title_en": "New Year's Eve on the Champs-Élysées",
+  "date": "2026-12-31",
+  "cats": [
+   "parties",
+   "culture"
+  ],
+  "address": "Avenue des Champs-Élysées, 75008 Paris",
+  "desc": "חגיגה חינמית בשדרות הצ'אמפ אליזה, מקשת הניצחון ועד כיכר הקונקורד.",
+  "desc_en": "Free open-air New Year's Eve party on the Champs-Élysées, from the Arc de Triomphe to Place de la Concorde.",
+  "url": "https://parisjetaime.com/evenement/31-decembre-champs-elysees-e081",
+  "emoji": "🎆",
+  "lat": 48.8738,
+  "lng": 2.295,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e124",
+  "city": "new-york",
+  "title": "Winter Village at Bryant Park",
+  "title_en": "Winter Village at Bryant Park",
+  "date": "2026-10-28",
+  "cats": [
+   "markets",
+   "family",
+   "outdoors"
+  ],
+  "address": "Bryant Park, between 40th & 42nd St, New York, NY",
+  "desc": "שוק חג עם יותר מ-180 דוכנים וחלקה חינם על הקרח (מביאים נעליים משלכם). השוק עד 3 בינואר, המגרש עד סוף פברואר.",
+  "desc_en": "Holiday shops with 180+ vendors and a free ice rink (bring your own skates). Shops run to 3 Jan, the rink to 28 Feb 2027.",
+  "url": "https://www.timeout.com/newyork/shopping/bryant-park-winter-village?package_page=36013",
+  "emoji": "⛸️",
+  "lat": 40.7536,
+  "lng": -73.9832,
+  "whatsapp": "",
+  "endDate": "2027-02-28",
+  "free": true
+ },
+ {
+  "id": "e125",
+  "city": "tokyo",
+  "title": "Marunouchi Illumination",
+  "title_en": "Marunouchi Illumination",
+  "date": "2026-11-12",
+  "cats": [
+   "culture",
+   "outdoors"
+  ],
+  "address": "Marunouchi Naka-dori, Chiyoda City, Tokyo",
+  "desc": "רחוב נקדורי מוצף בתאורת חורף ליד תחנת טוקיו. כניסה חופשית, 16:00–23:00.",
+  "desc_en": "Winter lights along Naka-dori near Tokyo Station. Free, 4–11pm.",
+  "url": "https://metropolisjapan.com/events/marunouchi-illumination-2026-2027/",
+  "emoji": "✨",
+  "lat": 35.6812,
+  "lng": 139.7671,
+  "whatsapp": "",
+  "endDate": "2027-02-14",
+  "time": "16:00–23:00",
+  "free": true
+ },
+ {
+  "id": "e126",
+  "city": "tokyo",
+  "title": "Tokyo Midtown Christmas",
+  "title_en": "Tokyo Midtown Christmas",
+  "date": "2026-11-26",
+  "cats": [
+   "culture",
+   "outdoors"
+  ],
+  "address": "Tokyo Midtown, Akasaka, Minato City, Tokyo",
+  "desc": "תאורת חג בגן של טוקיו מידטאון, כולל מופע בועות. כניסה חופשית, 17:00–23:00.",
+  "desc_en": "Christmas lights in the Midtown garden, with a bubble illumination show. Free entry, 5–11pm.",
+  "url": "https://metropolisjapan.com/?p=211959",
+  "emoji": "🎄",
+  "lat": 35.6659,
+  "lng": 139.731,
+  "whatsapp": "",
+  "endDate": "2026-12-25",
+  "time": "17:00–23:00",
+  "free": true
+ },
+ {
+  "id": "e127",
+  "city": "tokyo",
+  "title": "Hibiya Magic Time Illumination",
+  "title_en": "Hibiya Magic Time Illumination",
+  "date": "2026-11-12",
+  "cats": [
+   "culture",
+   "outdoors"
+  ],
+  "address": "Tokyo Midtown Hibiya, Chiyoda City, Tokyo",
+  "desc": "מופע אור וצליל בהיביה. כניסה חופשית, 16:00–23:00.",
+  "desc_en": "Light and sound show at Tokyo Midtown Hibiya. Free, 4–11pm.",
+  "url": "https://www.tokyoweekender.com/things-to-do-in-tokyo/tokyo-illuminations-guide/",
+  "emoji": "💡",
+  "lat": 35.6735,
+  "lng": 139.76,
+  "whatsapp": "",
+  "endDate": "2027-02-28",
+  "time": "16:00–23:00",
+  "free": true
+ },
+ {
+  "id": "e128",
+  "city": "barcelona",
+  "title": "Fira de Santa Llúcia",
+  "title_en": "Fira de Santa Llúcia",
+  "date": "2026-12-17",
+  "cats": [
+   "markets"
+  ],
+  "address": "Avinguda de la Catedral, 08002 Barcelona",
+  "desc": "שוק החג ההיסטורי של ברצלונה מול הקתדרלה (פסלוני מולד, קישוטים ומלאכה). נמשך עד 23 בדצמבר. תאריך הפתיחה ב-2026 לא אומת.",
+  "desc_en": "Barcelona's historic Christmas market in front of the cathedral (nativity figures, decorations, crafts). Runs until 23 Dec 2026. Start date for 2026 not confirmed.",
+  "url": "https://www.barcelona.com/es/que-hacer-en-barcelona/que-hacer-en-barcelona-en-diciembre",
+  "emoji": "🎄",
+  "lat": 41.384,
+  "lng": 2.176,
+  "whatsapp": "",
+  "endDate": "2026-12-23"
+ },
+ {
+  "id": "e129",
+  "city": "barcelona",
+  "title": "Els Llums de Sant Pau: El Petit Príncep",
+  "title_en": "Els Llums de Sant Pau: El Petit Príncep",
+  "date": "2026-11-19",
+  "cats": [
+   "culture"
+  ],
+  "address": "Recinte Modernista de Sant Pau, Barcelona",
+  "desc": "מופע אורות בהשראת הנסיך הקטן באתר סנט פאו.",
+  "desc_en": "Light show inspired by The Little Prince at Sant Pau.",
+  "url": "https://www.barcelona.cat/nadal/ca/activitats/llistat/espectacle-els-llums-de-sant-pau-el-petit-princep-99400550959",
+  "emoji": "✨",
+  "lat": 41.4137,
+  "lng": 2.1744,
+  "whatsapp": "",
+  "endDate": "2027-01-10"
+ },
+ {
+  "id": "e130",
+  "city": "dubai",
+  "title": "Burj Khalifa New Year's Eve (Emaar)",
+  "title_en": "Burj Khalifa New Year's Eve (Emaar)",
+  "date": "2026-12-31",
+  "cats": [
+   "parties",
+   "culture"
+  ],
+  "address": "Burj Park, Downtown Dubai",
+  "desc": "ספירה לאחור וזיקוקים בבורג' חליפה, עם הופעה של סירק דו סולייל. אזור Burj Park בכרטיסים.",
+  "desc_en": "Countdown and fireworks at Burj Khalifa with a Cirque du Soleil performance. Burj Park is ticketed.",
+  "url": "https://www.emaar.com/en/blog/downtown-dubai-new-years-eve-burj-khalifa-fireworks",
+  "emoji": "🎆",
+  "lat": 25.1972,
+  "lng": 55.2744,
+  "whatsapp": ""
+ },
+ {
+  "id": "e131",
+  "city": "dubai",
+  "title": "Global Village New Year's Eve",
+  "title_en": "Global Village New Year's Eve",
+  "date": "2026-12-31",
+  "cats": [
+   "parties",
+   "family"
+  ],
+  "address": "Global Village, Sheikh Mohammed Bin Zayed Rd, Dubai",
+  "desc": "שבע ספירות לאחור וזיקוקים ברחבת גלובל וילג'. פתוח 16:00–02:00.",
+  "desc_en": "Seven countdowns, fireworks and drone shows at Global Village. Open 4pm–2am.",
+  "url": "https://www.khaleejtimes.com/new-year-2027-dubai-global-village-fireworks-drone-shows-7-celebrations-countries",
+  "emoji": "🎇",
+  "lat": 25.072,
+  "lng": 55.3,
+  "whatsapp": "",
+  "time": "16:00–02:00"
+ },
+ {
+  "id": "e132",
+  "city": "bangkok",
+  "title": "Amazing Thailand Countdown 2027 (ICONSIAM)",
+  "title_en": "Amazing Thailand Countdown 2027 (ICONSIAM)",
+  "date": "2026-12-27",
+  "cats": [
+   "music",
+   "parties"
+  ],
+  "address": "ICONSIAM, Charoen Nakhon Rd, Bangkok 10600",
+  "desc": "חמישה ימי מוזיקה, הופעות וזיקוקים לאורך נהר צ'או פראיה. כניסה חופשית עם כרטיס עמידה.",
+  "desc_en": "Five days of live music, performances and fireworks along the Chao Phraya. Free entry with a standing ticket.",
+  "url": "https://www.timeout.com/bangkok/things-to-do/watch-a-1-400-metre-fireworks-display-stretch-across-the-chao-phraya-for-free",
+  "emoji": "🎆",
+  "lat": 13.7265,
+  "lng": 100.5107,
+  "whatsapp": "",
+  "endDate": "2026-12-31",
+  "free": true
+ },
+ {
+  "id": "e133",
+  "city": "bangkok",
+  "title": "centralwOrld Bangkok Countdown 2027",
+  "title_en": "centralwOrld Bangkok Countdown 2027",
+  "date": "2026-12-31",
+  "cats": [
+   "parties",
+   "music"
+  ],
+  "address": "CentralWorld, Ratchadamri Rd, Bangkok",
+  "desc": "ספירה לאחור גדולה בסנטרל וורלד עם קונצרטים וזיקוקים.",
+  "desc_en": "Big New Year's Eve countdown at CentralWorld with concerts and fireworks.",
+  "url": "https://www.khaosodenglish.com/life/events/2026/12/01/inside-centralworlds-600-million-baht-new-year-countdown-plan/",
+  "emoji": "🎉",
+  "lat": 13.7466,
+  "lng": 100.5393,
+  "whatsapp": ""
+ },
+ {
+  "id": "e134",
+  "city": "bangkok",
+  "title": "Free T-pop concerts at CentralWorld",
+  "title_en": "Free T-pop concerts at CentralWorld",
+  "date": "2026-12-21",
+  "cats": [
+   "music"
+  ],
+  "address": "CentralWorld, Ratchadamri Rd, Bangkok",
+  "desc": "הופעות חינם של אמני T-pop וכשרונות חדשים לקראת ערב השנה החדשה.",
+  "desc_en": "Free concerts by T-pop acts and emerging artists building up to New Year's Eve.",
+  "url": "https://www.khaosodenglish.com/life/events/2026/12/01/inside-centrals-600-million-baht-new-year-countdown-plan/amp/",
+  "emoji": "🎤",
+  "lat": 13.7466,
+  "lng": 100.5393,
+  "whatsapp": "",
+  "endDate": "2026-12-30",
+  "free": true
+ },
+ {
+  "id": "e135",
+  "city": "bangkok",
+  "title": "EM District Winter Wonderland",
+  "title_en": "EM District Winter Wonderland",
+  "date": "2026-11-01",
+  "cats": [
+   "culture",
+   "family"
+  ],
+  "address": "EM District (Emporium, EmQuartier, Emsphere), Sukhumvit, Bangkok",
+  "desc": "עולם חורף עם מעל 100 נקודות צילום ושלושה עצי חג. ב-31.12 בשעה 20:00 חוגגים 'שנה חדשה פעמיים' עם סידני.",
+  "desc_en": "Winter wonderland with 100+ photo spots and three Christmas trees. At 8pm on 31 Dec you can celebrate New Year twice, as Sydney welcomes 2027.",
+  "url": "https://www.taiwannews.com.tw/en/news/6484123",
+  "emoji": "🎄",
+  "lat": 13.7311,
+  "lng": 100.5696,
+  "whatsapp": "",
+  "endDate": "2027-01-03"
+ },
+ {
+  "id": "e136",
+  "city": "singapore",
+  "title": "Christmas on A Great Street",
+  "title_en": "Christmas on A Great Street",
+  "date": "2026-11-17",
+  "cats": [
+   "culture",
+   "markets"
+  ],
+  "address": "Orchard Road, Singapore",
+  "desc": "תאורת חג לאורך אורצ'ארד רואד. כניסה חופשית.",
+  "desc_en": "Christmas lights along Orchard Road. Free to enjoy.",
+  "url": "https://theurbanlist.com/singapore/things-to-do/where-to-see-snow-and-best-christmas-events-singapore/",
+  "emoji": "🎄",
+  "lat": 1.3049,
+  "lng": 103.8318,
+  "whatsapp": "",
+  "endDate": "2027-01-03",
+  "free": true
+ },
+ {
+  "id": "e137",
+  "city": "singapore",
+  "title": "Christmas Wonderland at Gardens by the Bay",
+  "title_en": "Christmas Wonderland at Gardens by the Bay",
+  "date": "2026-11-27",
+  "cats": [
+   "culture",
+   "family"
+  ],
+  "address": "Supertree Grove & The Meadow, 18 Marina Gardens Dr, Singapore 018953",
+  "desc": "פסטיבל אורות ושוק חג בגנים ליד המפרץ. כל ערב 18:30–23:00, בכרטיסים.",
+  "desc_en": "Light installations and Christmas market at Gardens by the Bay. Nightly 6:30–11pm, ticketed.",
+  "url": "https://thehoneycombers.com/singapore/christmas-wonderland-gardens-by-the-bay-singapore/",
+  "emoji": "🎡",
+  "lat": 1.2816,
+  "lng": 103.8636,
+  "whatsapp": "",
+  "endDate": "2027-01-03",
+  "time": "18:30–23:00"
+ },
+ {
+  "id": "e138",
+  "city": "rome",
+  "title": "Festa di Piazza Navona",
+  "title_en": "Festa di Piazza Navona",
+  "date": "2026-12-05",
+  "cats": [
+   "markets",
+   "culture"
+  ],
+  "address": "Piazza Navona, 00186 Roma",
+  "desc": "שוק חג ויריד בפיאצה נבונה עד 6 בינואר, עם מופעים ואירועי תרבות. התוכנית עשויה להשתנות.",
+  "desc_en": "Christmas market and fair in Piazza Navona until 6 January, with performances and cultural events. Programme subject to change.",
+  "url": "https://turismoroma.it/en/node/180308",
+  "emoji": "🎄",
+  "lat": 41.899,
+  "lng": 12.4731,
+  "whatsapp": "",
+  "endDate": "2027-01-06"
+ },
+ {
+  "id": "e139",
+  "city": "tel-aviv",
+  "title": "Christmas by the Sea (Tel Aviv-Jaffa)",
+  "title_en": "Christmas by the Sea (Tel Aviv-Jaffa)",
+  "date": "2026-12-14",
+  "cats": [
+   "markets",
+   "family"
+  ],
+  "address": "Jaffa, Tel Aviv-Yafo",
+  "desc": "שוק חג בקיץ היפואי, 14–23 בדצמבר 17:00–22:00. בשבת 19.12 נפתח כבר ב-11:00. הכניסה חופשית.",
+  "desc_en": "Christmas market in Tel Aviv-Jaffa, 14–23 Dec, 5–10pm (opens at 11am on Sat 19 Dec). Free entry.",
+  "url": "https://www.ynetnews.com/travel/article/rkrpc008gqx",
+  "emoji": "🎄",
+  "lat": 32.054,
+  "lng": 34.7506,
+  "whatsapp": "",
+  "endDate": "2026-12-23",
+  "time": "17:00–22:00",
+  "free": true
  }
 ]

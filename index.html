@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CITYSIDE · Events & run clubs in Melbourne and Sydney</title>
-<meta name="description" content="Don't miss the city. Don't miss the people. Events, run clubs and communities in Melbourne and Sydney, on one map.">
+<title>CITYSIDE · Events & run clubs in Melbourne, Sydney and 50 cities</title>
+<meta name="description" content="Don't miss the city. Don't miss the people. Events, run clubs and communities in Melbourne, Sydney and 50 of the world's most visited cities, on one map.">
 <link rel="canonical" href="https://cityside.app/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="CITYSIDE">
 <meta property="og:title" content="CITYSIDE · Events & run clubs in Melbourne and Sydney">
@@ -67,6 +67,23 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px 16
 .toggle{display:inline-flex;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:3px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .toggle button{border:0;background:transparent;padding:7px 18px;border-radius:999px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.4)}
 .toggle button[aria-pressed="true"]{background:#fff;color:var(--accent);text-shadow:none}
+.morecity{border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.55);color:var(--ink,#C23416);font-weight:800;border-radius:999px;padding:8px 14px;box-shadow:0 6px 18px rgba(221,95,75,.16);cursor:pointer;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.morecity .mt{margin-inline-start:.4em}
+.morecity.on{background:var(--accent,#dd5f4b);color:#fff;border-color:var(--accent,#dd5f4b)}
+.toggle:not(:has(button[aria-pressed="true"]))::before{opacity:0}
+@media(max-width:480px){.morecity{padding:8px 10px;font-size:.78rem;max-width:104px}.morecity .mt{display:none}.morecity{text-overflow:clip;max-width:none;padding:8px 9px}}
+#cityPick{position:fixed;inset:0;z-index:100000;background:rgba(40,16,10,.55);display:flex;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#cityPick[hidden]{display:none}
+#cityPick .cpbox{background:#FDF3E1;color:#3a1d18;width:min(520px,100%);max-height:86vh;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media(min-width:700px){#cityPick{align-items:center}#cityPick .cpbox{border-radius:22px}}
+#cityPick .cphead{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:1.1rem}
+#cityPick .cphead button{border:0;background:transparent;font-size:1.5rem;line-height:1;cursor:pointer;color:inherit;padding:4px 8px}
+#cityPick input{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(194,52,22,.25);font:inherit;background:#fff;color:inherit}
+#cityPick ul{list-style:none;margin:0;padding:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#cityPick li button{width:100%;text-align:start;display:flex;gap:8px;align-items:center;border:1px solid rgba(194,52,22,.18);background:#fff;border-radius:14px;padding:10px 12px;font:inherit;font-weight:700;color:inherit;cursor:pointer}
+#cityPick li button small{display:block;font-weight:500;opacity:.65;font-size:.74rem}
+#cityPick li button[aria-current="true"]{border-color:#C23416;background:#fff1ea}
+#cityPick .cpnote{font-size:.78rem;opacity:.7;margin:0}
 .toggle.lang button{padding:7px 12px;font-size:.9rem}
 
 /* Filter bar */
@@ -769,7 +786,7 @@ html[dir="rtl"] .wipe .wcity span{letter-spacing:.05em;margin-inline-end:0;font-
       <p class="landnote">Free to join. Be kind, no spam. Leave any time.</p>
     </div>
     <button type="button" class="landgo" id="landGo">Open the map →</button>
-    <div class="landlinks"><a href="/guides/">City guides</a><button type="button" id="landSvc">Services</button></div>
+    <div class="landlinks"><button type="button" id="landCities">🌍 <span></span></button><a href="/guides/">City guides</a><button type="button" id="landSvc">Services</button></div>
   </div>
 </div>
 <header data-city="melbourne">
@@ -784,6 +801,7 @@ html[dir="rtl"] .wipe .wcity span{letter-spacing:.05em;margin-inline-end:0;font-
       <button type="button" data-city="melbourne" aria-pressed="true"></button>
       <button type="button" data-city="sydney" aria-pressed="false"></button>
     </div>
+    <button type="button" class="morecity" id="moreCity" aria-haspopup="dialog"></button>
     <div class="langwrap"><button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.400 5.600 12 3z"/></svg><span id="langCur">EN</span></button></div>
   </div>
 </header>
@@ -873,7 +891,7 @@ html[dir="rtl"] .wipe .wcity span{letter-spacing:.05em;margin-inline-end:0;font-
     <h2 id="formTitle">אירוע חדש</h2>
     <div class="two">
       <div class="field"><label for="f-city">עיר</label>
-        <select id="f-city"><option value="melbourne">מלבורן</option><option value="sydney">סידני</option></select></div>
+        <select id="f-city"></select></div>
       <div class="field"><label for="f-date">תאריך (התחלה)</label><input id="f-date" type="date"></div>
     </div>
     <div class="two">
@@ -912,11 +930,11 @@ html[dir="rtl"] .wipe .wcity span{letter-spacing:.05em;margin-inline-end:0;font-
 (function(){
 'use strict';
 
-var CITIES = {
-  melbourne: {center:[-37.8136,144.9631], zoom:12, q:'Melbourne, Victoria, Australia'},
-  sydney:    {center:[-33.8688,151.2093], zoom:12, q:'Sydney, New South Wales, Australia'}
-};
-var TZ = {melbourne:'Australia/Melbourne', sydney:'Australia/Sydney'};
+/* 50 most-visited cities: [key, English name, Hebrew name, country, flag, lat, lng, timezone, zoom] */
+var CITYDATA = [["melbourne","Melbourne","מלבורן","Australia","🇦🇺",-37.8136,144.9631,"Australia/Melbourne",12],["sydney","Sydney","סידני","Australia","🇦🇺",-33.8688,151.2093,"Australia/Sydney",12],["bangkok","Bangkok","בנגקוק","Thailand","🇹🇭",13.7563,100.5018,"Asia/Bangkok",11],["hong-kong","Hong Kong","הונג קונג","Hong Kong","🇭🇰",22.3193,114.1694,"Asia/Hong_Kong",11],["london","London","לונדון","United Kingdom","🇬🇧",51.5074,-0.1278,"Europe/London",11],["singapore","Singapore","סינגפור","Singapore","🇸🇬",1.3521,103.8198,"Asia/Singapore",11],["paris","Paris","פריז","France","🇫🇷",48.8566,2.3522,"Europe/Paris",12],["dubai","Dubai","דובאי","UAE","🇦🇪",25.2048,55.2708,"Asia/Dubai",10],["kuala-lumpur","Kuala Lumpur","קואלה לומפור","Malaysia","🇲🇾",3.139,101.6869,"Asia/Kuala_Lumpur",11],["new-york","New York","ניו יורק","USA","🇺🇸",40.7128,-74.006,"America/New_York",11],["istanbul","Istanbul","איסטנבול","Türkiye","🇹🇷",41.0082,28.9784,"Europe/Istanbul",11],["tokyo","Tokyo","טוקיו","Japan","🇯🇵",35.6762,139.6503,"Asia/Tokyo",11],["rome","Rome","רומא","Italy","🇮🇹",41.9028,12.4964,"Europe/Rome",12],["taipei","Taipei","טאיפיי","Taiwan","🇹🇼",25.033,121.5654,"Asia/Taipei",12],["seoul","Seoul","סיאול","South Korea","🇰🇷",37.5665,126.978,"Asia/Seoul",11],["prague","Prague","פראג","Czechia","🇨🇿",50.0755,14.4378,"Europe/Prague",12],["amsterdam","Amsterdam","אמסטרדם","Netherlands","🇳🇱",52.3676,4.9041,"Europe/Amsterdam",12],["barcelona","Barcelona","ברצלונה","Spain","🇪🇸",41.3874,2.1686,"Europe/Madrid",12],["madrid","Madrid","מדריד","Spain","🇪🇸",40.4168,-3.7038,"Europe/Madrid",12],["lisbon","Lisbon","ליסבון","Portugal","🇵🇹",38.7223,-9.1393,"Europe/Lisbon",12],["berlin","Berlin","ברלין","Germany","🇩🇪",52.52,13.405,"Europe/Berlin",11],["vienna","Vienna","וינה","Austria","🇦🇹",48.2082,16.3738,"Europe/Vienna",12],["milan","Milan","מילאנו","Italy","🇮🇹",45.4642,9.19,"Europe/Rome",12],["athens","Athens","אתונה","Greece","🇬🇷",37.9838,23.7275,"Europe/Athens",12],["budapest","Budapest","בודפשט","Hungary","🇭🇺",47.4979,19.0402,"Europe/Budapest",12],["venice","Venice","ונציה","Italy","🇮🇹",45.4408,12.3155,"Europe/Rome",13],["florence","Florence","פירנצה","Italy","🇮🇹",43.7696,11.2558,"Europe/Rome",13],["tel-aviv","Tel Aviv","תל אביב","Israel","🇮🇱",32.0853,34.7818,"Asia/Jerusalem",12],["bali","Bali (Denpasar)","באלי","Indonesia","🇮🇩",-8.6705,115.2126,"Asia/Makassar",10],["ho-chi-minh-city","Ho Chi Minh City","הו צ'י מין","Vietnam","🇻🇳",10.8231,106.6297,"Asia/Ho_Chi_Minh",11],["hanoi","Hanoi","האנוי","Vietnam","🇻🇳",21.0278,105.8342,"Asia/Bangkok",12],["mexico-city","Mexico City","מקסיקו סיטי","Mexico","🇲🇽",19.4326,-99.1332,"America/Mexico_City",11],["cancun","Cancún","קנקון","Mexico","🇲🇽",21.1619,-86.8515,"America/Cancun",11],["los-angeles","Los Angeles","לוס אנג'לס","USA","🇺🇸",34.0522,-118.2437,"America/Los_Angeles",10],["san-francisco","San Francisco","סן פרנסיסקו","USA","🇺🇸",37.7749,-122.4194,"America/Los_Angeles",12],["las-vegas","Las Vegas","לאס וגאס","USA","🇺🇸",36.1699,-115.1398,"America/Los_Angeles",11],["miami","Miami","מיאמי","USA","🇺🇸",25.7617,-80.1918,"America/New_York",11],["orlando","Orlando","אורלנדו","USA","🇺🇸",28.5383,-81.3792,"America/New_York",10],["toronto","Toronto","טורונטו","Canada","🇨🇦",43.6532,-79.3832,"America/Toronto",11],["vancouver","Vancouver","ונקובר","Canada","🇨🇦",49.2827,-123.1207,"America/Vancouver",11],["rio-de-janeiro","Rio de Janeiro","ריו דה ז'נרו","Brazil","🇧🇷",-22.9068,-43.1729,"America/Sao_Paulo",11],["buenos-aires","Buenos Aires","בואנוס איירס","Argentina","🇦🇷",-34.6037,-58.3816,"America/Argentina/Buenos_Aires",11],["cape-town","Cape Town","קייפטאון","South Africa","🇿🇦",-33.9249,18.4241,"Africa/Johannesburg",11],["marrakech","Marrakech","מראקש","Morocco","🇲🇦",31.6295,-7.9811,"Africa/Casablanca",12],["auckland","Auckland","אוקלנד","New Zealand","🇳🇿",-36.8485,174.7633,"Pacific/Auckland",11],["copenhagen","Copenhagen","קופנהגן","Denmark","🇩🇰",55.6761,12.5683,"Europe/Copenhagen",12],["dublin","Dublin","דבלין","Ireland","🇮🇪",53.3498,-6.2603,"Europe/Dublin",12],["edinburgh","Edinburgh","אדינבורו","United Kingdom","🇬🇧",55.9533,-3.1883,"Europe/London",12],["osaka","Osaka","אוסקה","Japan","🇯🇵",34.6937,135.5023,"Asia/Tokyo",11],["phuket","Phuket","פוקט","Thailand","🇹🇭",7.8804,98.3923,"Asia/Bangkok",11]];
+var CITIES = {}, TZ = {}, CITYINFO = {};
+CITYDATA.forEach(function(c){ CITIES[c[0]] = {center:[c[5],c[6]], zoom:c[8], q:c[1]+', '+c[3]}; TZ[c[0]] = c[7]; CITYINFO[c[0]] = {en:c[1], he:c[2], country:c[3], flag:c[4]}; });
+var HOME = {melbourne:1, sydney:1};
 
 /* Event categories: id and the emoji shown on its chip */
 var CATS = [['running','👟'],['surf','🏄'],['volleyball','🏐'],['music','🎵'],['food','🍴'],['markets','🛍️'],['parties','🪩'],['culture','🎨'],['family','👨‍👩‍👧'],['outdoors','🌿'],['sports','🏃'],['community','🤝']];
@@ -1219,6 +1237,10 @@ function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
 function t(){ return I18N[lang]; }
+function cityName(k){ if(HOME[k]) return t()[k]; var i = CITYINFO[k]; if(!i) return k; return lang==='he' ? i.he : i.en; }
+var MORE_LBL = {en:'More cities', he:'\u05e2\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea', es:'M\u00e1s ciudades', de:'Mehr St\u00e4dte', zh:'\u66f4\u591a\u57ce\u5e02', vi:'Th\u00eam th\u00e0nh ph\u1ed1', ar:'\u0645\u062f\u0646 \u0623\u062e\u0631\u0649', hi:'\u0914\u0930 \u0936\u0939\u0930'};
+var SRCH_LBL = {en:'Search a city or country', he:'\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e2\u05d9\u05e8 \u05d0\u05d5 \u05de\u05d3\u05d9\u05e0\u05d4'};
+function moreLbl(){ return MORE_LBL[lang]||MORE_LBL.en; }
 /* Text of an event in the current language. Falls back to the other language if one is missing. */
 function tx(e,f){
   var en = e[f+'_en'], he = e[f];
@@ -1298,7 +1320,7 @@ function tickClock(){
     var day = new Intl.DateTimeFormat(loc,{timeZone:tz,weekday:'long',day:'numeric',month:'long'}).format(now);
     var hm = new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now);
     var hrs = Math.round((tzOffsetMin(tz,now) - tzOffsetMin('Asia/Jerusalem',now)) / 60);
-    el.innerHTML = esc(t().localTime(t()[city])) + ': <strong>' + esc(day) + ', <bdi dir="ltr">' + esc(hm) + '</bdi></strong>' + (lang==='he' ? ' · ' + esc(t().diff(hrs)) : '');
+    el.innerHTML = esc(t().localTime(cityName(city))) + ': <strong>' + esc(day) + ', <bdi dir="ltr">' + esc(hm) + '</bdi></strong>' + (lang==='he' ? ' · ' + esc(t().diff(hrs)) : '');
   }catch(e){ el.textContent = ''; }
 }
 setInterval(tickClock, 15000);
@@ -1433,7 +1455,7 @@ var AREAS = {
 function placeSearch(q){
   var cc = CITIES[city];
   var u = 'https://api.mapbox.com/search/geocode/v6/forward?q=' + encodeURIComponent(q) +
-    '&limit=5&country=au&language=en&autocomplete=true&proximity=' + cc.center[1] + ',' + cc.center[0] +
+    '&limit=5'+(HOME[city]?'&country=au':'')+'&language=en&autocomplete=true&proximity=' + cc.center[1] + ',' + cc.center[0] +
     '&access_token=' + encodeURIComponent(MAPBOX_TOKEN);
   return fetch(u).then(function(r){ return r.json(); }).then(function(j){
     return (j && j.features || []).map(function(f){
@@ -1516,7 +1538,7 @@ function syncCityGroup(){
   var u = safeWa(cityGroups[city]);
   if(!u){ a.hidden = true; return; }
   a.href = u; a.hidden = false;
-  a.innerHTML = '<img class="cgav" src="avatar-'+city+'.png" alt=""><span><b>'+esc(t().cityGroup(t()[city]))+'</b><small>'+esc(t().groupLead)+'</small></span>';
+  a.innerHTML = '<img class="cgav" src="avatar-'+city+'.png" alt=""><span><b>'+esc(t().cityGroup(cityName(city)))+'</b><small>'+esc(t().groupLead)+'</small></span>';
 }
 var tips = [], qa = [], moreGroups = [], config = {};
 function loc(o,f){ var en=o[f+'_en'], he=o[f]; return (lang==='he' ? (he||en) : (en||he)) || ''; }
@@ -1594,7 +1616,7 @@ function calendarHtml(){
   if(calY===null){ calY = +today.slice(0,4); calM = +today.slice(5,7)-1; calSel = today; }
   var loc2 = t().locale;
   var title = new Intl.DateTimeFormat(loc2,{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(calY,calM,1)));
-  var h = '<h2>'+esc(t().calTitle(t()[city]))+'</h2><p class="plead">'+esc(t().calLead)+'</p>';
+  var h = '<h2>'+esc(t().calTitle(cityName(city)))+'</h2><p class="plead">'+esc(t().calLead)+'</p>';
   var rtl = t().dir==='rtl';
   h += '<div class="calhead"><button type="button" class="calnav" data-cal-nav="-1" aria-label="'+esc(t().calPrev)+'">'+(rtl?'\u203A':'\u2039')+'</button><b>'+esc(title)+'</b><button type="button" class="calnav" data-cal-nav="1" aria-label="'+esc(t().calNext)+'">'+(rtl?'\u2039':'\u203A')+'</button></div>';
   h += '<div class="calgrid" role="grid">';
@@ -1771,11 +1793,11 @@ function renderPanel(){
   if(v==='calendar'){ h += calendarHtml(); }
   else if(v==='services'){ h += svHtml(); }
   else if(v==='groups'){
-    h += '<h2>'+esc(t().groupsTitle(t()[city]))+'</h2><p class="plead">'+esc(t().groupsLead)+'</p>';
+    h += '<h2>'+esc(t().groupsTitle(cityName(city)))+'</h2><p class="plead">'+esc(t().groupsLead)+'</p>';
     h += '<div class="gwhat"><b>'+esc(t().gwhatTitle)+'</b>'+t().gwhat.map(function(x){ return '<div class="gw"><span>'+x[0]+'</span><div><strong>'+esc(x[1])+'</strong><small>'+esc(x[2])+'</small></div></div>'; }).join('')+'<p>'+esc(t().gwhatRules)+'</p></div>';
     var n = 0, i = 0;
     var main = safeWa(cityGroups[city]);
-    if(main){ n++; h += '<a class="gmain" href="'+esc(main)+'" target="_blank" rel="noopener noreferrer"><img class="cgav" src="avatar-'+city+'.png" alt=""><span><b>'+esc(t().cityGroup(t()[city]))+'</b><small>'+esc(t().groupLead)+'</small></span></a>'; }
+    if(main){ n++; h += '<a class="gmain" href="'+esc(main)+'" target="_blank" rel="noopener noreferrer"><img class="cgav" src="avatar-'+city+'.png" alt=""><span><b>'+esc(t().cityGroup(cityName(city)))+'</b><small>'+esc(t().groupLead)+'</small></span></a>'; }
     var tdy = todayIso(TZ[city]), wk = addDays(tdy,7);
     var picks = events.filter(function(e){ return e.city===city && e.newbie===true && occursBetween(e,tdy,wk); })
       .sort(function(a,b){ return (nextDay(a)+(a.time||'')).localeCompare(nextDay(b)+(b.time||'')); }).slice(0,4);
@@ -1805,7 +1827,7 @@ function renderPanel(){
     var mine = tips.filter(function(x){ return x.city===city || x.city==='all' || !x.city; });
     if(mine.length) h += '<h3 class="psec">'+esc(t().goodToKnow)+'</h3><div class="bubfield small">'+mine.map(function(x,i){ return bubbleHtml(x,i+3,'tip',pop); }).join('')+'</div>';
   }
-  p.innerHTML = h + nlHtml() + submitHtml() + '<p class="seolinks"><a href="/melbourne/">Events in Melbourne</a> \u00b7 <a href="/sydney/">Events in Sydney</a> \u00b7 <a href="/guides/">City guides</a></p><p class="ver">\u00a9 CITYSIDE 2026 \u00b7 <a href="/terms.html">Terms</a> \u00b7 version 67</p></div>';
+  p.innerHTML = h + nlHtml() + submitHtml() + '<p class="seolinks"><a href="/melbourne/">Events in Melbourne</a> \u00b7 <a href="/sydney/">Events in Sydney</a> \u00b7 <a href="/london/">London</a> \u00b7 <a href="/paris/">Paris</a> \u00b7 <a href="/tokyo/">Tokyo</a> \u00b7 <a href="/new-york/">New York</a> \u00b7 <a href="/guides/">City guides</a></p><p class="ver">\u00a9 CITYSIDE 2026 \u00b7 <a href="/terms.html">Terms</a> \u00b7 version 68</p></div>';
   if(v==='services') svInit();
 }
 function gcard(em,title,sub,url,i,subIsHtml,eid){
@@ -1819,13 +1841,19 @@ function render(){
   var list = cityEvents();
   updateHeat(list); updateNextUp(list);
   var ul = $('#list'); ul.innerHTML = '';
-  $('#cityname').textContent = t()[city];
+  $('#cityname').textContent = cityName(city);
   $('#count').textContent = t().count(list.length);
   tickClock();
   if(!list.length){
     var li0 = document.createElement('li'); li0.className='empty';
     var p = document.createElement('div'); p.textContent = filtersActive() ? t().noMatch : t().empty;
     li0.appendChild(p);
+    var su = safeUrl(config.submitUrl);
+    if(!filtersActive() && !HOME[city] && su){
+      var sa = document.createElement('a'); sa.href = su; sa.target='_blank'; sa.rel='noopener noreferrer'; sa.className='submitcta';
+      sa.textContent = (lang==='he' ? '\u05d9\u05d5\u05d3\u05e2\u05ea \u05e2\u05dc \u05d0\u05d9\u05e8\u05d5\u05e2 \u05d1\u05e2\u05d9\u05e8 \u05d4\u05d6\u05d5? \u05d4\u05d5\u05e1\u05d9\u05e4\u05d5 \u05d0\u05d5\u05ea\u05d5' : 'Know an event here? Add it') + ' \u2197';
+      li0.appendChild(sa);
+    }
     if(filtersActive()){
       var cb = document.createElement('button'); cb.type='button'; cb.textContent = t().clear;
       cb.addEventListener('click',clearFilters); li0.appendChild(cb);
@@ -2052,7 +2080,7 @@ var SV={
 function svS(){ return Object.assign({},SV.en,SV[lang]||{}); }
 var svState={cat:'',mode:'find',data:null,err:false,loadedFor:''};
 function svHtml(){
-  var S=svS(), h='<h2>'+esc(S.title)+' · '+esc(t()[city])+'</h2><p class="plead">'+esc(S.lead)+'</p>';
+  var S=svS(), h='<h2>'+esc(S.title)+' · '+esc(cityName(city))+'</h2><p class="plead">'+esc(S.lead)+'</p>';
   h+='<div class="svtabs"><button type="button" data-svmode="find" aria-pressed="'+(svState.mode==='find')+'">'+esc(S.find)+'</button><button type="button" data-svmode="offer" aria-pressed="'+(svState.mode==='offer')+'">'+esc(S.offer)+'</button></div>';
   if(svState.mode==='offer') return h+svFormHtml(S)+'<p class="svnote">'+esc(S.legal)+'</p>';
   h+='<div class="svcats">'+SV_CATS.map(function(c){ return '<button type="button" class="svcat" data-svcat="'+c[0]+'" aria-pressed="'+(svState.cat===c[0])+'"><img src="img/services/'+c[0]+'.webp" alt="" loading="lazy" width="240" height="240"><span>'+esc(S.cats[c[0]])+'</span></button>'; }).join('')+'</div>';
@@ -2064,7 +2092,7 @@ function svFormHtml(S){
   return '<form class="svform" id="svform" novalidate>'+
    '<label>'+esc(S.fName)+'<input name="name" maxlength="60" required></label>'+
    '<label>'+esc(S.fCat)+'<select name="category">'+o+'</select><span class="hint">'+esc(S.visaNote)+'</span></label>'+
-   '<label>'+esc(S.fCity)+'<select name="city"><option value="melbourne"'+(city==='melbourne'?' selected':'')+'>'+esc(t().melbourne)+'</option><option value="sydney"'+(city==='sydney'?' selected':'')+'>'+esc(t().sydney)+'</option></select></label>'+
+   '<label>'+esc(S.fCity)+'<select name="city">'+CITYDATA.map(function(c){ return '<option value="'+c[0]+'"'+(city===c[0]?' selected':'')+'>'+esc(cityName(c[0]))+'</option>'; }).join('')+'</select></label>'+
    '<label>'+esc(S.fDesc)+'<textarea name="description" maxlength="600" required></textarea><span class="hint">'+esc(S.fDescH)+'</span></label>'+
    '<label>'+esc(S.fPrice)+'<input name="price_note" maxlength="80"><span class="hint">'+esc(S.fPriceH)+'</span></label>'+
    '<label>'+esc(S.fLang)+'<input name="languages" maxlength="120"><span class="hint">'+esc(S.fLangH)+'</span></label>'+
@@ -2133,10 +2161,11 @@ function applyLang(){
   $('#tabCal').textContent = t().tabCal; $('#tabGroups').textContent = t().tabGroups; $('#tabTips').textContent = t().tabTips;
   var dn = document.querySelectorAll('.desknav button');
   dn[0].textContent = '\uD83D\uDDFA ' + t().tabMap; dn[1].textContent = '\uD83D\uDCC5 ' + t().tabCal; dn[2].textContent = '\uD83D\uDC65 ' + t().tabGroups; dn[3].textContent = '\uD83D\uDCA1 ' + t().tabTips; dn[4].textContent = '\uD83D\uDEE0 ' + svS().tab; $('#tabSvc').textContent = svS().tab;
-  document.querySelectorAll('#cityToggle button').forEach(function(b){
+  document.querySelectorAll('#cityToggle button[data-city]').forEach(function(b){
     b.textContent = t()[b.dataset.city];
     b.setAttribute('aria-pressed', b.dataset.city===city ? 'true':'false');
   });
+  if(typeof updateMore==='function') updateMore();
   var lc = document.getElementById('langCur'); if(lc){ lc.textContent = (LANGS.filter(function(x){return x[0]===lang;})[0]||LANGS[0])[2]; }
   var lm = document.getElementById('langMenu'); if(lm) lm.remove();
   var lb = document.getElementById('langBtn'); if(lb) lb.setAttribute('aria-expanded','false');
@@ -2158,19 +2187,59 @@ var swapTimer = null; try{ new Image().src='img/curtain.webp'; new Image().src='
 function setCity(c){
   var changed = (c!==city);
   city = c;
-  document.querySelectorAll('#cityToggle button').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.city===c ? 'true':'false'); });
+  document.querySelectorAll('#cityToggle button[data-city]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.city===c ? 'true':'false'); });
   document.querySelector('header').setAttribute('data-city', c);
+  updateMore();
   if(!changed || REDUCED){ render(); fitCity(); return; }
   /* Teal curtain wipes across the map; the city swaps while it covers the screen. */
-  wipeEl.innerHTML = '<div class="wcity"><img src="img/logo-cream.png" alt="" width="900" height="171"><span>'+esc(t()[c])+'</span></div>';
+  wipeEl.innerHTML = '<div class="wcity"><img src="img/logo-cream.png" alt="" width="900" height="171"><span>'+esc(cityName(c))+'</span></div>';
   wipeEl.classList.remove('go'); void wipeEl.offsetWidth; wipeEl.classList.add('go');
   var roo = $('#roo'); roo.classList.remove('hop'); void roo.offsetWidth; roo.classList.add('hop');
   clearTimeout(swapTimer);
   swapTimer = setTimeout(function(){ render(); fitCity(); }, 420);
 }
-document.querySelectorAll('#cityToggle button').forEach(function(b){
+document.querySelectorAll('#cityToggle button[data-city]').forEach(function(b){
   b.addEventListener('click',function(){ setCity(b.dataset.city); });
 });
+function updateMore(){
+  var b = document.getElementById('moreCity'); if(!b) return;
+  var away = !HOME[city], i = CITYINFO[city];
+  b.innerHTML = away ? esc(i?i.flag:'')+'<span class="mt">'+esc(cityName(city))+'</span>' : '\uD83C\uDF0D<span class="mt">'+esc(moreLbl())+'</span>';
+  b.setAttribute('aria-label', away ? cityName(city) : moreLbl());
+  b.classList.toggle('on', away);
+}
+var cityPick = null;
+function closeCityPick(){ if(cityPick){ cityPick.hidden = true; document.removeEventListener('keydown', cpKey); var m=document.getElementById('moreCity'); if(m) m.focus(); } }
+function cpKey(e){ if(e.key==='Escape') closeCityPick(); }
+function fillCityPick(q){
+  var ul = cityPick.querySelector('ul'); q = (q||'').trim().toLowerCase();
+  var rows = CITYDATA.filter(function(c){ return !q || (c[1]+' '+c[2]+' '+c[3]).toLowerCase().indexOf(q)>-1; })
+    .sort(function(a,b){ var A=HOME[a[0]]?0:1, B=HOME[b[0]]?0:1; return A-B || a[1].localeCompare(b[1]); });
+  var withEv = {}; events.forEach(function(e){ withEv[e.city] = (withEv[e.city]||0)+1; });
+  ul.innerHTML = rows.map(function(c){
+    var n = withEv[c[0]]||0;
+    return '<li><button type="button" data-k="'+c[0]+'"'+(c[0]===city?' aria-current="true"':'')+'><span>'+c[4]+'</span><span>'+esc(lang==='he'?c[2]:c[1])+'<small>'+esc(c[3])+(n?' \u00b7 '+n:'')+'</small></span></button></li>';
+  }).join('') || '<li>\u2014</li>';
+}
+function openCityPick(){
+  if(!cityPick){
+    cityPick = document.createElement('div'); cityPick.id='cityPick'; cityPick.setAttribute('role','dialog'); cityPick.setAttribute('aria-modal','true');
+    cityPick.innerHTML = '<div class="cpbox"><div class="cphead"><span></span><button type="button" aria-label="Close">\u00d7</button></div><input type="search" autocomplete="off"><ul></ul><p class="cpnote"></p></div>';
+    document.body.appendChild(cityPick);
+    cityPick.addEventListener('click',function(e){
+      if(e.target===cityPick || e.target.closest('.cphead button')){ closeCityPick(); return; }
+      var b = e.target.closest('button[data-k]'); if(b){ closeCityPick(); setCity(b.dataset.k); }
+    });
+    cityPick.querySelector('input').addEventListener('input',function(e){ fillCityPick(e.target.value); });
+  }
+  cityPick.querySelector('.cphead span').textContent = '\uD83C\uDF0D '+moreLbl();
+  var inp = cityPick.querySelector('input'); inp.value=''; inp.placeholder = SRCH_LBL[lang]||SRCH_LBL.en;
+  cityPick.querySelector('.cpnote').textContent = lang==='he' ? '\u05d4\u05e1\u05e4\u05e8 \u05d1\u05d9\u05d9\u05d3\u05d9 \u05d4\u05d0\u05d9\u05e8\u05d5\u05e2\u05d9\u05dd \u05e0\u05d5\u05e1\u05e3 \u05d1\u05d4\u05d3\u05e8\u05d2\u05d4 \u05dc\u05e2\u05e8\u05d9\u05dd. \u05d0\u05d9\u05e8\u05d5\u05e2 \u05d7\u05e1\u05e8? \u05d0\u05e4\u05e9\u05e8 \u05dc\u05d4\u05d5\u05e1\u05d9\u05e3 \u05d1\u05d0\u05ea\u05e8.' : 'Events are being added city by city. Know something we are missing? You can add it on the site.';
+  fillCityPick(''); cityPick.hidden = false;
+  document.addEventListener('keydown', cpKey);
+  setTimeout(function(){ try{ inp.focus(); }catch(x){} }, 50);
+}
+(function(){ var b = document.getElementById('moreCity'); if(b) b.addEventListener('click', function(){ try{ track('city-picker-open'); }catch(x){} openCityPick(); }); })();
 (function(){
   var btn = document.getElementById('langBtn'); if(!btn) return;
   function closeMenu(){ var m = document.getElementById('langMenu'); if(m) m.remove(); btn.setAttribute('aria-expanded','false'); document.removeEventListener('click',outside,true); document.removeEventListener('keydown',onEsc); }
@@ -2347,6 +2416,7 @@ function openForm(e){
 function closeForm(){ $('#overlay').hidden = true; editingId = null; }
 
 function initAdmin(){
+  (function(){ var fc=document.getElementById('f-city'); if(fc && !fc.options.length) fc.innerHTML = CITYDATA.map(function(c){ return '<option value="'+c[0]+'">'+esc(c[2])+' / '+esc(c[1])+'</option>'; }).join(''); })();
   $('#addBtn').hidden = false;
   $('#setBtn').hidden = false;
   if(dirty) $('#pubbar').hidden = false;
@@ -2473,6 +2543,8 @@ function buildLanding(){
   if(q.get('e')||q.get('services')){ l.hidden=true; return; }
   document.addEventListener('keydown',landKey);
   document.getElementById('landGo').addEventListener('click',function(){ landTrack('landing-open-map'); closeLanding(); });
+  (function(){ var lc=document.getElementById('landCities'); if(!lc) return; lc.querySelector('span').textContent = moreLbl();
+    lc.addEventListener('click',function(){ landTrack('landing-more-cities'); closeLanding(); openCityPick(); }); })();
   document.getElementById('landSvc').addEventListener('click',function(){ landTrack('landing-services'); closeLanding(true); });
   l.setAttribute('tabindex','-1'); l.style.outline='none'; l.focus();
 })();
@@ -2485,10 +2557,11 @@ load().then(function(){
   if(admin) initAdmin();
   applyLang();
   try{ var qs = new URLSearchParams(location.search).get('services'); if(qs==='offer'||qs==='find'){ svState.mode = qs; setView('services'); } }catch(x){}
+  updateMore();
   fitCity();
   /* Deep link: ?e=<event id> opens that event */
   try{
-    var qc = new URLSearchParams(location.search).get('city'); if(qc==='melbourne'||qc==='sydney'){ if(qc!==city) setCity(qc); }
+    var qc = new URLSearchParams(location.search).get('city'); if(qc && CITIES[qc]){ if(qc!==city) setCity(qc); }
     var want = new URLSearchParams(location.search).get('e');
     var ev0 = want && events.filter(function(x){ return x.id===want; })[0];
     if(ev0){ if(ev0.city!==city) setCity(ev0.city); setTimeout(function(){ showEventOnMap(ev0); openEventSheet(ev0); }, 400); }
@@ -2499,7 +2572,7 @@ load().then(function(){
 document.addEventListener('click',function(ev){
   var b = ev.target.closest && ev.target.closest('[data-hi]'); if(!b) return;
   var e = events.filter(function(x){ return x.id===b.dataset.hi; })[0]; if(!e) return;
-  var msg = t().hiMsg(tx(e,'title'), t()[e.city]);
+  var msg = t().hiMsg(tx(e,'title'), cityName(e.city));
   try{ navigator.clipboard.writeText(msg); }catch(x){}
   geoToast(t().hiCopied); track('e/'+e.id+'/sayhi');
   var u = safeWa(cityGroups[e.city]); if(u) window.open(u,'_blank','noopener');

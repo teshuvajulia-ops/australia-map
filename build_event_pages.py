@@ -6,7 +6,8 @@ SITE = 'https://cityside.app'
 ev = json.load(open('events.json', encoding='utf-8'))
 groups = json.load(open('groups.json', encoding='utf-8'))
 cfg = json.load(open('config.json', encoding='utf-8'))
-CITY = {'melbourne': 'Melbourne', 'sydney': 'Sydney'}
+CITIES = json.load(open('cities.json', encoding='utf-8'))
+CITY = {c['key']: c['en'] for c in CITIES}
 CATS = {'running':'Run clubs','surf':'Surfing','volleyball':'Volleyball','music':'Music','food':'Food','markets':'Markets','parties':'Parties','culture':'Culture','family':'Family','outdoors':'Outdoors','sports':'Sports','community':'Community'}
 DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
 E = lambda s: html.escape(str(s or ''), quote=True)
@@ -100,12 +101,14 @@ INTRO = {
 for slug, name in CITY.items():
     other = 'sydney' if slug == 'melbourne' else 'melbourne'
     mine = [e for e in ev if e['city'] == slug]
+    if slug not in ('melbourne', 'sydney') and not mine: continue
     up = sorted([e for e in mine if e.get('repeat') != 'weekly' and not expired(e)], key=first_day)
     wk = [e for e in mine if e.get('repeat') == 'weekly']
     item = lambda e: '<li><a href="/e/%s/"><span class="em">%s</span><div><b>%s</b><span>%s%s</span></div></a></li>' % (
         e['id'], E(e.get('emoji') or '📍'), E(e.get('title_en') or e.get('title')), E(when(e)),
         (' · ' + E(e.get('address', '').split(',')[0])) if e.get('address') else '')
     page = SITE + '/' + slug + '/'
+    INTRO.setdefault(slug, "Looking for things to do in %s? CITYSIDE gathers festivals, markets, light shows and events on one map, with free ones marked. Events are added city by city." % name)
     desc = "What's on in %s: festivals, markets, parties and weekly run clubs, plus a friendly WhatsApp group to meet people. Updated weekly." % name
     wa = groups.get(slug, '')
     ldc = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Events & run clubs in ' + name, 'url': page, 'description': desc,
