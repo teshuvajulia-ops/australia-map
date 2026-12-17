@@ -788,12 +788,7 @@ html[dir="rtl"] .wipe .wcity span{letter-spacing:.05em;margin-inline-end:0;font-
     <h1 id="landTitle">Pick your city. See what's on.</h1>
     <p class="landlead">Events, free things to do, run clubs and communities in 50 of the world's most visited cities. Choose where you are or where you're headed.</p>
     <div class="landcities" id="landCityGrid"></div>
-    <div class="landgroups" id="landGroups" hidden>
-      <div class="landlabel">City WhatsApp groups</div>
-      <div class="landbtns" id="landBtns"></div>
-      <p class="landnote">Free to join. Be kind, no spam. Leave any time.</p>
-    </div>
-    <button type="button" class="landgo" id="landGo">Open the map →</button>
+        <button type="button" class="landgo" id="landGo">Open the map →</button>
     <div class="landlinks"><a href="/guides/">City guides</a><button type="button" id="landSvc">Services</button></div>
   </div>
 </div>
@@ -1838,7 +1833,7 @@ function renderPanel(){
     var mine = tips.filter(function(x){ return x.city===city || x.city==='all' || !x.city; });
     if(mine.length) h += '<h3 class="psec">'+esc(t().goodToKnow)+'</h3><div class="bubfield small">'+mine.map(function(x,i){ return bubbleHtml(x,i+3,'tip',pop); }).join('')+'</div>';
   }
-  p.innerHTML = h + nlHtml() + submitHtml() + '<p class="seolinks"><a href="/melbourne/">Events in Melbourne</a> \u00b7 <a href="/sydney/">Events in Sydney</a> \u00b7 <a href="/london/">London</a> \u00b7 <a href="/paris/">Paris</a> \u00b7 <a href="/tokyo/">Tokyo</a> \u00b7 <a href="/new-york/">New York</a> \u00b7 <a href="/guides/">City guides</a></p><p class="ver">\u00a9 CITYSIDE 2026 \u00b7 <a href="/terms.html">Terms</a> \u00b7 version 69</p></div>';
+  p.innerHTML = h + nlHtml() + submitHtml() + '<p class="seolinks"><a href="/melbourne/">Events in Melbourne</a> \u00b7 <a href="/sydney/">Events in Sydney</a> \u00b7 <a href="/london/">London</a> \u00b7 <a href="/paris/">Paris</a> \u00b7 <a href="/tokyo/">Tokyo</a> \u00b7 <a href="/new-york/">New York</a> \u00b7 <a href="/guides/">City guides</a></p><p class="ver">\u00a9 CITYSIDE 2026 \u00b7 <a href="/terms.html">Terms</a> \u00b7 version 70</p></div>';
   if(v==='services') svInit();
 }
 function gcard(em,title,sub,url,i,subIsHtml,eid){
@@ -2550,7 +2545,7 @@ function buildLandCities(){
 }
 function buildLanding(){
   buildLandCities();
-  var box=document.getElementById('landBtns'), wrap=document.getElementById('landGroups'); if(!box||!wrap) return;
+  var box=document.getElementById('landBtns'), wrap=document.getElementById('landGroups'); if(!box||!wrap) return; /* landing no longer shows groups */
   var out='';
   [['melbourne','Melbourne'],['sydney','Sydney']].forEach(function(c){
     var u=cityGroups&&cityGroups[c[0]]; if(typeof u==='string'&&/^https:\/\/chat\.whatsapp\.com\//.test(u)) out+='<a href="'+u+'" target="_blank" rel="noopener noreferrer" data-c="'+c[0]+'">'+c[1]+' group</a>';
