@@ -1,7 +1,7 @@
 {
   "name": "CITYSIDE",
   "short_name": "CITYSIDE",
-  "description": "Events, markets, festivals and parties in Melbourne and Sydney, on one map.",
+  "description": "Guides to travelling, moving to and working in Australia, Canada and Germany.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

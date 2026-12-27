@@ -42,33 +42,34 @@ input,select,textarea{font:inherit;font-weight:500;font-size:16px;width:100%;pad
 <header><a href="/"><img src="/logo-cityside.png" alt="CITYSIDE"></a></header>
 <main>
 <h1>Your trip or move, planned for you</h1>
-<p class="lead">I'm Julia, and I build trips. Tell me where you're going and what you love, and I'll plan it day by day, including what's on while you're there. I love finding the free and low-cost things that make a city great, so your money goes where it matters to you.</p>
+<p class="lead">I'm Julia, and I help people travel and move to Australia, Canada and Germany. Tell me what you're dreaming of, and I'll turn it into a clear plan. I love finding the free and low-cost things that make a city great, so your money goes where it matters to you.</p>
 <ol class="steps"><li><b>Tell me about your trip.</b> It takes about a minute.</li><li><b>I reply on Instagram</b> with questions, if I have any, and a price. You decide before anything starts.</li><li><b>You get one clear plan</b>: places, timing and events for your dates. You book flights and stays yourself, in your own name.</li></ol>
 <div class="card"><h2 style="margin-top:0">Tell me about your trip</h2>
 <form id="f">
 <label>I need help with<select name="need"><option value="trip">A trip</option><option value="move">Moving abroad</option></select></label>
-<label>Where to?<input name="where" required maxlength="120" placeholder="City or country"></label>
+<div class="two"><label>Country<select name="where" required><option value="">Choose</option><option>Australia</option><option>Canada</option><option>Germany</option></select></label><label>City or area (optional)<input name="place" maxlength="80" placeholder="For example, Melbourne"></label></div>
 <div class="two"><label>From<input name="from" type="date"></label><label>To<input name="to" type="date"></label></div>
 <div class="two"><label>Who's going?<select name="who"><option>Just me</option><option>Couple</option><option>Friends</option><option>Family with kids</option></select></label>
 <label>Budget<select name="budget"><option>Low cost</option><option selected>Comfortable</option><option>Treat ourselves</option></select></label></div>
 <label>What do you love?<textarea name="love" rows="3" maxlength="500" placeholder="Food, beaches, live music, slow mornings…"></textarea></label>
 <button class="btn main" type="submit">Prepare my message</button>
 <p class="hint">Your answers stay on your device. Nothing is sent until you send it yourself on Instagram.</p>
+<p class="hint">I don't lodge visas or give personal visa advice. My guides explain the main routes and link to licensed professionals.</p>
 </form>
 <div id="done" hidden><p id="st" role="status" style="font-weight:700"></p><textarea id="msg" rows="6" readonly aria-label="Your message"></textarea>
 <div class="btns"><a class="btn main" href="https://ig.me/m/juli_teshuva" target="_blank" rel="noopener">Open Instagram chat with Julia</a></div></div></div>
 <p class="hint" style="margin-top:14px">Just have a question? <a href="https://ig.me/m/juli_teshuva" target="_blank" rel="noopener" style="color:var(--ink);font-weight:700">Message me on Instagram: @juli_teshuva</a></p></main>
-<p class="foot"><a href="/">Map</a> · <a href="/guides/">Guides</a> · <a href="/plan/">Plan my trip</a><br>&copy; CITYSIDE 2026 · <a href="/terms.html">Terms</a></p>
+<p class="foot"><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/plan/">Plan my trip</a><br>&copy; CITYSIDE 2026 · <a href="/terms.html">Terms</a></p>
 </div>
 <script>
 (function(){
 var f=document.getElementById('f'),c=new URLSearchParams(location.search).get('city');
-if(c&&/^[a-z-]{2,30}$/.test(c))f.where.value=c.split('-').map(function(w){return w[0]?w[0].toUpperCase()+w.slice(1):w}).join(' ');
+if(c==='melbourne'||c==='sydney'){f.where.value='Australia';f.place.value=c[0].toUpperCase()+c.slice(1);}
 var w=new URLSearchParams(location.search);if(/^(Australia|Canada|Germany)$/.test(w.get('where')))f.where.value=w.get('where');if(w.get('need')==='move')f.need.value='move';
 f.from.addEventListener('change',function(){f.to.min=f.from.value});
 f.addEventListener('submit',function(e){e.preventDefault();
 var d=f.from.value||f.to.value?(f.from.value||'?')+' to '+(f.to.value||'?'):'Flexible';
-var m="Hi Julia! I'd like your help with "+(f.need.value==='move'?'moving abroad':'planning a trip')+".\nWhere: "+f.where.value.trim()+"\nDates: "+d+"\nWho: "+f.who.value+"\nBudget: "+f.budget.value+(f.love.value.trim()?"\nI love: "+f.love.value.trim():'');
+var m="Hi Julia! I'd like your help with "+(f.need.value==='move'?'moving abroad':'planning a trip')+".\nWhere: "+f.where.value+(f.place.value.trim()?', '+f.place.value.trim():'')+"\nDates: "+d+"\nWho: "+f.who.value+"\nBudget: "+f.budget.value+(f.love.value.trim()?"\nI love: "+f.love.value.trim():'');
 if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'plan-submit',title:'Plan form',event:true});
 var t=document.getElementById('msg'),st=document.getElementById('st');t.value=m;document.getElementById('done').hidden=false;
 t.focus();t.select();var ok=function(){st.textContent='Copied! Now open Instagram and paste it in the chat.'},no=function(){st.textContent='Copy the text below, then paste it in the chat.'};

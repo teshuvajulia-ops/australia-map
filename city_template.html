@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Events &amp; run clubs in {{CITYNAME}} | CITYSIDE</title>
+<title>What's on in {{CITYNAME}} | CITYSIDE</title>
 <meta name="description" content="{{DESC}}">
 <link rel="canonical" href="{{PAGE}}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="CITYSIDE">
-<meta property="og:title" content="Events &amp; run clubs in {{CITYNAME}} | CITYSIDE"><meta property="og:description" content="{{DESC}}">
+<meta property="og:title" content="What's on in {{CITYNAME}} | CITYSIDE"><meta property="og:description" content="{{DESC}}">
 <meta property="og:url" content="{{PAGE}}"><meta property="og:image" content="https://cityside.app/img/og.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FDF3E1">
@@ -40,13 +40,13 @@ h2{font-size:1.15rem;margin:26px 0 4px}.lead{margin:6px 0 16px;color:var(--text)
 <div class="wrap">
 <header><a href="/"><img src="/logo-cityside.png" alt="CITYSIDE"></a></header>
 <main>
-<h1>Events &amp; run clubs in {{CITYNAME}}</h1>
+<h1>What's on in {{CITYNAME}}</h1>
 <p class="lead">{{INTRO}}</p>
 <div class="btns">
-<a class="btn main" href="/?city={{SLUG}}">🗺 See {{CITYNAME}} on the map</a>
+<a class="btn main" href="/map/?city={{SLUG}}">🗺 See {{CITYNAME}} on the map</a>
 {{WA_BTN}}
 </div>
-<aside class="plan"><b>Want this planned for you?</b><p>I'm Julia. Tell me your dates and what you love, and I'll build your {{CITYNAME}} trip day by day.</p><a class="btn main" href="/plan/?city={{SLUG}}">Plan my trip</a></aside>
+<aside class="plan"><b>Want this planned for you?</b><p>I'm Julia. Tell me your dates and what you love, and I'll build your Australia trip day by day.</p><a class="btn main" href="/plan/?city={{SLUG}}">Plan my trip</a></aside>
 <h2>Coming up</h2>
 <ul class="list" id="up">{{UPCOMING}}</ul>
 {{WEEKLY_BLOCK}}
@@ -57,7 +57,7 @@ h2{font-size:1.15rem;margin:26px 0 4px}.lead{margin:6px 0 16px;color:var(--text)
 <script>
 /* Hide events that have ended since this page was last built */
 (function(){var t=new Date().toLocaleDateString('en-CA',{timeZone:'{{TZ}}'});[].forEach.call(document.querySelectorAll('li[data-last]'),function(l){if(l.dataset.last&&l.dataset.last<t)l.remove();});
-var u=document.getElementById('up');if(u&&!u.children.length)u.innerHTML='<li><a href="/?city={{SLUG}}"><div><b>Check the map for new events</b></div></a></li>';})();
+var u=document.getElementById('up');if(u&&!u.children.length)u.innerHTML='<li><a href="/map/?city={{SLUG}}"><div><b>Check the map for new events</b></div></a></li>';})();
 </script>
 <script data-goatcounter="https://cityside.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

@@ -42,7 +42,7 @@ for a in A:
 <header><a href="/"><img src="/logo-cityside.png" alt="CITYSIDE"></a></header>
 <a class="crumb" href="/guides/">← All guides</a>
 <main><article>
-<p class="kick">{a['flag']} {a['country']} · {a['topic']}</p>
+<p class="kick">{a['country']} · {a['topic']}</p>
 <h1>{E(a['title'])}</h1>
 <p class="by">By Julia · 2 min read · Facts checked {CHECKED}</p>
 {a['body']}
@@ -50,7 +50,7 @@ for a in A:
 <p class="src">Prices and rules change. Check the official pages: {' · '.join('<a href="%s" rel="noopener">%s</a>' % (u, E(n)) for n, u in a['sources'])}</p>
 <h2>More about {a['country']}</h2><ul class="more">{more}</ul>
 </article></main>
-<p class="foot"><a href="/">Map</a> · <a href="/guides/">Guides</a> · <a href="/plan/">Contact</a><br>&copy; CITYSIDE 2026 · <a href="/terms.html">Terms</a></p>
+<p class="foot"><a href="/">Home</a> · <a href="/guides/">Guides</a> · <a href="/plan/">Contact</a><br>&copy; CITYSIDE 2026 · <a href="/terms.html">Terms</a></p>
 </div>
 <script data-goatcounter="https://cityside.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
@@ -59,7 +59,7 @@ for a in A:
     os.makedirs('guides/' + a['slug'], exist_ok=True)
     open('guides/%s/index.html' % a['slug'], 'w', encoding='utf-8').write(out)
 lst = '<!--ARTICLES--><section class="arts">' + ''.join(
-    '<div><h2>%s %s</h2>%s</div>' % (next(x['flag'] for x in A if x['country'] == c), c, ''.join(
+    '<div><h2 id="%s">%s</h2>%s</div>' % (c.lower(), c, ''.join(
         '<a href="/guides/%s/"><small>%s · 2 min</small>%s</a>' % (x['slug'], x['topic'], E(x['title'])) for x in A if x['country'] == c))
     for c in ('Australia', 'Canada', 'Germany')) + '</section><!--/ARTICLES-->'
 s = open('guides/index.html', encoding='utf-8').read()
@@ -89,7 +89,7 @@ for g in json.load(open('guides/city_guides.json', encoding='utf-8')):
 <header><a href="/"><img src="/logo-cityside.png" alt="CITYSIDE"></a></header><a class="crumb" href="/guides/">← All guides</a>
 <main><article><p class="kick">{city}</p><h1>{E(g['title'])}</h1><p class="by">{g['min']} min read · {E(g['upd'])}</p><p class="lead">{E(g['dek'])}</p>{g['body']}
 <p><a class="btn main" href="/{city.lower()}/">What's on in {city}</a></p></article></main>
-<p class="foot"><a href="/">Map</a> · <a href="/guides/">Guides</a><br>&copy; CITYSIDE 2026 · <a href="/terms.html">Terms</a></p></div>
+<p class="foot"><a href="/">Home</a> · <a href="/guides/">Guides</a><br>&copy; CITYSIDE 2026 · <a href="/terms.html">Terms</a></p></div>
 <script data-goatcounter="https://cityside.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
 '''
     os.makedirs('guides/' + g['id'], exist_ok=True)

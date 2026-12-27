@@ -84,7 +84,7 @@ for e in ev:
         'TITLE': E(title), 'DESC': E(desc), 'DESC_SHORT': E(desc[:180]), 'CITY': city, 'SLUG': e['city'], 'PAGE': page,
         'EMOJI': E(e.get('emoji') or '📍'), 'WHEN': E(when(e) or 'Dates to be confirmed'), 'ADDRESS': E(e.get('address')),
         'CATS': E(cats), 'FACTS': facts, 'IMG_TAG': ('<img class="hero" alt="" src="/%s">' % E(img) if img and not img.startswith('http') else ('<img class="hero" alt="" src="%s">' % E(img) if img else '')),
-        'OG_IMG': E(img_abs), 'MAP': E(mapq), 'APPLINK': SITE + '/?e=' + e['id'],
+        'OG_IMG': E(img_abs), 'MAP': E(mapq), 'APPLINK': SITE + '/map/?e=' + e['id'],
         'WA_BTN': ('<a class="btn wa" href="%s" target="_blank" rel="noopener">👥 Join the %s WhatsApp group</a>' % (E(wa), city)) if wa else '',
         'MORE_BTN': ('<a class="btn ghost" href="%s" target="_blank" rel="noopener">Official details ↗</a>' % E(e['url'])) if str(e.get('url', '')).startswith('http') else '',
         'LD': json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'),
@@ -118,11 +118,11 @@ for slug, name in CITY.items():
     INTRO.setdefault(slug, "Looking for things to do in %s? CITYSIDE gathers festivals, markets, light shows and events on one map, with free ones marked. Events are added city by city." % name)
     desc = ("What's on in %s: festivals, markets, parties and weekly run clubs, with free events marked." if wk else "What's on in %s: festivals, markets, light shows and events, with free ones marked.") % name
     wa = groups.get(slug, '')
-    ldc = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Events & run clubs in ' + name, 'url': page, 'description': desc,
+    ldc = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': "What's on in " + name, 'url': page, 'description': desc,
            'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + '/e/' + e['id'] + '/', 'name': e.get('title_en') or e.get('title')} for i, e in enumerate(up + wk)]}}
     out = CITY_TPL
     for k, v in {'CITYNAME': name, 'SLUG': slug, 'DESC': E(desc), 'PAGE': page, 'INTRO': E(INTRO[slug]),
-                 'UPCOMING': ''.join(item(e) for e in up) or '<li><a href="/"><div><b>Check the map for new events</b></div></a></li>',
+                 'UPCOMING': ''.join(item(e) for e in up) or '<li><a href="/map/"><div><b>Check the map for new events</b></div></a></li>',
                  'TZ': TZ[slug],
                  'WEEKLY_BLOCK': ('<h2>Every week</h2>\n<ul class="list">%s</ul>' % ''.join(item(e) for e in wk)) if wk else '',
                  'WA_BTN': ('<a class="btn wa" href="%s" target="_blank" rel="noopener">👥 Join the %s WhatsApp group</a>' % (E(wa), name)) if wa else '',
@@ -132,7 +132,7 @@ for slug, name in CITY.items():
     os.makedirs(slug, exist_ok=True)
     open(slug + '/index.html', 'w', encoding='utf-8').write(out)
     urls.insert(1, page)
-for p in ['/guides/%s/' % d for d in sorted(os.listdir('guides'), reverse=True) if os.path.isdir('guides/' + d)] + ['/guides/'] + (['/plan/'] if os.path.isdir('plan') else []): urls.insert(1, SITE + p)
+for p in ['/guides/%s/' % d for d in sorted(os.listdir('guides'), reverse=True) if os.path.isdir('guides/' + d)] + ['/guides/', '/map/'] + (['/plan/'] if os.path.isdir('plan') else []): urls.insert(1, SITE + p)
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join('<url><loc>%s</loc><lastmod>%s</lastmod></url>\n' % (u, today) for u in urls) + '</urlset>\n')
 open('robots.txt', 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
