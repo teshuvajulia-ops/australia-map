@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>City Guides | CITYSIDE</title>
-<meta name="description" content="Guides for newcomers in Melbourne and Sydney: what's on this week, run clubs, language exchanges, neighbourhoods and Christmas events.">
+<meta name="description" content="Two-minute guides to travelling, moving to and working in Australia, Canada and Germany, plus what's on in Melbourne and Sydney.">
 <link rel="canonical" href="https://cityside.app/guides/">
 <link rel="icon" href="/icon-192.png">
 <meta property="og:title" content="City Guides | CITYSIDE">
@@ -106,6 +106,8 @@ article li{margin-bottom:6px}
 .cta h3{margin:0 0 6px;color:var(--ink)}
 .cta p{margin:0 0 14px}
 .cta a{display:inline-block;background:var(--coral);color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none}
+.cityh{font:700 22px/1.2 'Playfair Display',Georgia,serif;margin:0 0 12px}.arts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 28px}.arts h2{font:700 22px/1.2 'Playfair Display',Georgia,serif;margin:0 0 10px}.arts a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;color:var(--ink);font-weight:700;line-height:1.35;text-decoration:none}.arts a:hover{border-color:var(--coral)}.arts small{display:block;color:var(--coral);font-size:13px;margin-bottom:3px}
+@media(max-width:900px){.arts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{grid-template-columns:auto minmax(0,1fr)}.search{grid-column:1/-1}}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.controls{grid-template-columns:minmax(0,1fr)}.seg{justify-self:start}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.size span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -121,10 +123,11 @@ article li{margin-bottom:6px}
   </div>
 </header>
 <section class="intro pad"><div class="wrap">
-  <h1>City guides for Melbourne and Sydney</h1>
-  <p class="lede">What's on this week, run clubs, language exchanges and neighbourhood tips, for people who just arrived and want to meet others.</p>
+  <h1>Guides for travelling, moving and working abroad</h1>
+  <p class="lede">Two-minute guides to Australia, Canada and Germany, plus what's on this week in Melbourne and Sydney.</p>
 </div></section>
 
+<div class="pad"><div class="wrap"><!--ARTICLES--><section class="arts"><div><h2>🇦🇺 Australia</h2><a href="/guides/australia-east-coast-two-weeks/"><small>Trip · 2 min</small>Australia&#x27;s East Coast in two weeks, without burning your budget</a><a href="/guides/australia-first-30-days/"><small>Moving · 2 min</small>Your first 30 days in Australia: a calm checklist</a><a href="/guides/australia-working-holiday-visa/"><small>Visas · 2 min</small>Australia&#x27;s working holiday visas: what changed for 2027</a></div><div><h2>🇨🇦 Canada</h2><a href="/guides/canada-rockies-on-a-budget/"><small>Trip · 2 min</small>The Canadian Rockies: when to go and how to pay less</a><a href="/guides/canada-how-much-money-to-start/"><small>Moving · 2 min</small>Moving to Canada: how much money do you really need?</a><a href="/guides/canada-working-holiday-2027/"><small>Visas · 2 min</small>Working holiday in Canada: how the 2027 pool works</a></div><div><h2>🇩🇪 Germany</h2><a href="/guides/germany-by-train/"><small>Trip · 2 min</small>Germany by train: five cities on one €66.80 ticket</a><a href="/guides/germany-flat-registration-insurance/"><small>Moving · 2 min</small>Moving to Germany: flat, registration and insurance</a><a href="/guides/germany-work-visas-opportunity-card/"><small>Visas · 2 min</small>Working in Germany without an EU passport: your main routes</a></div></section><!--/ARTICLES--><h2 class="cityh">Melbourne and Sydney city guides</h2></div></div>
 <div class="bar pad" role="search">
   <div class="wrap controls">
     <div class="seg" id="cities" aria-label="Choose city">
@@ -145,12 +148,13 @@ article li{margin-bottom:6px}
 
 <main class="pad" id="list" tabindex="-1">
   <div class="wrap">
+    <div class="cta" style="margin:0 0 22px"><h3>New Year's Eve 2026: free fireworks in 5 cities</h3><p>Times, places and what to know in Sydney, Melbourne, Paris, Barcelona and London.</p><a href="/guides/new-years-eve-2026/">Read the guide</a></div>
     <p class="count" id="count" aria-live="polite"></p>
     <div class="grid" id="grid"></div>
   </div>
 </main>
 
-<footer class="pad"><div class="wrap"><span>Cityside: events, run clubs and communities for newcomers in Melbourne and Sydney.</span><a href="https://cityside.app/">cityside.app</a></div></footer>
+<footer class="pad"><div class="wrap"><span>Cityside: events, run clubs and communities for newcomers in Melbourne and Sydney.</span><span><a href="/plan/">Contact and trip planning</a></span></div></footer>
 
 <dialog id="reader" aria-labelledby="aTitle">
   <div class="rtop pad"><div class="wrap">
@@ -168,12 +172,12 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const it=(name,txt,rows,free)=>`<div class="item"><h4>${name}${free===true?'<span class="free">Free</span>':free?`<span class="free paid">${free}</span>`:''}</h4><p>${txt}</p><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
 const CHECKED='Facts checked 1 December 2026';
 const A=[
-{id:'sydney-language-exchange',city:'syd',k:'guide',min:3,upd:CHECKED,title:'Where to find a language exchange in Sydney',dek:'Practise English (or any language) and make friends from around the world over a drink.',body:`
+{id:'sydney-language-exchange',city:'syd',k:'guide',min:1,upd:CHECKED,title:'Where to find a language exchange in Sydney',dek:'Practise English (or any language) and make friends from around the world over a drink.',body:`
 <p>Language exchanges are one of the easiest ways to meet people in a new city. Everyone is there to talk, so you never have to break the ice yourself.</p>
 ${it('Tuesday Language Exchange, Sydney CBD','A regular mingle night run by the Sydney Language Exchange group on Meetup, with discounted house beer and wine (about $6).',[['When','Tuesdays, 6pm'],['Where','The Shark Hotel, 127 Liverpool St, upstairs near the main bar'],['Cost','No entry fee listed. Registration on Meetup is required, and you need to bring physical photo ID.']])}
 ${it('Lidcombe Language Exchange','The same group’s monthly session in the west, a good option if you live out that way.',[['When','First Friday of each month, 6:30pm'],['Where','Royal Oak Hotel, 46 Railway St, Lidcombe'],['Cost','Not stated, check Meetup']])}
 <div class="note"><b>Tip:</b> RSVP on Meetup before you go. Hosts plan tables around numbers, and venues can change. Find the group by searching for Sydney Language Exchange on Meetup.</div>`},
-{id:'meeting-people-melbourne',city:'mel',k:'guide',min:4,upd:CHECKED,title:'Your first month in Melbourne: how to meet people',dek:'A simple weekly rhythm for making real friends after you land, using free and cheap things.',body:`
+{id:'meeting-people-melbourne',city:'mel',k:'guide',min:2,upd:CHECKED,title:'Your first month in Melbourne: how to meet people',dek:'A simple weekly rhythm for making real friends after you land, using free and cheap things.',body:`
 <p>Moving to a new city can feel lonely, even a friendly one. The trick is repetition: go to the same few things every week and faces turn into friends.</p>
 <h3>A sample week</h3>
 ${it('Tuesday evening: Gunn Runners','A social run from the pub to Albert Park Lake. Meet at 6pm for a 6:30pm start. First run is free, then about $5 (schedule from Time Out Melbourne, so confirm with the club).',[['Where','Limerick Arms Hotel, South Melbourne'],['Cost','First run free, then about $5']],'First run free')}
@@ -182,28 +186,28 @@ ${it('Saturday morning: Run the Tan','A free group run on the Tan track around t
 ${it('Saturday morning: parkrun','A free 5km run or walk in about 40 parks. Register once online and get your barcode.',[['When','Saturdays, 8am'],['Where','Find your nearest at parkrun.com.au']],true)}
 <h3>Habits that help</h3>
 <ul><li>Pick two regular things and go three weeks in a row before judging them.</li><li>Arrive early. Small groups are easier to join than big circles.</li><li>Swap Instagram or WhatsApp before you leave, then suggest one specific plan.</li><li>Join the Cityside WhatsApp group and reply when someone asks who is going.</li><li>For night markets, carols and other one-off events, open the Cityside map.</li></ul>`},
-{id:'st-kilda',city:'mel',k:'hood',min:3,upd:CHECKED,title:'St Kilda: a newcomer’s guide',dek:'Beach, cake shops and sunsets by the bay. Melbourne’s seaside suburb is a favourite first home for new arrivals.',body:`
+{id:'st-kilda',city:'mel',k:'hood',min:1,upd:CHECKED,title:'St Kilda: a newcomer’s guide',dek:'Beach, cake shops and sunsets by the bay. Melbourne’s seaside suburb is a favourite first home for new arrivals.',body:`
 <p>St Kilda is where Melbourne goes to the beach. It is lively, a little scruffy, very international and full of backpackers and young professionals, which makes it easy to meet people.</p>
 <h3>The vibe</h3><p>Palm trees, a long foreshore, cafés that open early and bars that stay busy. Summer evenings on the beach are the main event.</p>
 <h3>Don't miss</h3>
 <ul><li><b>Acland Street</b> for its old-school cake shop windows.</li><li><b>Luna Park</b>, the historic seaside amusement park with the giant smiling face.</li><li><b>Little penguins</b> at the St Kilda breakwater around dusk. Watch quietly from a distance and never use flash.</li><li><b>The Esplanade Market</b> on Sundays for local makers.</li></ul>
 <h3>Getting around</h3><p>Trams run between St Kilda and the city, and the beach path is flat and good for walking or cycling.</p>
 <h3>Meeting people here</h3><p>Look for a morning beach run, sunset volleyball or a social swim. The Cityside map lists beach volleyball at Republica on St Kilda Beach.</p>`},
-{id:'fitzroy',city:'mel',k:'hood',min:3,upd:CHECKED,title:'Fitzroy: a newcomer’s guide',dek:'Vintage shops, live music and street art. Melbourne’s creative heart, just north of the city.',body:`
+{id:'fitzroy',city:'mel',k:'hood',min:1,upd:CHECKED,title:'Fitzroy: a newcomer’s guide',dek:'Vintage shops, live music and street art. Melbourne’s creative heart, just north of the city.',body:`
 <p>Fitzroy is one of Melbourne's original creative neighbourhoods: terrace houses, laneway murals, independent bookshops and some of the city's best live music pubs.</p>
 <h3>Don't miss</h3>
 <ul><li><b>Brunswick Street and Gertrude Street</b> for cafés, vintage shops and small galleries.</li><li><b>Smith Street</b> on the Collingwood side for food and bars.</li><li><b>Rose Street Artists' Market</b> on weekends for local makers.</li><li><b>Street art</b> in the side lanes, best seen on foot.</li></ul>
 <h3>Getting around</h3><p>It is a short tram ride or an easy walk from the CBD.</p>
 <div class="note"><b>Good to know:</b> Fitzroy Gardens are not in Fitzroy. They are in East Melbourne, next to the city.</div>
 <h3>Meeting people here</h3><p>Gig nights, life drawing and craft workshops are everywhere, and the inner north has several social run clubs.</p>`},
-{id:'bondi',city:'syd',k:'hood',min:3,upd:CHECKED,title:'Bondi: a newcomer’s guide',dek:'Australia’s most famous beach, a world-class coastal walk and a huge newcomer community.',body:`
+{id:'bondi',city:'syd',k:'hood',min:1,upd:CHECKED,title:'Bondi: a newcomer’s guide',dek:'Australia’s most famous beach, a world-class coastal walk and a huge newcomer community.',body:`
 <p>Bondi is busy, beautiful and full of people who just moved to Sydney. Expect surfers at sunrise, cafés packed by nine and a strong fitness culture.</p>
 <h3>Don't miss</h3>
 <ul><li><b>Bondi to Coogee coastal walk</b>, about 6km of cliffs, beaches and ocean pools.</li><li><b>Bondi Icebergs</b>, the ocean pool at the south end of the beach.</li><li><b>Bondi Pavilion</b> for community events and exhibitions.</li></ul>
 <h3>Getting around</h3><p>Take the train to Bondi Junction, then a short bus to the beach. Buses also run to Bondi from the city.</p>
 <h3>Safety tip</h3><p>Always swim between the red and yellow flags. Bondi has strong rips, even on calm-looking days.</p>
 <h3>Meeting people here</h3><p>Morning run clubs, beach volleyball and social swims are easy ways in. The Cityside map lists Bondi Beach Run Club and The Sydney Run Club.</p>`},
-{id:'newtown',city:'syd',k:'hood',min:3,upd:CHECKED,title:'Newtown: a newcomer’s guide',dek:'Sydney’s inner-west village of street art, cheap eats, bookshops and live music.',body:`
+{id:'newtown',city:'syd',k:'hood',min:1,upd:CHECKED,title:'Newtown: a newcomer’s guide',dek:'Sydney’s inner-west village of street art, cheap eats, bookshops and live music.',body:`
 <p>Newtown is relaxed, creative and welcoming. It is one of the best places in Sydney to eat well without spending much, and there is something on most nights.</p>
 <h3>Don't miss</h3>
 <ul><li><b>King Street</b>, a long strip of Thai, Vietnamese, Ethiopian and more.</li><li><b>Enmore Road</b> and the Enmore Theatre for gigs and comedy.</li><li><b>Street art</b> on the side streets and laneway walls.</li><li><b>Camperdown Memorial Rest Park</b> for picnics on summer evenings.</li></ul>
@@ -214,7 +218,7 @@ ${it('Saturday morning: parkrun','A free 5km run or walk in about 40 parks. Regi
 <p>Many of the 49 harbour vantage points are free and first come, first served. City of Sydney free sites include Observatory Hill Park, Pirrama Park, Giba Park and Embarkation Park, and some vantage points need a ticket. The earliest fireworks are the 9pm Calling Country display, then Sydney Harbour Lights at 9:15pm, and the midnight fireworks close the night.</p>
 <ul><li>Most free sites are alcohol-free.</li><li>No pets (except assistance animals), glass or large bags, and security bag checks apply.</li><li>Most sites do not allow re-entry once you leave, so plan to stay until after midnight.</li></ul>
 <h3>Melbourne</h3>
-<p>The City of Melbourne runs free celebration zones with family fireworks at 9:30pm and a midnight show. Last year's zones were Kings Domain, Flagstaff Gardens, Treasury Gardens and Docklands, plus free viewing spots such as St Kilda Foreshore, Birrarung Marr and Fed Square. This year's list had not been confirmed when we checked, so look at the City of Melbourne NYE page before you go.</p>
+<p>The City of Melbourne runs three free, alcohol-free Celebration Zones, open 6pm to 1am: Kings Domain, Docklands and Flagstaff Gardens. The 9:30pm family fireworks can only be seen from the zones. The midnight rooftop show is visible from anywhere with a view of the skyline.</p>
 <h3>Plan it with people</h3>
 <ul><li>Pick a spot early and arrive with a group. Post in the Cityside WhatsApp group to find people going.</li><li>Bring water, sunscreen, snacks and a charged phone.</li><li>Expect long queues for public transport after midnight.</li></ul>
 <div class="note"><b>Tip:</b> Rules and sites can change. Check the official City of Sydney and City of Melbourne pages in the week before.</div>`}

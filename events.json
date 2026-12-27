@@ -2650,8 +2650,8 @@
    "culture"
   ],
   "address": "River Thames, South Bank, London SE1",
-  "desc": "זיקוקי השנה החדשה של ראש העיר ליד הלונדון איי. בכרטיסים בלבד, ואזלו מהר בשנים קודמות.",
-  "desc_en": "The Mayor's New Year's Eve fireworks by the London Eye. Ticketed, and tickets sell out quickly.",
+  "desc": "זיקוקים בחצות מעל התמזה. הכרטיסים הרשמיים אזלו ונותרה רק מכירה חוזרת רשמית. אין כניסה לאזורי הצפייה בלי כרטיס.",
+  "desc_en": "Fireworks at midnight over the Thames. Official tickets are sold out; only resale tickets through the official channel remain. You cannot enter the viewing areas without a ticket.",
   "url": "https://www.london.gov.uk/events/london-new-years-eve-2026",
   "emoji": "🎆",
   "lat": 51.5033,
@@ -3086,6 +3086,69 @@
   "whatsapp": "",
   "endDate": "2026-12-23",
   "time": "17:00–22:00",
+  "free": true
+ },
+ {
+  "id": "e140",
+  "city": "melbourne",
+  "title": "ערב השנה החדשה במלבורן",
+  "title_en": "New Year's Eve Celebration Zones",
+  "date": "2026-12-31",
+  "time": "18:00–01:00",
+  "cats": [
+   "family",
+   "culture"
+  ],
+  "address": "Kings Domain, Melbourne VIC 3004",
+  "desc": "חינם, בלי הזמנה. Kings Domain, Docklands ו-Flagstaff Gardens, 18:00 עד 01:00. זיקוקים ב-21:30 ובחצות. ללא אלכוהול.",
+  "desc_en": "Free, no booking. Kings Domain, Docklands and Flagstaff Gardens, 6pm to 1am. Family fireworks at 9:30pm (visible from the zones only), then rooftop fireworks and lasers at midnight. Alcohol-free.",
+  "url": "https://www.melbourne.vic.gov.au/event/new-years-eve-2026",
+  "emoji": "🎆",
+  "lat": -37.8245,
+  "lng": 144.974,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e141",
+  "city": "sydney",
+  "title": "ערב השנה החדשה בסידני",
+  "title_en": "Sydney New Year's Eve fireworks",
+  "date": "2026-12-31",
+  "time": "21:00–00:15",
+  "cats": [
+   "family",
+   "culture"
+  ],
+  "address": "Mrs Macquaries Point, Sydney NSW 2000",
+  "desc": "זיקוקים מעל הנמל ב-21:00 ובחצות. נקודות תצפית רבות בחינם, כל הקודם זוכה.",
+  "desc_en": "Harbour fireworks at 9pm and midnight. Many vantage points are free and first come, first served, and close when full. Check your spot on the official site before you go.",
+  "url": "https://www.sydneynewyearseve.com/",
+  "emoji": "🎆",
+  "lat": -33.8597,
+  "lng": 151.2225,
+  "whatsapp": "",
+  "free": true
+ },
+ {
+  "id": "e142",
+  "city": "barcelona",
+  "title": "ערב השנה החדשה בברצלונה",
+  "title_en": "New Year's Eve show at Montjuïc",
+  "date": "2026-12-31",
+  "time": "23:50–00:10",
+  "cats": [
+   "family",
+   "culture"
+  ],
+  "address": "Avinguda de la Reina Maria Cristina, Barcelona",
+  "desc": "מופע חינם של מוזיקה, זיקוקים ורחפנים, 23:50 עד 00:10. המטרו פועל כל הלילה.",
+  "desc_en": "Free show with music, fireworks and drones, 11:50pm to 12:10am. Capacity is limited, so arrive early. The metro runs all night.",
+  "url": "https://thisisbarcelona.com/agenda/new-year-s-eve",
+  "emoji": "🎆",
+  "lat": 41.3728,
+  "lng": 2.151,
+  "whatsapp": "",
   "free": true
  }
 ]
